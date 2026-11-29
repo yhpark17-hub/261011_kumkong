@@ -2,51 +2,21 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Check, Landmark, Play, X } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Landmark, X } from "lucide-react";
 import { cn } from "../../ui";
 import { GuideShell, anim, useGuideGo, type GuideChapter } from "./GuideShell";
 
 /**
- * 산업 A-Z 3편 — 석유화학·정유. 같은 내용의 유튜브 영상(금콩 산업 A-Z)과 장 순서를 맞춰, 영상으로 보거나 글로 읽거나 고를 수 있어요.
- * 오프닝 → 원유의 길 → 정유공장 → 석유화학공장 → 울산 60년과 중국 → 올해 성적표·공장 → 금공 노트(영상에 없는 장) → 전망과 정리.
- * 영상은 실제 화면 위주라, 글의 그림은 금콩 그림체로 따로 그렸어요(public/magazine/petro).
+ * 산업 A-Z 3편 — 석유화학·정유. 영상과 묶지 않은 글 단독 가이드예요(영상 링크·장면 시각 없음).
+ * 오프닝 → 원유의 길 → 정유공장 → 석유화학공장 → 울산 60년과 중국 → 올해 성적표·공장 → 금공 노트 → 전망과 정리.
+ * 그림은 금콩 그림체 장면 그림(public/magazine/petro).
  * 금공 노트는 사업재편에 정책금융(산업은행·무역보험공사)이 돈을 대는 방식과 논술·면접 쟁점을 정리해요.
- * 숫자는 2026-11-21 기준으로 원문과 대조한 것만 써요. 읽는 흐름을 끊지 않게 출처는 마지막 장 끝에 접어 둔 목록(REFS)으로 모아요.
+ * 숫자는 2026-11-29 기준으로 원문과 대조한 것만 써요. 읽는 흐름을 끊지 않게 출처는 마지막 장 끝에 접어 둔 목록(REFS)으로 모아요.
  * 사실이 아닌 문장(업계 말·전망·금콩 풀이)만 따로 표시해요. 특정 회사나 주식을 권하지 않아요.
  */
 
 /* 장 번호 */
 const CH = { intro: 0, route: 1, refinery: 2, chem: 3, history: 4, now: 5, policy: 6, outlook: 7 } as const;
-
-/* ------------------------------------------------------------------ */
-/* 영상 — 유튜브 주소가 있으면 장마다 같은 장면으로 가는 링크가 생겨요            */
-/* ------------------------------------------------------------------ */
-
-/** 장 시작 시각(초) — 유튜브 설명란 챕터와 같은 값. 금공 노트는 영상에 없는 장이라 null */
-const VIDEO_CHAPTERS: (number | null)[] = [0, 41, 139, 281, 400, 483, null, 640];
-const VIDEO_LENGTH = "12:55";
-
-const VideoCtx = createContext<string | null>(null);
-
-const mmss = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
-const watchUrl = (id: string, t = 0) => `https://www.youtube.com/watch?v=${id}${t > 0 ? `&t=${t}s` : ""}`;
-
-/** 영상에서 이 부분 보기 (영상 주소가 없으면 안 보여요) */
-function At({ t, label }: { t: number; label?: string }) {
-  const id = useContext(VideoCtx);
-  if (!id) return null;
-  return (
-    <a
-      href={watchUrl(id, t)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn("inline-flex shrink-0 items-center gap-1 rounded-full bg-[#ffe4e4] px-2.5 py-1 type-caption font-bold text-[#b3261e] hover:bg-[#ffd3d3]", anim)}
-    >
-      <Play className="h-3 w-3 fill-current" strokeWidth={0} />
-      {label ?? "영상"} {mmss(t)}
-    </a>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 말풀이 — 점선 밑줄 말을 누르면 아래에 뜻이 떠요                            */
@@ -209,12 +179,11 @@ function Gist({ items }: { items: ReactNode[] }) {
   );
 }
 
-/** 장 안의 소제목 — 영상 같은 장면 링크와 함께 */
-function Sub({ children, t, id }: { children: ReactNode; t?: number; id?: string }) {
+/** 장 안의 소제목 */
+function Sub({ children, id }: { children: ReactNode; id?: string }) {
   return (
-    <div id={id} className="flex scroll-mt-36 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-hairline pt-6">
+    <div id={id} className="scroll-mt-36 border-t border-hairline pt-6">
       <h3 className="type-heading-md text-ink [word-break:keep-all]">{children}</h3>
-      {t != null && <At t={t} />}
     </div>
   );
 }
@@ -266,7 +235,7 @@ function News({ headline, children }: { headline: string; children: ReactNode })
   );
 }
 
-/** 장면 그림 — 영상이 실제 화면 위주라 글에는 금콩 그림체로 따로 그렸어요 */
+/** 장면 그림 — 금콩 그림체 */
 function Pic({ src, alt }: { src: string; alt: string }) {
   return (
     <figure className="overflow-hidden rounded-2xl bg-canvas shadow-level-1">
@@ -356,7 +325,7 @@ function Three({ title = "여기까지 세 줄로", items }: { title?: string; i
 }
 
 /* ------------------------------------------------------------------ */
-/* 표지 — 영상으로 볼까, 글로 읽을까                                       */
+/* 표지 — 처음부터 읽을까, 금공 노트부터 볼까                               */
 /* ------------------------------------------------------------------ */
 
 const OUTLINE = [
@@ -366,64 +335,26 @@ const OUTLINE = [
   { title: "석유화학공장 · 나프타에서 비닐까지", hint: "쓰레기봉투에 구매 제한이 붙은 이유" },
   { title: "역사 · 울산 60년과 중국", hint: "최고의 손님이 경쟁자가 되기까지" },
   { title: "올해 · 정반대 성적표", hint: "정유는 석 달 4조, 석유화학은 적자와 공장 끄기" },
-  { title: "금공 노트 · 사업재편과 정책금융", hint: "영상에 없는 장 · 산은과 무보가 돈을 대는 방식, 논술 쟁점" },
+  { title: "금공 노트 · 사업재편과 정책금융", hint: "산은과 무보가 돈을 대는 방식, 논술·면접 쟁점" },
   { title: "전망과 정리 · 석유는 끝날까", hint: "태우는 석유와 만드는 석유, 뉴스 읽는 다섯 줄" },
 ];
 
 function Cover() {
-  const id = useContext(VideoCtx);
   const go = useGuideGo();
-  const thumb = (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element -- 글 표지 그림 (public/magazine/petro) */}
-      <img src="/magazine/petro/video-thumb.webp" width={1280} height={720} alt="표지 — 산유국도 아닌데 기름을 판다? 원유 방울에서 주유기와 비닐봉투가 나오는 그림" className="block h-auto w-full" />
-      <span aria-hidden className="absolute inset-0 bg-linear-to-t from-[#0b1030]/45 via-transparent to-transparent" />
-      {id && <span className="absolute bottom-3 left-3 rounded-md bg-[#0b1030]/80 px-2 py-0.5 tabular type-caption font-bold text-on-primary">{VIDEO_LENGTH}</span>}
-    </>
-  );
   return (
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-[1.35fr_1fr]">
-        {id ? (
-          <a href={watchUrl(id)} target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 영상 보기 (새 창)" className="group relative block overflow-hidden rounded-3xl shadow-level-2">
-            {thumb}
-            <span className={cn("absolute right-3 bottom-3 inline-flex h-12 w-[4.5rem] items-center justify-center rounded-2xl bg-[#ff0033] text-on-primary shadow-level-2 group-hover:scale-105 md:right-4 md:bottom-4 md:h-16 md:w-24", anim)}>
-              <Play className="ml-1 h-6 w-6 fill-current md:h-8 md:w-8" strokeWidth={0} />
-            </span>
-          </a>
-        ) : (
-          <div className="relative overflow-hidden rounded-3xl shadow-level-2">
-            {thumb}
-            <span className="absolute inset-x-0 bottom-0 flex justify-center pb-3">
-              <span className="rounded-full bg-canvas/95 px-3.5 py-1.5 type-caption font-bold text-ink shadow-level-1">영상은 곧 공개돼요 · 아래에서 글로 먼저 읽어요</span>
-            </span>
-          </div>
-        )}
+        <div className="overflow-hidden rounded-3xl shadow-level-2">
+          {/* eslint-disable-next-line @next/next/no-img-element -- 글 표지 그림 (public/magazine/petro) */}
+          <img src="/magazine/petro/cover.webp" width={1280} height={720} alt="표지 — 산유국도 아닌데 기름을 판다? 원유 방울에서 주유기와 비닐봉투가 나오는 그림" className="block h-auto w-full" />
+        </div>
         <div className="flex flex-col gap-2.5">
-          <p className="type-body-md text-ink-secondary ko-justify">같은 이야기를 영상과 글로 준비했어요. 글에는 금융공기업 준비생을 위한 ‘금공 노트’ 장을 하나 더 넣었어요.</p>
-          {id ? (
-            <a href={watchUrl(id)} target="_blank" rel="noopener noreferrer" className={cn("flex items-center gap-3 rounded-2xl bg-[#ff0033] px-4 py-3.5 text-on-primary shadow-level-1 hover:brightness-105", anim)}>
-              <Play className="h-6 w-6 shrink-0 fill-current" strokeWidth={0} />
-              <span className="min-w-0 flex-1">
-                <span className="block type-body-md font-bold">영상으로 보기</span>
-                <span className="block type-caption text-on-primary/85">{VIDEO_LENGTH} · 실제 현장 화면과 나레이션 · 유튜브</span>
-              </span>
-              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.2} />
-            </a>
-          ) : (
-            <div className="flex items-center gap-3 rounded-2xl bg-canvas-soft px-4 py-3.5 text-ink-mute">
-              <Play className="h-6 w-6 shrink-0" strokeWidth={2} />
-              <span className="min-w-0 flex-1">
-                <span className="block type-body-md font-bold">영상으로 보기</span>
-                <span className="block type-caption">곧 유튜브에 올라와요</span>
-              </span>
-            </div>
-          )}
+          <p className="type-body-md text-ink-secondary ko-justify">원유 한 방울이 휘발유와 비닐봉투가 되기까지를 처음부터 따라가요. 금융공기업 준비생을 위한 ‘금공 노트’ 장도 넣었어요.</p>
           <button type="button" onClick={() => go(CH.intro, true)} className={cn("flex items-center gap-3 rounded-2xl bg-brand-dark px-4 py-3.5 text-left text-on-primary shadow-level-1", anim)}>
             <BookOpen className="h-6 w-6 shrink-0" strokeWidth={2} />
             <span className="min-w-0 flex-1">
-              <span className="block type-body-md font-bold">글로 읽기</span>
-              <span className="block type-caption text-on-primary/80">약 25분 · 영상에 없는 금공 노트까지</span>
+              <span className="block type-body-md font-bold">처음부터 읽기</span>
+              <span className="block type-caption text-on-primary/80">약 25분 · 8장</span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.2} />
           </button>
@@ -435,28 +366,23 @@ function Cover() {
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-ink-mute" strokeWidth={2.2} />
           </button>
-          <p className="type-caption text-ink-mute [word-break:keep-all]">영상과 글은 같은 순서로 이어져요. 글을 읽다가 소제목 옆 ▶ 버튼을 누르면 영상의 같은 장면으로 가요.</p>
         </div>
       </div>
 
       <div className="rounded-3xl bg-canvas/90 p-4 shadow-level-1 backdrop-blur sm:p-5">
         <p className="type-heading-sm text-ink">목차 — 원유 한 방울을 따라가면 석유화학이 보여요</p>
         <ol className="mt-3 divide-y divide-hairline">
-          {OUTLINE.map((x, i) => {
-            const t = VIDEO_CHAPTERS[i];
-            return (
-              <li key={x.title} className="flex items-center gap-3 py-2.5">
-                <button type="button" onClick={() => go(i, true)} className="group flex min-w-0 flex-1 items-center gap-3 text-left">
-                  <span className={cn("inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full tabular type-caption font-bold group-hover:bg-ev-written-soft", i === CH.policy ? "bg-brand-dark text-on-primary" : "bg-canvas-soft text-ink")}>{i + 1}</span>
-                  <span className="min-w-0">
-                    <span className="block type-body-md font-semibold text-ink [word-break:keep-all] group-hover:text-primary-text">{x.title}</span>
-                    <span className="block type-caption text-ink-mute [word-break:keep-all]">{x.hint}</span>
-                  </span>
-                </button>
-                {t != null && <At t={t} label="" />}
-              </li>
-            );
-          })}
+          {OUTLINE.map((x, i) => (
+            <li key={x.title}>
+              <button type="button" onClick={() => go(i, true)} className="group flex w-full min-w-0 items-center gap-3 py-2.5 text-left">
+                <span className={cn("inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full tabular type-caption font-bold group-hover:bg-ev-written-soft", i === CH.policy ? "bg-brand-dark text-on-primary" : "bg-canvas-soft text-ink")}>{i + 1}</span>
+                <span className="min-w-0">
+                  <span className="block type-body-md font-semibold text-ink [word-break:keep-all] group-hover:text-primary-text">{x.title}</span>
+                  <span className="block type-caption text-ink-mute [word-break:keep-all]">{x.hint}</span>
+                </span>
+              </button>
+            </li>
+          ))}
         </ol>
       </div>
 
@@ -469,9 +395,7 @@ function Cover() {
             <Tag key={k} kind={k} />
           ))}
         </div>
-        <p className="mt-1.5 [word-break:keep-all]">
-          특정 회사나 주식을 사고팔라고 권하는 글이 아니에요. 영상은 실제 현장 화면 위주로 만들었고, 글의 그림은 금콩이 이 글을 위해 따로 그린 장면 그림이에요(AI 도구로 그렸어요).
-        </p>
+        <p className="mt-1.5 [word-break:keep-all]">특정 회사나 주식을 사고팔라고 권하는 글이 아니에요. 그림은 금콩이 이 글을 위해 그린 장면 그림이에요(AI 도구로 그렸어요).</p>
       </div>
     </div>
   );
@@ -502,7 +426,7 @@ function IntroChapter() {
         이 글은 원유가 한국에 도착해 휘발유와 비닐이 되기까지의 길을 차례로 따라가요. 정유공장과 석유화학 공장에서 각각 무슨 일이 일어나고 누가 어떻게 돈을 버는지 본 뒤, 울산에서 시작된 60년의 역사와 올해의 성적표를 살펴봐요.
       </P>
       <P>
-        금융공기업을 준비하는 분들을 위해 영상에는 없는 장도 하나 넣었어요. 공장을 줄이는 석유화학 구조조정에 산업은행과 무역보험공사 같은 <M>정책금융기관이 어떤 방식으로 돈을 대는지</M>, 그리고 논술과 면접에서 어떤 쟁점으로 이어지는지 정리한 ‘금공 노트’예요.
+        금융공기업을 준비하는 분들을 위한 장도 하나 넣었어요. 공장을 줄이는 석유화학 구조조정에 산업은행과 무역보험공사 같은 <M>정책금융기관이 어떤 방식으로 돈을 대는지</M>, 그리고 논술과 면접에서 어떤 쟁점으로 이어지는지 정리한 ‘금공 노트’예요.
       </P>
       <ol className="space-y-2">
         {[
@@ -545,7 +469,7 @@ function RouteChapter() {
           </>,
         ]}
       />
-      <Sub t={41}>원유는 그대로는 못 써요</Sub>
+      <Sub>원유는 그대로는 못 써요</Sub>
       <Pic src="butcher-poster" alt="정육점 벽에 소의 부위를 색으로 나눈 그림과, 층마다 색이 다른 증류탑 그림이 나란히 걸려 있는 모습" />
       <P>
         땅에서 막 뽑아 올린 원유는 검고 끈적한 기름이에요. 여러 성분이 뒤섞여 있어서 이대로는 차에 넣을 수도, 비닐을 만들 수도 없어요.
@@ -554,7 +478,7 @@ function RouteChapter() {
         원유는 소 한 마리와 비슷해요. 정육점은 소를 통째로 팔지 않고 등심·안심·갈비로 나눠서 제값을 받아요. 원유도 마찬가지로 쓰임새에 따라 <M>나누고 손질해야</M> 비로소 돈이 돼요. 그 나누는 일을 하는 곳이 다음 장에서 볼 정유공장이에요.
       </P>
 
-      <Sub t={62}>배 한 척이 하루치도 안 돼요</Sub>
+      <Sub>배 한 척이 하루치도 안 돼요</Sub>
       <Pic src="tanker-sea" alt="잔잔한 바다 위에 아주 길고 납작한 초대형 유조선이 떠 있고, 앞쪽에 원유를 내리는 주황색 부표가 보이는 그림" />
       <P>
         한국 땅에서는 원유가 나지 않으니 바다 건너에서 사 와야 해요. 이때 쓰는 배가 초대형 유조선이에요. 길이가 약 <B>330m</B>로, 축구장 세 개를 이어 붙인 것보다 길어요. 이 배 한 척에 원유 약 <B>200만 <W k="배럴" /></B>이 실려요. 1배럴이 약 159리터이니, 리터로 바꾸면 3억 리터가 넘는 양이에요.
@@ -567,7 +491,7 @@ function RouteChapter() {
         <Stat label="한국이 하루에 사 온 원유" value="282만 배럴" sub="2025년 하루 평균" />
       </div>
 
-      <Sub t={90}>열 통 중 일곱 통은 중동에서, 좁은 바닷길로</Sub>
+      <Sub>열 통 중 일곱 통은 중동에서, 좁은 바닷길로</Sub>
       <Pic src="hormuz" alt="먹구름이 낮게 깔린 좁은 해협을 유조선 여러 척이 줄지어 지나는 그림" />
       <P>
         이 배들은 대부분 중동에서 와요. 지난해 한국이 사 온 원유의 <B>69.1%</B>, 열 통 가운데 일곱 통이 중동산이었어요. 그리고 중동의 원유는 대부분 <W k="호르무즈 해협" />이라는 좁은 바닷길을 지나 바깥 바다로 나와요. 이 길이 막히면 한국으로 오는 원유도 함께 막히는 구조예요.
@@ -584,7 +508,7 @@ function RouteChapter() {
         ]}
       />
 
-      <Sub t={125}>국제 값이 오르면 2~3주 뒤 내 주유소로</Sub>
+      <Sub>국제 값이 오르면 2~3주 뒤 내 주유소로</Sub>
       <P>
         국내 기름값은 원유값을 그대로 따라가지 않아요. 아시아 석유제품 거래의 기준인 <B>싱가포르 석유제품 값</B>을 따라가요. 업계 설명으로는 국제 값이 오르면 보통 <B>2~3주</B> 뒤에 주유소 가격표가 바뀌어요. 중동의 뉴스가 몇 주 뒤 내 지갑으로 이어지는 길이에요.
       </P>
@@ -651,13 +575,13 @@ function RefineryChapter() {
           </>,
         ]}
       />
-      <Sub t={139}>바닷가의 파이프 숲</Sub>
+      <Sub>바닷가의 파이프 숲</Sub>
       <Pic src="refinery-night" alt="바닷가를 따라 은빛 탑과 파이프, 둥근 저장 탱크가 숲처럼 늘어선 정유공장 그림" />
       <P>
         바다를 건너온 원유가 도착하는 곳은 바닷가의 정유공장이에요. 가 보면 건물 대신 은빛 파이프가 숲처럼 펼쳐져 있어요. 울산의 한 정유·석유화학 단지는 2022년 보도 기준으로 <B>여의도의 3배</B> 넓이예요. 이런 공장을 돌리며 원유를 사 와서 석유제품으로 나눠 파는 회사를 <W k="정유사" />라고 해요.
       </P>
 
-      <Sub t={155}>증류탑 — 탑 하나에서 다섯 가지</Sub>
+      <Sub>증류탑 — 탑 하나에서 다섯 가지</Sub>
       <P>
         원유를 나누는 핵심 설비는 <W k="증류탑" />이에요. 원유를 약 <B>350도</B>로 끓여 높은 탑에 넣으면, 가벼운 성분은 위로 올라가고 무거운 성분은 아래에 남아요. 그러면 위에서부터 가스, 휘발유와 <W k="나프타" />, 등유와 항공유, 경유가 차례로 나오고, 맨 아래에는 끈적한 찌꺼기 기름이 남아요.
       </P>
@@ -679,7 +603,7 @@ function RefineryChapter() {
         note="나프타 등 나머지 품목은 뺐어요."
       />
 
-      <Sub t={200}>찌꺼기 기름을 다시 쪼개는 ‘지상유전’</Sub>
+      <Sub>찌꺼기 기름을 다시 쪼개는 ‘지상유전’</Sub>
       <Pic src="upgrade" alt="검은 기름이 들어가는 투명한 기계 안에서 불빛이 일고, 반대편으로 금빛 기름이 나와 작은 통들에 담기는 그림" />
       <P>
         탑 맨 아래에 남은 찌꺼기 기름은 원유보다도 싸게 팔려요. 그래서 정유사들은 이 기름을 한 번 더 쪼개 비싼 휘발유와 경유로 바꾸는 <W k="고도화 설비" />를 지었어요. 땅 위에 유전을 만든 것과 같다고 해서 ‘지상유전’이라고도 불러요.
@@ -694,7 +618,7 @@ function RefineryChapter() {
       </div>
       <So>기름 안 나는 나라가 기름을 파는 비결은 ‘나누고, 다시 쪼개서, 남는 것을 파는 것’이에요.</So>
 
-      <Sub t={237}>정유사는 ‘차이’로 벌어요 — 정제마진</Sub>
+      <Sub>정유사는 ‘차이’로 벌어요 — 정제마진</Sub>
       <Pic src="margin" alt="정유공장 앞 탁자 위 저울에 한쪽은 검은 원유 통, 다른 쪽은 알록달록한 석유제품 통이 올라 있고, 그 사이에 금화가 쌓여 있는 그림" />
       <P>
         정유사가 돈을 버는 방식은 의외로 단순해요. 원유를 사 온 값과 나눠서 판 기름 값의 차이가 이익의 바탕이 돼요. 이 차이를 <W k="정제마진" />이라고 하고, 원유 한 배럴마다 몇 달러가 남는지로 재요. 여기서 공장을 돌리는 비용까지 빼야 정유사의 진짜 이익이 나와요.
@@ -746,13 +670,13 @@ function ChemChapter() {
           </>,
         ]}
       />
-      <Sub t={281}>쓰레기봉투에 구매 제한이 붙은 이유</Sub>
+      <Sub>쓰레기봉투에 구매 제한이 붙은 이유</Sub>
       <Pic src="trash-bag" alt="마트의 쓰레기봉투 진열대 앞에서 장바구니를 든 아이가 걱정스러운 얼굴로 서 있는 그림" />
       <P>
         올봄 일부 판매처의 쓰레기봉투(종량제봉투) 칸에 <B>1인당 구매 제한</B> 안내가 붙었어요. 늘 사던 비닐봉투가 왜 갑자기 귀해졌을까요? 답은 중동의 좁은 바닷길, 그리고 주유소로 가지 않는 기름에 있어요.
       </P>
 
-      <Sub t={298}>주유소로 가지 않는 기름, 나프타</Sub>
+      <Sub>주유소로 가지 않는 기름, 나프타</Sub>
       <P>
         앞 장의 증류탑에서 휘발유와 같은 층으로 나온 <W k="나프타" />를 떠올려 보세요. 나프타는 휘발유와 비슷한 가벼운 기름이지만, 주유소가 아니라 석유화학 공장으로 가요. 바로 비닐의 출발점이에요.
       </P>
@@ -764,7 +688,7 @@ function ChemChapter() {
         나프타를 쪼개면 가장 많이 나오는 것이 <W k="에틸렌" />이에요. 비닐·용기·파이프의 출발점이 되는 기초 원료라서 <M>‘산업의 쌀’</M>이라고 불러요. 그래서 석유화학 공장의 크기는 에틸렌을 한 해 몇 톤 만들 수 있느냐, 곧 에틸렌 <W k="생산능력" />으로 재요. 뒤에 나오는 ‘설비 249만 톤’, ‘샤힌 180만 톤’ 같은 숫자가 모두 이 기준이에요.
       </P>
 
-      <Sub t={332}>나프타의 45%는 외국에서</Sub>
+      <Sub>나프타의 45%는 외국에서</Sub>
       <P>
         문제는 한국이 쓰는 나프타의 <B>45%</B>(2025년)를 외국에서 사 온다는 점이에요. 그리고 올봄, 그 나프타가 들어오는 길도 호르무즈에서 막혔어요.
       </P>
@@ -780,7 +704,7 @@ function ChemChapter() {
         ]}
       />
 
-      <Sub t={348}>알갱이에서 내 물건까지</Sub>
+      <Sub>알갱이에서 내 물건까지</Sub>
       <Pic src="pellets" alt="창가 탁자 위 하얀 알갱이 포대 주변으로 비닐봉투·생수병·샴푸통·티셔츠·타이어·운동화가 떠 있는 그림" />
       <P>
         쪼개서 얻은 에틸렌을 길게 이어 붙이면 플라스틱이 돼요. 석유화학 공장은 이것을 쌀알만 한 알갱이로 굳혀 포대에 담아 팔고, 가공 공장이 이 알갱이를 녹여 원하는 모양을 만들어요. 그렇게 비닐봉투·샴푸통·생수병이 만들어지고, 옷을 만드는 폴리에스터와 타이어의 고무까지 이어져요.
@@ -834,7 +758,7 @@ function HistoryChapter() {
           </>,
         ]}
       />
-      <Sub t={400}>1964년 울산 바닷가</Sub>
+      <Sub>1964년 울산 바닷가</Sub>
       <Pic src="ulsan-1964" alt="불꽃이 타오르는 정유탑을 배경으로 옛날 옷차림의 사람들이 손뼉을 치며 기뻐하는 그림" />
       <P>
         같은 원유에서 나온 형제의 성적표가 왜 이렇게 갈렸는지, 실마리는 60년 전 울산에 있어요. 1964년 울산 바닷가에서 한국의 첫 정유공장이 돌기 시작했어요. 하루에 원유 <B>3만 5,000배럴</B>을 처리하는 공장이었어요.
@@ -850,7 +774,7 @@ function HistoryChapter() {
           { k: "지금 울산의 한 단지", v: 84, show: "84만 배럴", hi: true },
         ]}
       />
-      <Sub t={421}>석유화학 단지 세 곳</Sub>
+      <Sub>석유화학 단지 세 곳</Sub>
       <P>
         정유공장에 이어 석유화학 단지가 차례로 들어섰어요. 1972년 동해안의 울산, 1979년 남해안의 여수, 1991년 서해안의 대산이에요. 셋 다 큰 배가 바로 들어오는 바닷가예요. 원유와 나프타를 배로 들여와 곧장 공장에 넣고, 만든 제품을 다시 배에 실어 내보내기 좋은 자리이기 때문이에요.
       </P>
@@ -865,13 +789,13 @@ function HistoryChapter() {
       </div>
       <Pic src="korea-coast" alt="초록 언덕 아래 바닷가에 하얀 둥근 저장 탱크가 늘어서 있고, 주황색 유조선 여러 척이 들어오는 그림" />
 
-      <Sub t={434}>최고의 손님, 중국</Sub>
+      <Sub>최고의 손님, 중국</Sub>
       <Pic src="export-port" alt="공장 옆 부두에서 하얀 포대를 가득 실은 트럭들이 줄지어 큰 화물선에 짐을 싣는 그림" />
       <P>
         이렇게 만든 플라스틱 원료를 가장 많이 사 간 나라는 중국이었어요. 1992년 한중 수교 뒤, 2000년대에 빠르게 크던 중국은 한국의 플라스틱 원료를 사고 또 샀어요. 2010년에는 한국 석유화학 수출의 <B>47.8%</B>가 중국으로 갔어요. 두 개 가운데 하나꼴이에요.
       </P>
 
-      <Sub t={456}>손님이 직접 공장을 짓다</Sub>
+      <Sub>손님이 직접 공장을 짓다</Sub>
       <Pic src="china-shop" alt="작은 가게 앞에서 손을 흔드는 주인 옆으로, 트럭들이 길 건너 새로 지은 거대한 공장으로 줄지어 들어가는 그림" />
       <P>
         그런데 이 최고의 손님이 직접 공장을 짓기 시작했어요. 중국의 에틸렌 생산능력은 2019년 <B>2,711만 톤</B>에서 2025년 <B>6,290만 톤</B>으로, 6년 만에 <B>2.3배</B>가 됐어요. 한국 전체의 생산능력(약 <B>1,280만 톤</B>)과 견주면 약 5배예요.
@@ -922,7 +846,7 @@ function NowChapter() {
           </>,
         ]}
       />
-      <Sub t={483}>같은 원유, 정반대 성적표</Sub>
+      <Sub>같은 원유, 정반대 성적표</Sub>
       <Pic src="split-complex" alt="한 울타리 안의 공장 단지가 반으로 나뉘어, 왼쪽은 금빛으로 빛나며 동전이 날리고 오른쪽은 칙칙한 보랏빛으로 가라앉아 있는 그림" />
       <P>
         올해 3분기, 같은 원유에서 나온 두 형제의 성적표는 정반대였어요. 정유사 네 곳은 석 달 동안 <B>4조 6,581억 원</B>의 영업이익을 냈어요. 1년 전 같은 분기의 <B>약 5배</B>예요. 반면 석유화학 회사 네 곳의 화학 부문은 상반기의 흑자에서 다시 <B>5,225억 원 적자</B>로 돌아섰어요.
@@ -940,7 +864,7 @@ function NowChapter() {
         한 회사 안에서도 그랬어요. HD현대오일뱅크의 정유 부문은 3분기에 <B>8,216억 원</B>을 벌었는데, 같은 회사의 석유화학 부문은 <B>1,238억 원</B> 적자였어요. 한 울타리 안에서 기름을 파는 부서는 웃고, 플라스틱 원료를 파는 부서는 운 거예요.
       </P>
 
-      <Sub t={523}>기름은 모자라서, 플라스틱은 넘쳐서</Sub>
+      <Sub>기름은 모자라서, 플라스틱은 넘쳐서</Sub>
       <Pic src="diesel-trucks" alt="주유소로 이어지는 길에 경유 트럭들이 끝없이 줄지어 서 있는 그림" />
       <P>
         먼저 기름 쪽을 보면, 러시아와 중동의 정유공장이 멈추면서 세계에 <B>경유</B>가 모자랐던 것이 큰 이유로 풀이돼요. 모자라면 값이 뛰어요. 아시아 기름값의 기준인 싱가포르 복합 정제마진은 10월 첫 주에 배럴당 <B>37.1달러</B>였어요. 업계가 보는 본전(4~5달러)의 <M>여덟 배 안팎</M>이에요. 4월 첫 주에는 <B>82.3달러</B>까지 치솟기도 했어요.
@@ -962,7 +886,7 @@ function NowChapter() {
       </Note>
       <So>같은 전쟁인데 기름은 모자라서 벌었고, 플라스틱은 넘쳐서 못 벌었어요.</So>
 
-      <Sub t={561}>결국 공장을 끄기로</Sub>
+      <Sub>결국 공장을 끄기로</Sub>
       <Pic src="lights-off" alt="작업복을 입은 사람들이 지켜보는 가운데 한 사람이 큰 레버를 내리고, 뒤편 공장 건물의 불이 하나둘 꺼지는 그림" />
       <P>
         넘쳐서 못 버는 상황이 이어지면 공장을 계속 돌리기 어려워요. 그래서 석유화학 쪽은 공장 일부를 끄기로 했어요. 2025년 8월 정부는 나프타 분해 설비를 <B>270만~370만 톤</B> 줄이는 목표를 내놓았고, 같은 날 10개 회사가 이를 위한 자율협약을 맺었어요. 국내 전체 능력(1,470만 톤)의 18~25%예요.
@@ -984,7 +908,7 @@ function NowChapter() {
         공장이 흔들리면 그 앞 도시도 흔들려요. 여수상공회의소 집계로 여수 산업단지에서 일하는 사람은 2025년 1분기 <B>2만 4,686명</B>에서 2026년 1분기 <B>2만 645명</B>으로, 1년 새 <B>16.4%</B> 줄었어요. 여섯 명 가운데 한 명꼴로 줄어든 셈이에요.
       </P>
 
-      <Sub t={596}>그런데 울산에는 새 공장이</Sub>
+      <Sub>그런데 울산에는 새 공장이</Sub>
       <Pic src="new-plant" alt="안전모를 쓴 사람들이 크레인이 서 있는 반짝이는 새 석유화학 공장을 바라보는 그림" />
       <P>
         같은 시기 울산에서는 오히려 새 공장이 올라갔어요. 에쓰오일이 약 <B>9조 원</B>을 들여 지은 석유화학 공장으로, 이름은 아랍어로 ‘매’를 뜻하는 <W k="샤힌" />이에요. 11월 25일 준공 기념식을 열었어요. 에쓰오일의 최대주주는 지난해 한국에 원유를 가장 많이 판 사우디아라비아의 국영 석유회사 아람코예요.
@@ -1015,7 +939,7 @@ function NowChapter() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 6. 금공 노트 — 사업재편과 정책금융 (영상에 없는 장)                       */
+/* 6. 금공 노트 — 사업재편과 정책금융 (금공 준비생을 위한 장)                       */
 /* ------------------------------------------------------------------ */
 
 /** 정책금융의 도구 한 장 */
@@ -1307,14 +1231,14 @@ function OutlookChapter() {
           </>,
         ]}
       />
-      <Sub t={640}>전기차가 늘면 석유는 끝날까</Sub>
+      <Sub>전기차가 늘면 석유는 끝날까</Sub>
       <Pic src="fork-road" alt="갈림길 한가운데 원유 방울이 놓여 있고, 한쪽 길에는 자동차와 비행기가, 다른 쪽에는 비닐·옷·타이어 더미가 있는 그림" />
       <P>
         마지막 질문이에요. 전기차가 늘면 석유는 결국 끝날까요? 답하려면 석유를 두 갈래로 나눠 봐야 해요. 차와 비행기를 움직이는 <B>태우는 석유</B>와, 플라스틱과 옷이 되는 <B>만드는 석유</B>예요. 차는 전기로 바꿀 수 있지만, 비행기 연료와 플라스틱은 아직 마땅한 대안이 비싸요.
       </P>
       <Pic src="saf-plane" alt="공항에서 급유차가 비행기에 연료를 넣고, 옆에 금빛 연료 통과 안전 조끼를 입은 작업자가 서 있는 그림" />
 
-      <Sub t={656}>국제에너지기구가 그린 두 갈래</Sub>
+      <Sub>국제에너지기구가 그린 두 갈래</Sub>
       <P>국제에너지기구(IEA)는 앞으로의 세계 석유 수요를 두 갈래로 그렸어요.</P>
       <div className="grid gap-3 md:grid-cols-2">
         <Note kind="outlook" title="지금 정책이 그대로 이어지면">
@@ -1325,7 +1249,7 @@ function OutlookChapter() {
         </Note>
       </div>
 
-      <Sub t={672}>만드는 석유는 지금 넘쳐요</Sub>
+      <Sub>만드는 석유는 지금 넘쳐요</Sub>
       <P>그런데 ‘만드는 석유’ 쪽은 지금 공급이 넘치는 중이에요.</P>
       <div className="grid gap-3 md:grid-cols-2">
         <Note kind="outlook" title="시장조사기관 ICIS">
@@ -1340,7 +1264,7 @@ function OutlookChapter() {
         <p>주식을 사고팔 신호가 아니라 업계의 흐름을 읽는 방법이에요.</p>
       </Note>
 
-      <Sub t={702}>처음 질문의 답</Sub>
+      <Sub>처음 질문의 답</Sub>
       <div className="rounded-2xl bg-brand-dark px-5 py-5 text-on-primary">
         <p className="type-micro-cap text-on-primary/70">기름 한 방울 안 나는 한국이 기름을 파는 비결은?</p>
         <p className="mt-1.5 type-heading-sm leading-snug [word-break:keep-all]">사 온 원유를 나누고, 다시 쪼개서, 남는 기름을 내다 파는 거예요.</p>
@@ -1349,7 +1273,7 @@ function OutlookChapter() {
         </p>
       </div>
 
-      <Sub t={728}>기름값·석유화학 뉴스 읽는 법, 다섯 줄</Sub>
+      <Sub>기름값·석유화학 뉴스 읽는 법, 다섯 줄</Sub>
       <ol className="space-y-2">
         {FIVE.map((x, i) => (
           <li key={x.k} className="flex gap-3 rounded-2xl bg-canvas px-4 py-3.5 shadow-level-1">
@@ -1367,7 +1291,6 @@ function OutlookChapter() {
         </p>
       </div>
       <News headline="정유 4사 3분기 영업이익 4조 원대">기름을 나눠 판 차이(정제마진)가 본전보다 훨씬 컸다는 뜻이에요. 같은 시기 석유화학 쪽 실적과 나란히 보면, 같은 원유에서 나온 형제가 왜 갈렸는지 보여요.</News>
-      <VideoLink />
       <p className="type-caption text-ink-mute [word-break:keep-all]">
         특정 회사나 주식을 사고팔라고 권하는 글이 아니에요. 회사 숫자는 비교하려고 나란히 놓았을 뿐이고, 전망은 각 기관과 발언자의 의견이에요. 숫자는 2026년 11월 29일 기준이에요.
       </p>
@@ -1399,21 +1322,6 @@ function OutlookChapter() {
   );
 }
 
-function VideoLink() {
-  const id = useContext(VideoCtx);
-  if (!id) return null;
-  return (
-    <a href={watchUrl(id)} target="_blank" rel="noopener noreferrer" className={cn("flex items-center gap-3 rounded-2xl bg-[#ff0033] px-4 py-3.5 text-on-primary shadow-level-1 hover:brightness-105", anim)}>
-      <Play className="h-6 w-6 shrink-0 fill-current" strokeWidth={0} />
-      <span className="min-w-0 flex-1">
-        <span className="block type-body-md font-bold">영상으로 한 번 더 보기</span>
-        <span className="block type-caption text-on-primary/85">{VIDEO_LENGTH} · 금콩 산업 A to Z · 유튜브</span>
-      </span>
-      <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.2} />
-    </a>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 조립                                                                  */
 /* ------------------------------------------------------------------ */
@@ -1425,25 +1333,23 @@ const CHAPTERS: GuideChapter[] = [
   { short: "석유화학", title: "석유화학공장 — 나프타에서 비닐까지", lead: "주유소로 가지 않는 기름이 800도에서 쪼개져 내 물건이 돼요.", bg: "bg-[#f6f4ff]", body: <ChemChapter /> },
   { short: "역사 · 60년", title: "역사 — 울산 60년과 중국", lead: "울산의 첫 정유공장에서, 최고의 손님이 경쟁자가 되기까지.", bg: "bg-[#fffaf3]", body: <HistoryChapter /> },
   { short: "올해 · 성적표", title: "올해 — 정반대 성적표", lead: "기름은 모자라서 벌고, 플라스틱은 넘쳐서 공장을 꺼요.", look: "sweat", bg: "bg-[#fff5f3]", body: <NowChapter /> },
-  { short: "금공 노트", title: "금공 노트 — 사업재편과 정책금융", lead: "영상에 없는 장이에요. 구조조정에 정책금융이 돈을 대는 방식과 논술·면접 쟁점을 정리했어요.", kong: "‘2조 원 지원’은 그냥 주는 돈이 아니에요!", look: "suit", bg: "bg-[#eef1ff]", body: <PolicyChapter /> },
+  { short: "금공 노트", title: "금공 노트 — 사업재편과 정책금융", lead: "금공 준비생을 위한 장이에요. 구조조정에 정책금융이 돈을 대는 방식과 논술·면접 쟁점을 정리했어요.", kong: "‘2조 원 지원’은 그냥 주는 돈이 아니에요!", look: "suit", bg: "bg-[#eef1ff]", body: <PolicyChapter /> },
   { short: "전망 · 정리", title: "전망과 정리 — 석유는 끝날까", lead: "태우는 석유와 만드는 석유, 그리고 내일부터 뉴스 읽는 다섯 줄.", kong: "다음 산업 편에서 또 만나요!", look: "book", bg: "bg-[#f2fbf5]", body: <OutlookChapter /> },
 ];
 
-export function PetrochemGuide({ title, video }: { title: string; video: string | null }) {
+export function PetrochemGuide({ title }: { title: string }) {
   return (
-    <VideoCtx.Provider value={video}>
-      <GlossLayer>
-        <GuideShell
-          chapters={CHAPTERS}
-          eyebrow="금콩 산업 A-Z · 3편 석유화학"
-          heading={title}
-          sub="석유화학을 하나도 몰라도 괜찮아요. 영상으로 봐도, 글로 읽어도 같은 이야기예요. 글에는 금공 준비생을 위한 장을 하나 더 넣었어요."
-          mascot={null}
-          tabsLabel="석유화학 A to Z 목차"
-          cover={<Cover />}
-          coverClass="from-[#ffe8d0]"
-        />
-      </GlossLayer>
-    </VideoCtx.Provider>
+    <GlossLayer>
+      <GuideShell
+        chapters={CHAPTERS}
+        eyebrow="금콩 산업 A-Z · 3편 석유화학"
+        heading={title}
+        sub="석유화학을 하나도 몰라도 괜찮아요. 원유 한 방울을 따라가다 보면 기름값과 석유화학 뉴스가 읽혀요. 금공 준비생을 위한 장도 하나 넣었어요."
+        mascot={null}
+        tabsLabel="석유화학 A to Z 목차"
+        cover={<Cover />}
+        coverClass="from-[#ffe8d0]"
+      />
+    </GlossLayer>
   );
 }

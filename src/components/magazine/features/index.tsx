@@ -33,6 +33,6 @@ export function ArticleFeature({ name, title, video = null }: { name: ArticleFea
     case "feature:semiconductor":
       return <SemiconductorGuide title={title} video={video} />;
     case "feature:petrochem":
-      return <PetrochemGuide title={title} video={video} />;
+      return <PetrochemGuide title={title} />;
   }
 }

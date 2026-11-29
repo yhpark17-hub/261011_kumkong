@@ -315,9 +315,17 @@ function BoldView({ plan, logo, photo }: { plan: ArticleThumbPlan; logo: Logo; p
       <BrandPill kicker={plan.kicker} />
       {block}
       {cap && light && (
-        <Abs style={{ right: 48, bottom: 44, alignItems: "center", padding: "12px 22px 12px 16px", borderRadius: 16, background: "#ff0033", boxShadow: "0 8px 20px rgba(120,0,20,0.3)" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- 재생 세모 */}
-          <img src={svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30"><path d="M7 4.5v15l12-7.5z" fill="#ffffff"/></svg>')} width={30} height={30} alt="" style={{ marginRight: 10 }} />
+        <Abs
+          style={
+            VIDEO_BADGE.has(plan.scene)
+              ? { right: 48, bottom: 44, alignItems: "center", padding: "12px 22px 12px 16px", borderRadius: 16, background: "#ff0033", boxShadow: "0 8px 20px rgba(120,0,20,0.3)" }
+              : { right: 48, bottom: 44, alignItems: "center", padding: "12px 22px", borderRadius: 16, background: VIDEO_NAVY, boxShadow: "0 8px 20px rgba(20,24,70,0.3)" }
+          }
+        >
+          {VIDEO_BADGE.has(plan.scene) && (
+            /* eslint-disable-next-line @next/next/no-img-element -- 재생 세모 */
+            <img src={svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30"><path d="M7 4.5v15l12-7.5z" fill="#ffffff"/></svg>')} width={30} height={30} alt="" style={{ marginRight: 10 }} />
+          )}
           <div style={{ display: "flex", fontFamily: "Jua", fontSize: cap.size + 2, fontWeight: 400, color: C.white, whiteSpace: "nowrap" }}>{cap.lines[0]}</div>
         </Abs>
       )}
@@ -341,8 +349,10 @@ const SCENE_PHOTO: Partial<Record<ArticleThumbPlan["scene"], string>> = {
   oil: "public/magazine/thumbs/oil.jpg",
 };
 
-/** 산업 A-Z 영상 그림 바탕 — 주아체 흰 글자(남색 테두리) + 빨간 영상 배지 */
+/** 산업 A-Z 그림 바탕 — 주아체 흰 글자(남색 테두리) + 아래 배지 */
 const VIDEO_SCENES = new Set<ArticleThumbPlan["scene"]>(["shipyard", "chip", "oil"]);
+/** 그중 영상과 짝인 글 — 배지가 빨간 ▶ 영상 배지 (석유화학 편은 글 단독이라 남색 배지) */
+const VIDEO_BADGE = new Set<ArticleThumbPlan["scene"]>(["shipyard", "chip"]);
 
 async function scenePhoto(scene: ArticleThumbPlan["scene"]): Promise<string | null> {
   const path = SCENE_PHOTO[scene];
