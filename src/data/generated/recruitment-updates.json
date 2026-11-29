@@ -556,37 +556,44 @@
   },
   {
     "companyId": "haewoon",
-    "title": "일반직 채용(일반직 8급)",
-    "period": "2026 상반기 (2026 하반기 공고 미게시)",
+    "title": "2027년도 상반기 한국해운조합 터미널관리직 신입직원 채용",
+    "period": "2026 하반기 (2027 상반기 채용)",
     "status": "confirmed",
+    "headcount": 8,
     "tracks": [
-      "일반직 8급_수도권",
-      "일반직 8급_동남권역",
-      "일반직 8급_서남권역"
+      "터미널관리직 6급 통영 1명",
+      "목포 2명",
+      "해남 1명",
+      "제주 3명(중국어 제한경쟁 1명 포함)",
+      "군산 1명(기계설비 제한경쟁)"
     ],
     "events": [
       {
         "type": "posting",
-        "date": "2026-05-15",
-        "time": "00:00"
+        "date": "2026-11-27"
       },
       {
         "type": "doc",
-        "date": "2026-06-01",
+        "date": "2026-12-12",
         "time": "17:00"
-      }
-    ],
-    "essayQuestions": [
+      },
       {
-        "q": "지원 동기 및 입사 후 포부, 조합직무에 대한 자신의 경쟁력 등을 중심으로 구체적이고 객관적으로 서술하여 주십시오."
+        "type": "interview1",
+        "date": "2026-12-23",
+        "label": "면접",
+        "note": "서울"
+      },
+      {
+        "type": "final",
+        "date": "2026-12-28"
       }
     ],
-    "essayRef": "하이잡(T4) https://www.haijob.co.kr/posting/12474 — 글자 수 제한 미표기",
-    "postingUrl": "https://www.haijob.co.kr/posting/12474",
+    "essayQuestions": [],
+    "postingUrl": "https://www.theksa.or.kr/site/main/board/sub02_01/92007",
+    "sourceUrl": "https://www.theksa.or.kr/site/main/board/sub02_01/92007",
     "confidence": "medium",
-    "updatedAt": "2026-10-13",
-    "note": "2025년에는 2월(일반직 8급)과 10.29~11.13(일반직 8급·전문직 9급·경력) 연 2회 공고. 2026-10-13 기준 하반기 공고 미확인. 전형 일정·필기·인원 원문 미확인.",
-    "sourceUrl": "https://www.haijob.co.kr/posting/12474"
+    "updatedAt": "2026-11-27",
+    "note": "필기 없음. 서류 합격 발표 12.18, 온라인 인성검사 12.18~12.20, 면접 후 신체검사(날짜 미기재). 근무지는 바뀔 수 있음. 일반직 8급 공채는 2026 하반기 공고 미확인(2025년엔 10~11월 공고)."
   },
   {
     "companyId": "hana",
