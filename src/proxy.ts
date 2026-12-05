@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
+  MOVE_ACTIVE,
   MOVE_COOKIES,
   MOVE_HASH,
   MOVE_STORAGE_PREFIXES,
@@ -49,6 +50,8 @@ location.replace(t+"#${MOVE_HASH}"+q)})();`;
 }
 
 export function proxy(request: NextRequest) {
+  // 이사 스위치가 꺼져 있으면 옛 주소도 그대로 (lib/site-move.ts)
+  if (!MOVE_ACTIVE) return NextResponse.next();
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
   if (host !== OLD_HOST) return NextResponse.next();
 

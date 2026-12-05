@@ -13,7 +13,7 @@
  *   node scripts/automation/api.mjs applied <ids.json>          → 승인 건을 저장소에 반영했다고 알리기
  *
  * 환경 변수
- *   KUMKONG_SITE_URL  사이트 주소 (예: https://www.kumkong.com)
+ *   KUMKONG_SITE_URL  사이트 주소 (예: https://kumkong.vercel.app)
  *   AUTOMATION_TOKEN  Vercel 에 넣은 값과 같은 토큰. 네트워크 시크릿으로 프록시가 붙여 주는 경우엔 없어도 됨
  * 토큰 값은 절대 출력하지 않습니다.
  */
@@ -22,7 +22,7 @@ import { readFile, writeFile } from "node:fs/promises";
 const [cmd, file, out] = process.argv.slice(2);
 const base = (process.env.KUMKONG_SITE_URL ?? "").replace(/\/+$/, "");
 if (!/^https?:\/\//.test(base)) {
-  console.error("KUMKONG_SITE_URL 환경 변수가 필요해요 (예: https://www.kumkong.com)");
+  console.error("KUMKONG_SITE_URL 환경 변수가 필요해요 (예: https://kumkong.vercel.app)");
   process.exit(2);
 }
 const token = process.env.AUTOMATION_TOKEN?.trim();

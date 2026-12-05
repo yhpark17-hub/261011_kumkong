@@ -12,8 +12,17 @@
  * proxy 에서도 읽으므로 다른 모듈을 import 하지 않아요.
  */
 
+/**
+ * 이사 스위치 — false 면 옛 주소가 대표 주소로 남고, 옛 주소에서 새 주소로 넘기지 않아요.
+ * 2026-12-05 잠시 멈춤: kumkong.com 은 이날 새로 등록돼서(예전 주인 시절 '도메인 팝니다' 페이지·악성코드 기록도 있음)
+ * 맥아피·RAV 같은 백신이 '위험 사이트'로 막았어요. 새로 생긴 주소를 막는 기간(보통 한 달 안팎)이 지나고
+ * 백신 업체 재검토가 끝나 막히지 않는 걸 확인한 뒤 true 로 바꿔요. 바꾸면 대표 주소·옛 주소 넘김이 함께 켜져요.
+ */
+export const MOVE_ACTIVE = false;
+
 export const PRODUCTION_ORIGIN = "https://www.kumkong.com";
 export const OLD_HOST = "kumkong.vercel.app";
+export const OLD_ORIGIN = `https://${OLD_HOST}`;
 
 /** 새 주소로 넘길 때 # 뒤에 붙는 표시 */
 export const MOVE_HASH = "kk-move=";
