@@ -1,5 +1,6 @@
 import { db, dbConfigured } from "@/lib/server/db";
 import { isAdmin } from "@/lib/server/security";
+import { OLD_HOST } from "@/lib/site-move";
 
 /**
  * 방문 통계 수집 (src/components/analytics/Tracker.tsx 가 보냄)
@@ -18,7 +19,7 @@ function referrerHost(raw: unknown, ownHost: string | null): string | null {
   if (typeof raw !== "string" || !raw) return null;
   try {
     const host = new URL(raw).hostname.replace(/^www\./, "");
-    if (!host || (ownHost && host === ownHost.replace(/^www\./, "").split(":")[0])) return null;
+    if (!host || host === OLD_HOST || (ownHost && host === ownHost.replace(/^www\./, "").split(":")[0])) return null;
     return host.slice(0, 100);
   } catch {
     return null;

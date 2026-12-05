@@ -6,14 +6,13 @@ import { ActivityIndicator, BackHandler, Linking, Platform, StyleSheet, View, ty
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from 'react-native-webview';
 import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
 
-import { SITE_URL, siteUrl } from '@/constants/site';
+import { SITE_ORIGINS, siteUrl } from '@/constants/site';
 import { blockedCss, useBlocks } from '@/hooks/blocks';
 import { useTheme } from '@/hooks/use-theme';
 import { NATIVE_PATH_SOURCES, nativeRoute } from '@/lib/site-links';
 
 /** 사이트가 이걸 보고 머리·하단 탭·광고를 숨기고 '차단' 단추를 보여 줘요 (사이트 lib/app-view.ts) */
 const USER_AGENT_SUFFIX = `KumkongApp/${Constants.expoConfig?.version ?? '1'}`;
-const SITE_ORIGIN = new URL(SITE_URL).origin;
 
 /** 차단 스타일을 넣거나 바꾸는 스크립트 */
 const styleScript = (css: string) =>
@@ -28,12 +27,13 @@ const beforeScript = (css: string) => `(function(){
 document.documentElement.setAttribute('data-app','1');
 var put=function(){${styleScript(css)}};put();document.addEventListener('DOMContentLoaded',put);
 var NATIVE=${JSON.stringify(NATIVE_PATH_SOURCES)}.map(function(s){return new RegExp(s)});
+var SITE=${JSON.stringify(SITE_ORIGINS)};
 document.addEventListener('click',function(e){
   var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||!window.ReactNativeWebView)return;
   var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}
   var msg=null;
   if(u.protocol!=='http:'&&u.protocol!=='https:')msg={type:'external',url:u.href};
-  else if(u.origin!==location.origin)msg={type:'external',url:u.href};
+  else if(u.origin!==location.origin&&SITE.indexOf(u.origin)<0)msg={type:'external',url:u.href};
   else if(NATIVE.some(function(r){return r.test(u.pathname)}))msg={type:'open',path:u.pathname};
   if(!msg)return;
   e.preventDefault();e.stopPropagation();
@@ -104,7 +104,7 @@ export function SiteWebView({ path, style }: { path: string; style?: StyleProp<V
       openExternal(req.url);
       return false;
     }
-    if (u.origin !== SITE_ORIGIN) {
+    if (!SITE_ORIGINS.includes(u.origin)) {
       // 페이지 안에 끼워 넣은 것(동영상 등)은 그대로, 화면 이동만 브라우저로
       if (req.isTopFrame === false) return true;
       openExternal(req.url);

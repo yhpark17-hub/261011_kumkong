@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { PRODUCTION_ORIGIN } from "./site-move";
 
 /**
  * 사이트 기본 주소 (sitemap·OG 이미지·canonical 에 사용)
- * 1) NEXT_PUBLIC_SITE_URL (개인 도메인 연결 시)  2) Vercel 이 자동으로 넣어 주는 운영 주소  3) 로컬
+ * 1) NEXT_PUBLIC_SITE_URL (따로 정했을 때)  2) Vercel 에서는 대표 주소 www.kumkong.com  3) 로컬
+ * Vercel 이 넣어 주는 운영 주소(VERCEL_PROJECT_PRODUCTION_URL)는 '가장 짧은 주소'를 골라서, www 로 넘어가는 kumkong.com 이 잡힐 수 있어 쓰지 않아요.
  */
 function siteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (explicit) return explicit.replace(/\/$/, "");
-  const vercel = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return `https://${vercel}`;
+  const onVercel = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (onVercel) return PRODUCTION_ORIGIN;
   return "http://localhost:3000";
 }
 

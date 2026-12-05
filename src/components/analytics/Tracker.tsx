@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect } from "react";
+import { MOVED_REFERRER } from "@/lib/site-move";
 
 /**
  * 방문 통계 — 페이지 열람과 '실제로 화면에 보인 시간'을 /api/collect 로 보냅니다.
@@ -40,6 +41,20 @@ function send(payload: Record<string, unknown>) {
 /** 처음 들어온 페이지에서만 외부 유입 경로(referrer)를 보냄 */
 let firstView = true;
 
+/** 옛 주소(kumkong.vercel.app)에서 넘어온 첫 화면이면, 옛 주소가 아니라 원래 들어온 곳을 (lib/site-move.ts) */
+function firstReferrer(): string {
+  try {
+    const moved = sessionStorage.getItem(MOVED_REFERRER);
+    if (moved !== null) {
+      sessionStorage.removeItem(MOVED_REFERRER);
+      return moved;
+    }
+  } catch {
+    /* 저장소를 못 쓰면 그냥 referrer */
+  }
+  return document.referrer;
+}
+
 function PageTracker() {
   const pathname = usePathname();
 
@@ -53,7 +68,7 @@ function PageTracker() {
       v: storedId(() => localStorage, "kumkong:vid"),
       s: storedId(() => sessionStorage, "kumkong:sid"),
       w: window.innerWidth,
-      r: firstView ? document.referrer : "",
+      r: firstView ? firstReferrer() : "",
     });
     firstView = false;
 

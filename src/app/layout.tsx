@@ -7,7 +7,9 @@ import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { FeedbackFab, FeedbackHost } from "@/components/feedback/Feedback";
 import { Tracker } from "@/components/analytics/Tracker";
 import { AdsenseScript } from "@/components/app-view";
+import { MovedNotice } from "@/components/layout/MovedNotice";
 import { APP_MODE_SCRIPT } from "@/lib/app-view";
+import { MOVE_RECEIVE_SCRIPT } from "@/lib/site-move";
 import { ADSENSE_CLIENT, OG_IMAGE, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -71,6 +73,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="relative isolate flex min-h-full flex-col">
         {/* 앱 웹뷰 표시 — 그리기 전에 붙여야 머리·탭이 깜빡이지 않아요 */}
         <script dangerouslySetInnerHTML={{ __html: APP_MODE_SCRIPT }} />
+        {/* 옛 주소(kumkong.vercel.app)에서 넘어오며 실어 온 브라우저 기록 받기 — 화면이 기록을 읽기 전에 (lib/site-move.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: MOVE_RECEIVE_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -81,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MobileTabBar />
         <FeedbackFab />
         <FeedbackHost />
+        <MovedNotice />
         <Tracker />
         {ADSENSE_CLIENT && <AdsenseScript client={ADSENSE_CLIENT} />}
       </body>
