@@ -128,9 +128,15 @@ export function CardDeck({
         }}
         className="relative -mx-3 mt-1 flex snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto px-3 pb-1 no-scrollbar focus-visible:outline-offset-0 sm:mx-0 sm:scroll-px-0 sm:px-0"
       >
+        {/*
+          카드 크기: 4:5 는 '최소' 모양이고, 글이 길거나 글자가 크면 카드가 늘어나요(같은 묶음의 카드는 가장 긴 카드에 맞춰 같은 높이).
+          예전엔 칸 자체에 aspect-[4/5] 를 줬는데, 크롬은 글에 맞춰 늘려 주지만 iOS 사파리·카톡 인앱(WebKit)은 4:5 에 고정해
+          카드 안의 글이 아래에서 잘렸어요. 그래서 4:5 는 보이지 않는 받침(span)이 맡고, 카드는 같은 칸에 겹쳐 내용만큼 자라요.
+        */}
         {slides.map((s, i) => (
-          <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${total}`} className="flex aspect-[4/5] w-[84%] shrink-0 snap-start flex-col *:flex-1 sm:w-[330px] md:w-[350px]">
-            {s}
+          <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${total}`} className="grid w-[84%] shrink-0 snap-start sm:w-[330px] md:w-[350px]">
+            <span aria-hidden className="col-start-1 row-start-1 aspect-[4/5]" />
+            <div className="col-start-1 row-start-1 flex min-w-0 flex-col *:flex-1">{s}</div>
           </div>
         ))}
       </div>
