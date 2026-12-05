@@ -48,7 +48,13 @@ export async function generateMetadata({ params }: PageProps<"/companies/[id]">)
   if (!company) return {};
   const r = getRecruitment(id);
   const stat = latestStat(company);
-  const title = `${company.name} 채용 일정·필기·자소서 항목`;
+  // 검색어에 맞춰: '산은 채용'·'캠코 경쟁률'처럼 줄임말로 찾는 사람이 많아요.
+  // 이름에 이미 들어 있는 줄임(신한·우리…)이나 괄호가 붙은 이름에는 덧붙이지 않아요. 경쟁률은 공시가 있을 때만.
+  const alias =
+    company.shortName && !company.name.includes(company.shortName) && !company.name.includes("(")
+      ? `(${company.shortName})`
+      : "";
+  const title = `${company.name}${alias} 채용 일정·필기·${stat?.ratio ? "경쟁률·" : ""}자소서 항목`;
   const description = [
     r ? `${r.title}${r.status === "expected" ? "(예상)" : ""} 서류 마감·필기·면접 일정` : null,
     `필기: ${company.written.ncs.type ?? (company.written.ncs.has === false ? "NCS 없음" : "NCS")}, ${MAJOR_META[company.written.major.type].label}`,
