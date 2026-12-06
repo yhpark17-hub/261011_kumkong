@@ -1,8 +1,8 @@
 /**
  * 금콩 웹사이트 — 앱 API·웹뷰·공유 링크의 기준 주소
- * 새 주소 www.kumkong.com 으로의 이사는 잠시 멈춤 (사이트 src/lib/site-move.ts 의 MOVE_ACTIVE) — 다시 켤 때 여기도 새 주소로
+ * 2026-12-06 www.kumkong.com 으로 이사 (사이트 src/lib/site-move.ts 의 MOVE_ACTIVE 와 맞춰 둬요)
  */
-export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? 'https://kumkong.vercel.app').replace(/\/$/, '');
+export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? 'https://www.kumkong.com').replace(/\/$/, '');
 
 export const siteUrl = (path: string) => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 

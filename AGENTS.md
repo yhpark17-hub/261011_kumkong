@@ -63,7 +63,7 @@ Next.js 16(App Router) + Tailwind v4 · DB는 Turso · `main` 에 푸시하면 V
 ## 6. 작업 흐름 (대화형 작업)
 
 - 고친 뒤 `npm run check`(타입 검사 + eslint)를 돌립니다. 화면이 바뀌면 미리보기(`.claude/launch.json` 의 `kumkong-dev`)로 직접 확인합니다.
-- 로컬 DB(`.env.local`)는 오래된 사본입니다. 데이터에 기대는 화면은 운영 사이트(https://kumkong.vercel.app — 새 주소 www.kumkong.com 으로의 이사는 `src/lib/site-move.ts` 의 MOVE_ACTIVE 스위치)에서 확인합니다.
+- 로컬 DB(`.env.local`)는 오래된 사본입니다. 데이터에 기대는 화면은 운영 사이트(https://www.kumkong.com — 옛 주소 kumkong.vercel.app 은 넘어가요. 이사 스위치는 `src/lib/site-move.ts` 의 MOVE_ACTIVE)에서 확인합니다.
 - 검증이 끝난 작업은 묻지 않고 커밋(한국어 메시지)하고 `git push origin main` 합니다.
 - `.claude/launch.json` 에 임시로 넣은 항목은 커밋 전에 되돌립니다.
 - `mobile/scripts/sync-shared.mjs` 가 앱으로 복사하는 `src/lib` 파일을 고쳤으면 그 스크립트를 다시 돌립니다.
