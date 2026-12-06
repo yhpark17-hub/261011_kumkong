@@ -45,7 +45,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   // 대표 주소(canonical)는 페이지마다 — 여기 두면 따로 안 정한 페이지가 '홈과 같은 페이지'로 알려져요
   // 검색 등록 소유 확인 (네이버 서치어드바이저) — 모든 페이지 <head> 에 들어가요
-  verification: { other: { "naver-site-verification": "47e31a4fc989d1ce09c99baf2d0166d94731c709" } },
+  // 앞: 옛 주소 kumkong.vercel.app · 뒤: 새 주소 www.kumkong.com (2026-12-06). 확인이 풀리지 않게 둘 다 둬요
+  verification: {
+    other: {
+      "naver-site-verification": [
+        "47e31a4fc989d1ce09c99baf2d0166d94731c709",
+        "9c86853950c8b9674921d6a520036d0e01822b49",
+      ],
+    },
+  },
   ...(ADSENSE_CLIENT ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
 };
 
