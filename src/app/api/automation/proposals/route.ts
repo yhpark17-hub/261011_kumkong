@@ -5,6 +5,8 @@ import { saveIncomingProposals } from "@/lib/server/proposals";
 
 /** 새 기관 제안은 받을 때 로고를 찾아요 (한 곳 최대 25초) — 하루 최대 5곳이라 넉넉히 */
 export const maxDuration = 180;
+/** 로고는 국내 기관 누리집에서 받아요 — 해외(도쿄) 서버에서는 막히거나 느린 곳이 많아 서울에서 돌려요 */
+export const preferredRegion = "icn1";
 
 /**
  * 제안 올리기 — 사이트는 바뀌지 않고, 운영자 화면(AI 검토 제안)에 쌓입니다.
