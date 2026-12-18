@@ -52,13 +52,19 @@ async function get(url: string): Promise<{ buf: Buffer; url: string } | null> {
       cache: "no-store",
     });
     // 넘겨받은 끝 주소도 다시 확인 (내부 주소로 넘기는 경우)
-    if (!res.ok || !safeUrl(res.url || u.href)) return null;
+    if (!res.ok || !safeUrl(res.url || u.href)) {
+      console.warn(`[logo] ${res.status} ${u.href}`);
+      return null;
+    }
     const len = Number(res.headers.get("content-length") ?? 0);
     if (len > MAX_BYTES) return null;
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length === 0 || buf.length > MAX_BYTES) return null;
     return { buf, url: res.url || u.href };
-  } catch {
+  } catch (e) {
+    // 어디서 막히는지 운영 로그로 볼 수 있게 (시간 초과·인증서·연결 거부)
+    const err = e as { name?: string; cause?: { code?: string } };
+    console.warn(`[logo] ${err.name === "AbortError" ? "timeout" : (err.cause?.code ?? err.name ?? "error")} ${u.href}`);
     return null;
   } finally {
     clearTimeout(timer);
