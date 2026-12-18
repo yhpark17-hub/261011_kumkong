@@ -1,5 +1,4 @@
 import "server-only";
-import { findLogo } from "../../../scripts/lib/logo-core.mjs";
 
 /**
  * 새 기관 제안(add_company)이 들어올 때 그 기관 로고를 미리 찾아 둬요.
@@ -72,11 +71,15 @@ export async function fetchCompanyLogo(homepage: string | undefined, logoUrl?: s
   if (!home && !logoUrl) return null;
   const override = logoUrl || wideLogoUrl ? { ...(logoUrl ? { url: logoUrl } : {}), ...(wideLogoUrl ? { wide: wideLogoUrl } : {}) } : null;
   // 헤더 가로 로고는 산하 서비스 로고일 때가 많아 쓰지 않아요 — 가로형은 루틴이 준 공식 CI 이미지(wideLogoUrl)로만
-  const work = findLogo({ homepage: home?.href ?? String(logoUrl), override, get, headerWide: false }).then((r) => ({
-    ...(r.avatar ? { avatar: r.avatar.toString("base64"), source: r.source ?? undefined } : {}),
-    ...(r.wide ? { wide: r.wide.toString("base64"), wideSource: r.wideSource ?? undefined } : {}),
-  }));
+  // 그림 처리(sharp)는 여기서만 불러요 — 혹시 못 불러와도 제안 저장(일정 제안 포함)은 그대로 돼요
+  const work = import("../../../scripts/lib/logo-core.mjs")
+    .then(({ findLogo }) => findLogo({ homepage: home?.href ?? String(logoUrl), override, get, headerWide: false }))
+    .then((r) => ({
+      ...(r.avatar ? { avatar: r.avatar.toString("base64"), source: r.source ?? undefined } : {}),
+      ...(r.wide ? { wide: r.wide.toString("base64"), wideSource: r.wideSource ?? undefined } : {}),
+    }));
   const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), TOTAL_MS));
+  work.catch(() => null); // 시간이 넘어 버려진 작업의 실패는 무시
   try {
     const out = await Promise.race([work, timeout]);
     return out && (out.avatar || out.wide) ? out : null;
