@@ -67,8 +67,9 @@ export const viewport: Viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  // 구글 검색 결과 로고 옆 '사이트 이름'. name 을 못 쓰면 alternateName 을 앞에서부터 봐요(한글로 남게 도메인은 넣지 않음)
   name: SITE.name,
-  alternateName: SITE.title,
+  alternateName: ["금콩 채용 캘린더"],
   url: SITE.url,
   description: SITE.description,
   inLanguage: "ko-KR",
