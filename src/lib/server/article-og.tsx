@@ -264,10 +264,14 @@ function BoldView({ plan, logo, photo }: { plan: ArticleThumbPlan; logo: Logo; p
   const em = splitEmphasis(plan.headline);
   // 밝은 그림(영상 그림) — 영상 썸네일과 같은 주아체 흰 글자에 남색 테두리, 강조 말은 노랑
   const light = VIDEO_SCENES.has(plan.scene);
+  // 밝은 바탕의 도형 그림 — 어두운 막 없이 남색 글자에 보라 강조
+  const ink = INK_SCENES.has(plan.scene);
+  const text = ink ? "#13163f" : C.white;
+  const accent = ink ? C.primary : GOLD;
   const giant = em && [...em.big].length <= 7 && !light ? em : null;
   const cap = plan.sub ? fitText(plan.sub, [28, 26, 24, 22], 600, 1) : null;
   const dark = plan.scene === "fund" || plan.scene === "journey" || plan.scene === "tworounds" || plan.scene === "crossing";
-  const shadow = "0 4px 18px rgba(0,0,0,0.35)";
+  const shadow = ink ? "none" : "0 4px 18px rgba(0,0,0,0.35)";
 
   let block: ReactNode;
   if (giant) {
@@ -278,9 +282,9 @@ function BoldView({ plan, logo, photo }: { plan: ArticleThumbPlan; logo: Logo; p
     const total = big + rest;
     block = (
       <Abs style={{ left: 56, top: BOLD_TOP + Math.max(0, (BOLD_H - total) / 2), width: 640, flexDirection: "column" }}>
-        {pre && <Lines lines={pre.lines} style={{ fontSize: pre.size, fontWeight: 800, color: C.white, lineHeight: 1.14, letterSpacing: -1.5, textShadow: shadow, marginBottom: 8 }} />}
-        <div style={{ display: "flex", fontSize: big, fontWeight: 800, color: GOLD, lineHeight: 1, letterSpacing: -big * 0.035, textShadow: "0 8px 0 rgba(0,0,0,0.35)" }}>{giant.big}</div>
-        {post && <Lines lines={post.lines} style={{ marginTop: 10, fontSize: post.size, fontWeight: 800, color: C.white, lineHeight: 1.14, letterSpacing: -1.6, textShadow: shadow }} />}
+        {pre && <Lines lines={pre.lines} style={{ fontSize: pre.size, fontWeight: 800, color: text, lineHeight: 1.14, letterSpacing: -1.5, textShadow: shadow, marginBottom: 8 }} />}
+        <div style={{ display: "flex", fontSize: big, fontWeight: 800, color: accent, lineHeight: 1, letterSpacing: -big * 0.035, textShadow: ink ? "none" : "0 8px 0 rgba(0,0,0,0.35)" }}>{giant.big}</div>
+        {post && <Lines lines={post.lines} style={{ marginTop: 10, fontSize: post.size, fontWeight: 800, color: text, lineHeight: 1.14, letterSpacing: -1.6, textShadow: shadow }} />}
       </Abs>
     );
   } else {
@@ -290,7 +294,7 @@ function BoldView({ plan, logo, photo }: { plan: ArticleThumbPlan; logo: Logo; p
       <VideoHeadline lines={head.lines} em={em?.big ?? null} size={head.size} left={50} top={126} />
     ) : (
       <Abs style={{ left: 56, top: BOLD_TOP + Math.max(0, (BOLD_H - total) / 2), width: 640 }}>
-        <EmLines lines={head.lines} em={em?.big ?? null} color={GOLD} style={{ fontSize: head.size, fontWeight: 800, color: C.white, lineHeight: 1.14, letterSpacing: -2, textShadow: shadow }} />
+        <EmLines lines={head.lines} em={em?.big ?? null} color={accent} style={{ fontSize: head.size, fontWeight: 800, color: text, lineHeight: 1.14, letterSpacing: -2, textShadow: shadow }} />
       </Abs>
     );
   }
@@ -299,7 +303,7 @@ function BoldView({ plan, logo, photo }: { plan: ArticleThumbPlan; logo: Logo; p
     <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "Pretendard" }}>
       <SceneLayer plan={plan} logo={logo} photo={photo} />
       {/* 왼쪽을 어둡게 — 그림 위에서도 글씨가 또렷하게 (밝은 그림은 글씨 테두리로) */}
-      {!light && (
+      {!light && !ink && (
       <Abs
         style={{
           left: 0,
@@ -330,9 +334,9 @@ function BoldView({ plan, logo, photo }: { plan: ArticleThumbPlan; logo: Logo; p
         </Abs>
       )}
       {cap && !light && (
-        <Abs style={{ left: 56, bottom: 52, alignItems: "center", padding: "10px 18px", borderRadius: 14, background: "rgba(255,255,255,0.13)", border: "1.5px solid rgba(255,255,255,0.3)" }}>
-          <div style={{ display: "flex", width: 8, height: 8, borderRadius: 99, background: GOLD, marginRight: 12 }} />
-          <div style={{ display: "flex", fontSize: cap.size, fontWeight: 700, color: C.white, letterSpacing: -0.4, whiteSpace: "nowrap" }}>{cap.lines[0]}</div>
+        <Abs style={{ left: 56, bottom: 52, alignItems: "center", padding: "10px 18px", borderRadius: 14, background: ink ? C.white : "rgba(255,255,255,0.13)", border: ink ? "1.5px solid rgba(83,58,253,0.22)" : "1.5px solid rgba(255,255,255,0.3)" }}>
+          <div style={{ display: "flex", width: 8, height: 8, borderRadius: 99, background: accent, marginRight: 12 }} />
+          <div style={{ display: "flex", fontSize: cap.size, fontWeight: 700, color: text, letterSpacing: -0.4, whiteSpace: "nowrap" }}>{cap.lines[0]}</div>
         </Abs>
       )}
     </div>
@@ -353,6 +357,8 @@ const SCENE_PHOTO: Partial<Record<ArticleThumbPlan["scene"], string>> = {
 const VIDEO_SCENES = new Set<ArticleThumbPlan["scene"]>(["shipyard", "chip", "oil"]);
 /** 그중 영상과 짝인 글 — 배지가 빨간 ▶ 영상 배지 (석유화학 편은 글 단독이라 남색 배지) */
 const VIDEO_BADGE = new Set<ArticleThumbPlan["scene"]>(["shipyard", "chip"]);
+/** 밝은 바탕에 도형으로 그린 장면 — 남색 글자 + 보라 강조 (어두운 막 없음) */
+const INK_SCENES = new Set<ArticleThumbPlan["scene"]>(["stablecoin"]);
 
 async function scenePhoto(scene: ArticleThumbPlan["scene"]): Promise<string | null> {
   const path = SCENE_PHOTO[scene];

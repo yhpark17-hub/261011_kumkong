@@ -217,6 +217,7 @@ export const ARTICLE_SCENES = [
   { key: "shipyard", label: "조선소의 LNG선 (산업 A-Z 영상 그림 · 밝은 글씨 · 영상 배지)" },
   { key: "chip", label: "반도체 칩과 돋보기 (산업 A-Z 영상 그림 · 밝은 글씨 · 영상 배지)" },
   { key: "oil", label: "원유 방울에서 나온 주유기와 비닐봉투 (산업 A-Z 그림 · 밝은 글씨 · 남색 배지)" },
+  { key: "stablecoin", label: "원화 코인과 투명 금고 (코인 1 : 준비자산 1 · 밝은 바탕)" },
   { key: "exam", label: "필기 시험지 · 시계" },
   { key: "interview", label: "면접장" },
   { key: "knowledge", label: "금융 지식 (책 · 차트)" },

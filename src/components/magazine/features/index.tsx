@@ -8,6 +8,7 @@ import { KeximWrittenGuide } from "./KeximWrittenGuide";
 import { PetrochemGuide } from "./PetrochemGuide";
 import { SemiconductorGuide } from "./SemiconductorGuide";
 import { ShipbuildingGuide } from "./ShipbuildingGuide";
+import { StablecoinGuide } from "./StablecoinGuide";
 import { WrittenExamGuide } from "./WrittenExamGuide";
 
 /**
@@ -34,5 +35,7 @@ export function ArticleFeature({ name, title, video = null }: { name: ArticleFea
       return <SemiconductorGuide title={title} video={video} />;
     case "feature:petrochem":
       return <PetrochemGuide title={title} />;
+    case "feature:stablecoin":
+      return <StablecoinGuide title={title} />;
   }
 }
