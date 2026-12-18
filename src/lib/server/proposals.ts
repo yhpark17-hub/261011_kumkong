@@ -196,8 +196,12 @@ export async function saveIncomingProposals(raw: unknown[], runId: string | null
         // 로고: 루틴이 공식 CI 이미지(logoUrl·wideLogoUrl)를 알려 줬으면 그걸, 아니면 누리집 아이콘·헤더 로고에서 찾아요
         const logoUrl = str(op.logoUrl, 500);
         const wideLogoUrl = str(op.wideLogoUrl, 500);
-        const logo = await fetchCompanyLogo(co.homepage, logoUrl && /^https?:\/\//i.test(logoUrl) ? logoUrl : null, wideLogoUrl && /^https?:\/\//i.test(wideLogoUrl) ? wideLogoUrl : null);
+        const okLogoUrl = logoUrl && /^https?:\/\//i.test(logoUrl) ? logoUrl : null;
+        const okWideUrl = wideLogoUrl && /^https?:\/\//i.test(wideLogoUrl) ? wideLogoUrl : null;
+        const logo = await fetchCompanyLogo(co.homepage, okLogoUrl, okWideUrl);
         if (logo) option.logo = logo;
+        if (okLogoUrl) option.logoUrl = okLogoUrl;
+        if (okWideUrl) option.wideLogoUrl = okWideUrl;
       }
       if ((action === "feedback_done" || action === "feedback_delete") && feedbackId == null) {
         invalid = "제보 처리 선택지에는 feedbackId 가 필요해요";
@@ -281,7 +285,14 @@ export async function automationInbox() {
       const o = p.options.find((x) => x.key === p.choice);
       // company 가 있으면 새 기관 — apply-approved.mjs 가 기관 목록에도 더해요
       const add = o?.action === "add_company";
-      return { id: p.id, title: p.title, record: o?.record ?? null, company: add ? (o?.company ?? null) : null, logo: add ? (o?.logo ?? null) : null };
+      return {
+        id: p.id,
+        title: p.title,
+        record: o?.record ?? null,
+        company: add ? (o?.company ?? null) : null,
+        logo: add ? (o?.logo ?? null) : null,
+        logoSource: add && (o?.logoUrl || o?.wideLogoUrl) ? { url: o?.logoUrl, wide: o?.wideLogoUrl } : null,
+      };
     }),
     // 이미 대기 중이거나 최근 45일 안에 처리한 제안 — 같은 dedupeKey 로 다시 올리지 마세요
     knownKeys: keys.rows.map((r) => ({

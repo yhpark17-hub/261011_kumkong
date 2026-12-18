@@ -294,7 +294,7 @@ function OptionCard({ o, recommended, defaultChecked, current }: { o: ProposalOp
       {o.description && <span className="mt-1 block pl-6 type-caption text-ink-secondary">{o.description}</span>}
       {o.company && (
         <span className="mt-3 block pl-6">
-          <NewCompany c={o.company} logo={o.logo} />
+          <NewCompany c={o.company} logo={o.logo} logoUrl={o.logoUrl} wideLogoUrl={o.wideLogoUrl} />
         </span>
       )}
       {o.record && (
@@ -307,7 +307,7 @@ function OptionCard({ o, recommended, defaultChecked, current }: { o: ProposalOp
 }
 
 /** 새로 더할 기관 정보 — 로고 미리보기·이름·분류·소재지·누리집·필기 정보 */
-function NewCompany({ c, logo }: { c: Company; logo?: ProposalOption["logo"] }) {
+function NewCompany({ c, logo, logoUrl, wideLogoUrl }: { c: Company; logo?: ProposalOption["logo"]; logoUrl?: string; wideLogoUrl?: string }) {
   const ncs = c.written.ncs.has === true ? `NCS 있음${c.written.ncs.type ? ` (${c.written.ncs.type})` : ""}` : c.written.ncs.has === false ? "NCS 없음" : "NCS 확인 중";
   const major = c.written.major.type === "unknown" ? "전공 확인 중" : c.written.major.type === "none" ? "전공 없음" : `전공 ${c.written.major.subjects ?? c.written.major.type}`;
   return (
@@ -324,8 +324,24 @@ function NewCompany({ c, logo }: { c: Company; logo?: ProposalOption["logo"] }) 
         <span className="text-ink-mute">
           {logo?.avatar || logo?.wide
             ? `로고 ${[logo.avatar && "아바타", logo.wide && "가로형"].filter(Boolean).join("·")} — 승인하면 함께 들어가요`
-            : "로고 못 찾음 — 승인 뒤 scripts/logo-sources.json 에 공식 CI 이미지를 넣고 fetch-logos.mjs 로 채워요"}
+            : logoUrl || wideLogoUrl
+              ? `서버에서 로고를 받지 못했어요 (해외·클라우드 접속을 막는 누리집). 승인하면 아래 공식 로고 주소를 scripts/logo-sources.json 에 남기니, PC 에서 node scripts/fetch-logos.mjs --only ${c.id} 로 채워요`
+              : "로고 못 찾음 — 승인 뒤 scripts/logo-sources.json 에 공식 CI 이미지를 넣고 PC 에서 fetch-logos.mjs 로 채워요"}
         </span>
+        {(logoUrl || wideLogoUrl) && !(logo?.avatar && logo?.wide) && (
+          <span className="flex gap-3">
+            {logoUrl && (
+              <a href={logoUrl} target="_blank" rel="noopener noreferrer" className="link">
+                공식 심볼
+              </a>
+            )}
+            {wideLogoUrl && (
+              <a href={wideLogoUrl} target="_blank" rel="noopener noreferrer" className="link">
+                공식 가로형
+              </a>
+            )}
+          </span>
+        )}
       </span>
       <span className="block type-body-md font-semibold text-ink">
         {c.name} <span className="font-normal text-ink-mute">({c.shortName} · {c.id})</span>

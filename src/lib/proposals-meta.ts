@@ -28,6 +28,9 @@ export interface ProposalOption {
   company?: Company;
   /** add_company 일 때 미리 찾아 둔 로고 — 승인하면 public/logos/{id}.png · public/logos/wide/{id}.png 로 커밋 */
   logo?: ProposalLogo;
+  /** add_company 일 때 루틴이 찾은 공식 CI 이미지 주소 — 서버가 못 받았으면 승인 때 scripts/logo-sources.json 에 남겨 PC 에서 채워요 */
+  logoUrl?: string;
+  wideLogoUrl?: string;
 }
 
 /** 새 기관 로고 (서버가 제안을 받을 때 찾아 둔 것, base64 PNG) */

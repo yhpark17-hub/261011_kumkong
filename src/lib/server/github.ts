@@ -15,6 +15,7 @@ const FILE = "src/data/generated/recruitment-updates.json";
 const COMPANIES_FILE = "src/data/generated/companies.json";
 const LOGOS_FILE = "src/data/logos.json";
 const WIDE_LOGOS_FILE = "src/data/logos-wide.json";
+const LOGO_SOURCES_FILE = "scripts/logo-sources.json";
 
 export function githubConfig(): { token: string; repo: string; branch: string } | null {
   const token = process.env.GITHUB_TOKEN?.trim();
@@ -149,7 +150,14 @@ export async function upsertRecruitmentRecords(records: Recruitment[], message: 
  * 새 기관 추가: 기관 목록(companies.json) + 첫 채용 일정(recruitment-updates.json) + 로고(있으면 public/logos·logos.json)를 커밋 하나로.
  * 같은 id 가 이미 있으면 바꿔 끼우니 다시 시도해도 두 번 들어가지 않아요.
  */
-export async function addCompanyWithRecord(company: Company, record: Recruitment, logo: ProposalLogo | null | undefined, message: string): Promise<{ commitUrl: string | null }> {
+export async function addCompanyWithRecord(
+  company: Company,
+  record: Recruitment,
+  logo: ProposalLogo | null | undefined,
+  message: string,
+  /** 공식 CI 이미지 주소 — 서버가 로고를 못 받았으면 logo-sources.json 에 남겨, PC 에서 fetch-logos.mjs --only {id} 로 채워요 */
+  logoSource?: { url?: string; wide?: string },
+): Promise<{ commitUrl: string | null }> {
   const changes: Change[] = [
     {
       path: COMPANIES_FILE,
@@ -164,6 +172,13 @@ export async function addCompanyWithRecord(company: Company, record: Recruitment
   if (logo?.wide) {
     changes.push({ path: `public/logos/wide/${company.id}.png`, bytes: Buffer.from(logo.wide, "base64") });
     changes.push({ path: WIDE_LOGOS_FILE, json: setKey(company.id, `/logos/wide/${company.id}.png`) });
+  }
+  if ((!logo?.avatar || !logo?.wide) && (logoSource?.url || logoSource?.wide)) {
+    const entry = { ...(logoSource.url ? { url: logoSource.url } : {}), ...(logoSource.wide ? { wide: logoSource.wide } : {}) };
+    changes.push({
+      path: LOGO_SOURCES_FILE,
+      json: (current) => ({ ...((current && typeof current === "object" ? current : {}) as Record<string, unknown>), [company.id]: entry }),
+    });
   }
   return commitFiles(changes, message);
 }

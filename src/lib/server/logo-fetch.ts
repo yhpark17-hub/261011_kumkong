@@ -18,7 +18,7 @@ export interface FetchedLogo {
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
 const MAX_BYTES = 3 * 1024 * 1024;
-const REQUEST_MS = 8_000;
+const REQUEST_MS = 6_000;
 const TOTAL_MS = 25_000;
 
 /**
@@ -39,7 +39,21 @@ function safeUrl(raw: string): URL | null {
   }
 }
 
-async function get(url: string): Promise<{ buf: Buffer; url: string } | null> {
+/** 한 번 시간 초과·연결 실패한 호스트 — 같은 기관 찾기 안에서는 다시 기다리지 않아요 (해외·클라우드 접속을 막는 누리집이 있어요) */
+type Getter = (url: string) => Promise<{ buf: Buffer; url: string } | null>;
+function makeGet(): Getter {
+  const dead = new Set<string>();
+  return async (url) => {
+    const host = safeUrl(url)?.hostname;
+    if (!host || dead.has(host)) return null;
+    const r = await get(url);
+    if (r === undefined) dead.add(host);
+    return r ?? null;
+  };
+}
+
+/** undefined = 연결 실패·시간 초과(호스트가 막힘), null = 응답은 왔지만 못 씀 */
+async function get(url: string): Promise<{ buf: Buffer; url: string } | null | undefined> {
   const u = safeUrl(url);
   if (!u) return null;
   const ctrl = new AbortController();
@@ -65,7 +79,7 @@ async function get(url: string): Promise<{ buf: Buffer; url: string } | null> {
     // 어디서 막히는지 운영 로그로 볼 수 있게 (시간 초과·인증서·연결 거부)
     const err = e as { name?: string; cause?: { code?: string } };
     console.warn(`[logo] ${err.name === "AbortError" ? "timeout" : (err.cause?.code ?? err.name ?? "error")} ${u.href}`);
-    return null;
+    return undefined;
   } finally {
     clearTimeout(timer);
   }
@@ -79,7 +93,7 @@ export async function fetchCompanyLogo(homepage: string | undefined, logoUrl?: s
   // 헤더 가로 로고는 산하 서비스 로고일 때가 많아 쓰지 않아요 — 가로형은 루틴이 준 공식 CI 이미지(wideLogoUrl)로만
   // 그림 처리(sharp)는 여기서만 불러요 — 혹시 못 불러와도 제안 저장(일정 제안 포함)은 그대로 돼요
   const work = import("../../../scripts/lib/logo-core.mjs")
-    .then(({ findLogo }) => findLogo({ homepage: home?.href ?? String(logoUrl), override, get, headerWide: false }))
+    .then(({ findLogo }) => findLogo({ homepage: home?.href ?? String(logoUrl), override, get: makeGet(), headerWide: false }))
     .then((r) => ({
       ...(r.avatar ? { avatar: r.avatar.toString("base64"), source: r.source ?? undefined } : {}),
       ...(r.wide ? { wide: r.wide.toString("base64"), wideSource: r.wideSource ?? undefined } : {}),

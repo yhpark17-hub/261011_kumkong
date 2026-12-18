@@ -105,6 +105,7 @@ export async function decideProposal(fd: FormData): Promise<void> {
           option.record,
           logo,
           `새 기관: ${option.company.name} (운영자 승인 · 제안 #${p.id})\n\n${p.title}`,
+          { url: option.logoUrl, wide: option.wideLogoUrl },
         );
         await finish(PROPOSAL_STATUS.applied, commitUrl ? `기관·일정 커밋 완료 — 1~2분 뒤 사이트에 반영돼요 ${commitUrl}` : "기관·일정 커밋 완료 — 1~2분 뒤 사이트에 반영돼요");
       } catch (err) {

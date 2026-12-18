@@ -56,7 +56,7 @@ mkdir -p /tmp/kk && node scripts/automation/api.mjs inbox > /tmp/kk/inbox.json
 ```bash
 node scripts/automation/apply-approved.mjs /tmp/kk/inbox.json
 npx tsc --noEmit -p .
-git add src/data/generated/recruitment-updates.json src/data/generated/companies.json public/logos src/data/logos.json src/data/logos-wide.json
+git add src/data/generated/recruitment-updates.json src/data/generated/companies.json public/logos src/data/logos.json src/data/logos-wide.json scripts/logo-sources.json
 git commit -m "일정 반영: 운영자 승인 제안 (자동 점검)"
 git push origin HEAD:main
 node scripts/automation/api.mjs applied applied-ids.json && rm applied-ids.json
@@ -204,6 +204,8 @@ node scripts/apply-updates.mjs /tmp/kk/research.json --preview /tmp/kk/records.j
     "logoUrl": "https://www.knia.or.kr/img/ci/img_ci02.jpg", "wideLogoUrl": "https://www.knia.or.kr/img/ci/img_ci01.jpg" }
   ```
   기관 공식 도메인의 이미지만 쓰세요 (언론사·블로그·위키 이미지 금지). 못 찾으면 비워 두면 돼요 — 운영자가 나중에 넣어요.
+  해외·클라우드 접속을 막는 기관 누리집은 사이트 서버가 그림을 못 받아요. 그래도 주소를 적어 두면 승인 때 `scripts/logo-sources.json` 에
+  남아, PC 에서 `node scripts/fetch-logos.mjs --only <id>` 로 채울 수 있어요.
 - 5단계 `run.summary` 에 "새 기관 n곳 제안" 을 함께 적어요.
 
 ### 5. 제안 올리기 (제안이 0건이어도 꼭)

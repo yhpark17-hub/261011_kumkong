@@ -56,6 +56,14 @@ if (newCompanies.length) {
     }
     console.log(`  로고: ${id}${p.logo.avatar ? " 아바타" : ""}${p.logo.wide ? " 가로형" : ""}`);
   }
+  // 서버가 로고를 못 받은 기관은 공식 CI 이미지 주소를 logo-sources.json 에 — PC 에서 fetch-logos.mjs --only {id} 로 채워요
+  for (const p of approved.filter((x) => x.company && x.logoSource && (!x.logo?.avatar || !x.logo?.wide))) {
+    const file = join(ROOT, "scripts", "logo-sources.json");
+    const src = JSON.parse(await readFile(file, "utf8"));
+    src[p.company.id] = { ...(p.logoSource.url ? { url: p.logoSource.url } : {}), ...(p.logoSource.wide ? { wide: p.logoSource.wide } : {}) };
+    await writeFile(file, `${JSON.stringify(src, null, 2)}\n`);
+    console.log(`  로고 주소 남김: ${p.company.id} → scripts/logo-sources.json (PC 에서 fetch-logos.mjs --only ${p.company.id})`);
+  }
 }
 
 const list = JSON.parse(await readFile(OUT, "utf8"));
