@@ -3359,6 +3359,60 @@
     "sourceUrl": "https://www.newswire.co.kr/newsRead.php?no=1023140"
   },
   {
+    "companyId": "semas",
+    "title": "2026년 소상공인시장진흥공단 하반기 신입직원 채용 공고",
+    "period": "2026 하반기",
+    "status": "confirmed",
+    "headcount": 20,
+    "tracks": [
+      "일반직5급 행정사무일반(일반경쟁) 6명",
+      "행정사무일반(제한경쟁-장애) 2명",
+      "행정사무일반(제한경쟁-보훈) 3명",
+      "행정사무일반(고졸, 제한경쟁) 9명 — 평택·안산·경주·여수·서귀포·서산·속초·충주·남원 각 1명"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-10-14",
+        "note": "공고 10.13.(화), 접수 10.14.(수)부터"
+      },
+      {
+        "type": "doc",
+        "date": "2026-10-27",
+        "time": "14:00",
+        "note": "서류 합격발표 11.6."
+      },
+      {
+        "type": "written",
+        "date": "2026-11-14",
+        "note": "서울 또는 대전(장애·보훈은 대전만) · 일반경쟁 NCS 60문항+직무수행 40·조직이해도 10문항, 제한경쟁 NCS 50+조직이해도 10문항 · 합격발표 11.19., 온라인 인성검사 11.20."
+      },
+      {
+        "type": "interview1",
+        "date": "2026-11-25",
+        "endDate": "2026-11-27",
+        "note": "서울 · 합격발표 12.8.(장애·보훈은 이날 최종발표)"
+      },
+      {
+        "type": "interview2",
+        "date": "2026-12-15",
+        "endDate": "2026-12-16",
+        "note": "대전 · 일반경쟁·고졸만"
+      },
+      {
+        "type": "final",
+        "date": "2026-12-23",
+        "note": "일반경쟁·고졸 기준, 임용 예정 12.31."
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=240&b_idx=57088",
+    "sourceUrl": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=240&b_idx=57088",
+    "confidence": "high",
+    "updatedAt": "2026-12-18",
+    "note": "공단 직원채용 게시판 공고문(2026.10.13.) 기준. 일정은 기관 사정에 따라 변경될 수 있음. 자기소개서 문항은 이번 공고문에 없어 비워 둠."
+  },
+  {
     "companyId": "seoulshinbo",
     "title": "2026년도 서울신용보증재단 신입직원(일반직원) 채용 (제2026인사-08호)",
     "period": "2026 상반기(하반기 공고 없음)",
