@@ -944,112 +944,6 @@ function crossing(): string {
   return `${d}${body}`;
 }
 
-/** 원화 코인 — 보라 디지털 동전 (앞면 ₩, 두께 있음) */
-function wonToken(d: Defs, cx: number, cy: number, r: number, id: string): string {
-  const face = d.lin(`${id}f`, [[0, "#9d8bff"], [0.55, "#6a50ff"], [1, "#4328e0"]], 0, 0, 1, 1);
-  const edge = d.lin(`${id}e`, [[0, "#3a22c4"], [1, "#24128f"]], 0, 0, 1, 1);
-  const k = r / 100;
-  let ticks = "";
-  for (let i = 0; i < 36; i++) {
-    const a = (i * Math.PI) / 18;
-    ticks += `<path d="M${(cx + Math.cos(a) * r * 0.84).toFixed(1)} ${(cy + Math.sin(a) * r * 0.84).toFixed(1)}L${(cx + Math.cos(a) * r * 0.9).toFixed(1)} ${(cy + Math.sin(a) * r * 0.9).toFixed(1)}"/>`;
-  }
-  return (
-    `<circle cx="${cx + 11 * k}" cy="${cy + 9 * k}" r="${r}" fill="${edge}"/>` +
-    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${face}"/>` +
-    `<circle cx="${cx}" cy="${cy}" r="${r - 2.5 * k}" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="${3 * k}"/>` +
-    `<g stroke="#ffffff" stroke-opacity=".55" stroke-width="${3.4 * k}" stroke-linecap="round">${ticks}</g>` +
-    `<circle cx="${cx}" cy="${cy}" r="${r * 0.74}" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".35" stroke-width="${2.5 * k}"/>` +
-    `<path d="M${cx - 43 * k} ${cy - 36 * k}l${19 * k} ${74 * k}l${24 * k} ${-56 * k}l${24 * k} ${56 * k}l${19 * k} ${-74 * k}M${cx - 54 * k} ${cy - 5 * k}h${108 * k}M${cx - 49 * k} ${cy + 15 * k}h${98 * k}" stroke="#ffffff" stroke-width="${10.5 * k}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` +
-    `<path d="M${cx - r * 0.62} ${cy - r * 0.62} a${r * 0.88} ${r * 0.88} 0 0 1 ${r * 0.66} ${-r * 0.25}" stroke="#ffffff" stroke-opacity=".75" stroke-width="${6 * k}" stroke-linecap="round" fill="none"/>`
-  );
-}
-
-/** 지폐 묶음 한 개 (앞면 + 윗면 + 띠지) */
-function billPack(x: number, y: number, w: number, h: number): string {
-  return (
-    `<path d="M${x} ${y}l12 -9h${w}l-12 9z" fill="#a6e6c3"/><path d="M${x + w} ${y}l12 -9v${h}l-12 9z" fill="#3f9d6d"/>` +
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#63c490"/>` +
-    `<path d="M${x + 3} ${y + h * 0.36}h${w - 6}M${x + 3} ${y + h * 0.68}h${w - 6}" stroke="#2f8a5d" stroke-opacity=".45" stroke-width="2"/>` +
-    `<rect x="${x + w * 0.37}" y="${y}" width="${w * 0.26}" height="${h}" fill="#ffffff" fill-opacity=".92"/><path d="M${x + w * 0.37} ${y}l12 -9h${w * 0.26}l-12 9z" fill="#ffffff"/>`
-  );
-}
-
-/** 국채 증서 한 장 (리본 도장) */
-function bondPaper(x: number, y: number, w: number, h: number, rot: number): string {
-  return (
-    `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})">` +
-    `<rect x="${x + 4}" y="${y + 6}" width="${w}" height="${h}" rx="9" fill="#0b1030" opacity=".14"/>` +
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#fffaf0"/>` +
-    `<rect x="${x + 7}" y="${y + 7}" width="${w - 14}" height="${h - 14}" rx="5" fill="none" stroke="#f0b264" stroke-width="3"/>` +
-    `<rect x="${x + w * 0.26}" y="${y + 24}" width="${w * 0.48}" height="11" rx="5.5" fill="#e2913a"/>` +
-    `<path d="M${x + 22} ${y + 52}h${w - 44}M${x + 22} ${y + 68}h${w - 44}M${x + 22} ${y + 84}h${w * 0.36}" stroke="#eccf9f" stroke-width="5" stroke-linecap="round"/>` +
-    `<path d="M${x + w - 42} ${y + h - 34}l-7 26l13 -8l13 8l-7 -26z" fill="#c81a53"/><circle cx="${x + w - 36}" cy="${y + h - 42}" r="16" fill="#ea2261"/><circle cx="${x + w - 36}" cy="${y + h - 42}" r="9" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="2.5"/>` +
-    `</g>`
-  );
-}
-
-/** 스테이블코인 — 떠 있는 원화 코인과, 같은 값의 돈이 든 투명 금고 (밝은 바탕) */
-function stablecoin(): string {
-  const d = new Defs();
-  const sky = d.lin("sky", [[0, "#f3f0ff"], [0.55, "#f7ecfb"], [1, "#ffe6cf"]], 0, 0, 1, 1);
-  const soft = d.blur("soft", 70);
-  const sh = d.blur("sh", 14);
-  const glass = d.lin("gl", [[0, "#ffffff", 0.82], [1, "#e4ddff", 0.5]], 0, 0, 1, 1);
-  const frame = d.lin("fr", [[0, "#8f80e8"], [1, "#5a45c9"]]);
-  const dial = d.lin("dl", [[0, "#ffffff"], [1, "#cfc8f3"]]);
-  const guard = d.lin("gd", [[0, "#3ddc97"], [1, "#12a56c"]]);
-  // 뒤쪽 블록체인 그물
-  const nodes: [number, number, number][] = [[668, 96, 15], [760, 44, 10], [1088, 70, 16], [1160, 168, 11], [1136, 300, 14], [662, 262, 12]];
-  const links = `M668 96L760 44L880 60M1088 70L960 60M1088 70L1160 168L1136 300M668 96L662 262L740 318M1136 300L1056 330`;
-  const net =
-    `<path d="${links}" stroke="#7d68ff" stroke-opacity=".38" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>` +
-    nodes.map(([x, y, r]) => `<rect x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" rx="${r * 0.45}" fill="#ffffff" stroke="#8f7bff" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r * 0.32}" fill="#533afd"/>`).join("");
-  // 금고: 앞면 (694,352)~(1082,574), 깊이 (+44,-34)
-  const X = 694, Y = 356, W = 388, H = 216, DX = 44, DY = 34;
-  let packs = "";
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 2; c++) packs += billPack(X + 22 + c * 94, Y + H - 44 - r * 33, 84, 25);
-  const body =
-    `<path d="M${X} ${Y}l${DX} ${-DY}h${W}l${-DX} ${DY}z" fill="#ffffff" fill-opacity=".6" stroke="${frame}" stroke-width="5" stroke-linejoin="round"/>` +
-    `<path d="M${X + W} ${Y}l${DX} ${-DY}v${H}l${-DX} ${DY}z" fill="#cfc6ff" fill-opacity=".55" stroke="${frame}" stroke-width="5" stroke-linejoin="round"/>` +
-    `<rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="10" fill="${glass}"/>` +
-    packs +
-    bondPaper(X + 268, Y + 36, 98, 128, 7) +
-    bondPaper(X + 226, Y + 50, 98, 128, -5) +
-    `<path d="M${X + 22} ${Y + 20}h150M${X + 190} ${Y + 20}h26" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-opacity=".95"/>` +
-    `<rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="10" fill="none" stroke="${frame}" stroke-width="8"/>` +
-    `<rect x="${X + 26}" y="${Y + H + 2}" width="54" height="14" rx="5" fill="#4a36b4"/><rect x="${X + W - 80}" y="${Y + H + 2}" width="54" height="14" rx="5" fill="#4a36b4"/>`;
-  // 금고 손잡이 (앞면 오른쪽 위 모서리에 걸친 다이얼)
-  const kx = X + W - 2, ky = Y + 84;
-  const knob =
-    `<circle cx="${kx + 3}" cy="${ky + 6}" r="33" fill="#0b1030" opacity=".18"/><circle cx="${kx}" cy="${ky}" r="33" fill="${dial}" stroke="#5a45c9" stroke-width="6"/>` +
-    `<g stroke="#5a45c9" stroke-width="7" stroke-linecap="round"><path d="M${kx - 15} ${ky}h30M${kx} ${ky - 15}v30"/></g><circle cx="${kx}" cy="${ky}" r="7" fill="#533afd"/>`;
-  // 방패 (지키는 사람들)
-  const gx = 1102, gy = 534;
-  const shield =
-    `<path d="M${gx + 4} ${gy - 46}c18 13 36 18 52 19c0 46 -14 76 -52 95c-38 -19 -52 -49 -52 -95c16 -1 34 -6 52 -19z" fill="#0b1030" opacity=".16"/>` +
-    `<path d="M${gx} ${gy - 54}c18 13 36 18 52 19c0 46 -14 76 -52 95c-38 -19 -52 -49 -52 -95c16 -1 34 -6 52 -19z" fill="${guard}" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>` +
-    `<path d="M${gx - 21} ${gy + 4}l15 16l28 -33" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-  const cx = 900, cy = 170;
-  const parts = [
-    bg(sky),
-    blob(1080, 90, 190, "#b9a8ff", soft, 0.6),
-    blob(1120, 560, 200, "#ffb98a", soft, 0.5),
-    blob(640, 600, 170, "#f7b6d6", soft, 0.4),
-    net,
-    shadow(910, 594, 270, 15, sh, 0.24),
-    body,
-    knob,
-    `<ellipse cx="${cx + 8}" cy="326" rx="96" ry="10" fill="#2a1a8f" opacity=".2" filter="${sh}"/>`,
-    `<circle cx="${cx}" cy="${cy}" r="136" fill="#ffffff" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="136" fill="none" stroke="#8f7bff" stroke-opacity=".5" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>`,
-    wonToken(d, cx, cy, 112, "w1"),
-    // 코인과 금고 사이의 ‘=’
-    `<circle cx="${cx}" cy="329" r="35" fill="#0b1030" opacity=".14"/><circle cx="${cx}" cy="324" r="35" fill="#13163f" stroke="#ffffff" stroke-width="6"/><path d="M${cx - 14} 316h28M${cx - 14} 332h28" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>`,
-    shield,
-  ];
-  return `${d}${parts.join("")}`;
-}
-
 export function articleSceneSvg(key: ArticleSceneKey, prop: ScenePropKey = "doc", tone: ArticleTone = "day"): string {
   const inner =
     key === "company"
@@ -1062,10 +956,8 @@ export function articleSceneSvg(key: ArticleSceneKey, prop: ScenePropKey = "doc"
           ? tworounds()
         : key === "crossing"
           ? crossing()
-        : key === "shipyard" || key === "chip" || key === "oil"
+        : key === "shipyard" || key === "chip" || key === "oil" || key === "stablecoin"
           ? ""
-        : key === "stablecoin"
-          ? stablecoin()
         : key === "exam"
           ? exam()
           : key === "interview"
