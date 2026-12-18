@@ -6,7 +6,7 @@ import { getCompany } from "@/lib/data";
 import { PROPOSAL_STATUS } from "@/lib/proposals-meta";
 import { db } from "@/lib/server/db";
 import { FEEDBACK_STATUS } from "@/lib/server/feedback";
-import { githubConfig, upsertRecruitmentRecords } from "@/lib/server/github";
+import { addCompanyWithRecord, githubConfig, upsertRecruitmentRecords } from "@/lib/server/github";
 import { getProposal } from "@/lib/server/proposals";
 import { isAdmin } from "@/lib/server/security";
 
@@ -79,6 +79,24 @@ export async function decideProposal(fd: FormData): Promise<void> {
         await finish(PROPOSAL_STATUS.applied, commitUrl ? `커밋 완료 — 1~2분 뒤 사이트에 반영돼요 ${commitUrl}` : "커밋 완료 — 1~2분 뒤 사이트에 반영돼요", {
           feedback: p.feedbackId != null ? FEEDBACK_STATUS.done : undefined,
         });
+      } catch (err) {
+        await finish(PROPOSAL_STATUS.failed, err instanceof Error ? err.message : "반영 실패");
+      }
+      return done();
+    }
+    case "add_company": {
+      if (!option.company || !option.record) return finish(PROPOSAL_STATUS.failed, "더할 기관 정보나 일정이 없어요");
+      if (!githubConfig()) {
+        await finish(PROPOSAL_STATUS.approved, "승인됨 — 다음 자동 점검 때 저장소에 기관과 일정이 함께 들어가요 (즉시 반영하려면 GITHUB_TOKEN 설정)");
+        return done();
+      }
+      try {
+        const { commitUrl } = await addCompanyWithRecord(
+          option.company,
+          option.record,
+          `새 기관: ${option.company.name} (운영자 승인 · 제안 #${p.id})\n\n${p.title}`,
+        );
+        await finish(PROPOSAL_STATUS.applied, commitUrl ? `기관·일정 커밋 완료 — 1~2분 뒤 사이트에 반영돼요 ${commitUrl}` : "기관·일정 커밋 완료 — 1~2분 뒤 사이트에 반영돼요");
       } catch (err) {
         await finish(PROPOSAL_STATUS.failed, err instanceof Error ? err.message : "반영 실패");
       }

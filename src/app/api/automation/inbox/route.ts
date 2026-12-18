@@ -37,6 +37,8 @@ export async function GET(req: Request) {
     ...inbox,
     recentlyChecked: checked,
     checkQueue,
+    // 사이트에 이미 있는 기관 — 새 기관 찾기(ROUTINE.md 4-2)에서 '목록에 없는 기관'을 가려낼 때 써요
+    companies: COMPANIES.map((c) => ({ id: c.id, name: c.name, shortName: c.shortName, category: c.category })),
     upcoming,
     dataIssues: rows
       .filter((r) => r.issues.length)

@@ -4,7 +4,7 @@
 
 | 모드 | 언제 (한국 시간) | 하는 일 |
 | --- | --- | --- |
-| **점검** | 매일 06:30 · 12:00 · 20:00 | 승인된 일정 반영 → 제보 판단 → 일정 데이터 점검 → 제안 올리기 |
+| **점검** | 매일 06:30 · 12:00 · 20:00 | 승인된 일정 반영 → 제보 판단 → 일정 데이터 점검 → 새 기관 찾기(06:30 만) → 제안 올리기 |
 | **금콩 브리핑 (아침판)** | 매일 06:00 | 그림 카드뉴스 기사 브리핑 한 호 — 기사 4~5건(헤드라인 1, 최대 5건), 기사마다 카드 2~6장(배경 설명 포함) |
 | **브리핑 점심 3문제 (점심판)** | 매일 12:30 | 오늘 아침판 기사로 금공 필기형 3문제(시사·전공·심화) + 용어(짝꿍) + 면접 1문 (토·일은 주말 논술 더) |
 
@@ -31,6 +31,7 @@ mkdir -p /tmp/kk && node scripts/automation/api.mjs inbox > /tmp/kk/inbox.json
 - `knownKeys[]` — 이미 올렸거나 최근 처리된 제안 키. **같은 `dedupeKey` 로 다시 제안하지 마세요** (`rejected` = 운영자가 거절)
 - `recentlyChecked` — 최근 7일 안에 점검한 기관 → 마지막 점검 시각
 - `checkQueue[]` — 점검 순번 10곳: 한 번도 점검 안 한 기관(`lastChecked: null`)이 먼저, 그다음 가장 오래전에 본 기관 순 (`daysSinceCheck`)
+- `companies[]` — 사이트에 이미 있는 기관 전체 (`id`·`name`·`shortName`·`category`) — 4-2 새 기관 찾기에서 씀
 - `dataIssues[]` — 사이트 일정 데이터의 빈 곳 (`none` 일정 없음, `noWritten` 필기 날짜 없음, `staleCycle` 지난 회차만, `lowConfidence` 출처 약함, `oldCheck` 3주 넘게 미확인, `expectedSoon` 예상 일정 임박) + `lastChecked`
 - `upcoming[]` — 오늘부터 사흘 안의 채용 일정 (사이트 데이터 그대로, `expected: true` 는 예상 일정)
 
@@ -55,12 +56,13 @@ mkdir -p /tmp/kk && node scripts/automation/api.mjs inbox > /tmp/kk/inbox.json
 ```bash
 node scripts/automation/apply-approved.mjs /tmp/kk/inbox.json
 npx tsc --noEmit -p .
-git add src/data/generated/recruitment-updates.json
+git add src/data/generated/recruitment-updates.json src/data/generated/companies.json
 git commit -m "일정 반영: 운영자 승인 제안 (자동 점검)"
 git push origin HEAD:main
 node scripts/automation/api.mjs applied applied-ids.json && rm applied-ids.json
 ```
 
+- 승인된 새 기관(`approvedToApply[].company` 가 있는 것)은 같은 스크립트가 `companies.json` 에도 더해요.
 - main 푸시가 거부되면 `claude/schedule-<날짜>` 브랜치로 푸시하고 `gh api repos/{owner}/{repo}/pulls` (REST) 로 PR 을 만든 뒤,
   `applied` 는 호출하지 말고 마지막 메시지에 PR 주소를 남기세요.
 
@@ -130,6 +132,69 @@ node scripts/apply-updates.mjs /tmp/kk/research.json --preview /tmp/kk/records.j
    `report.txt` 의 "확인 필요" 경고(일정 누락·순서 역전·출처 충돌)는 `analysis` 에 옮깁니다.
 6. 제안: `kind: "schedule"`, `companyId`, `dedupeKey: "schedule:<기관id>:<핵심 변경 날짜들>"`,
    선택지 예) `apply`(update_schedule, record = records.json 의 그 기관 레코드 그대로) / `skip`(none, "이번엔 반영 안 함").
+
+### 4-2. 새 기관 찾기 → 새 기관 제안 (하루 한 번, 06:30 점검 때만)
+
+사이트 목록(`companies[]`)에 없는 기관의 신입 공고는 4단계로는 절대 잡히지 않아요 (2026-12 손해보험협회·자동차손해배상진흥원·서울문화재단을 놓쳤어요).
+그래서 하루 한 번 공고 목록을 훑어, **목록에 없는 기관이 지금 신입 공고를 냈으면** 새 기관으로 제안합니다.
+
+**범위** (운영자가 2026-12-18 정함):
+- **금융 쪽**: 금융공기업, 금융 유관기관·금융 협회(손해보험협회·생명보험협회·여신금융협회·금융투자협회·저축은행중앙회·은행연합회 등), 신용보증재단 같은 보증기관, 공제회·공제조합
+- **공공기관 전반**: 잡알리오에 공시되는 공기업·준정부기관·기타공공기관, 지방공기업과 지자체 출연기관(예: 서울문화재단), 정부 출연 연구기관의 일반(행정)직
+- **빼는 것**: 금융이 아닌 일반 사기업, 경력·계약직·기간제·연구직·전문직만 뽑는 공고, 체험형 인턴(운영자가 `interns.ts` 로 따로 관리)
+  — 신입 정규직 공채(또는 채용형 인턴)가 **지금 접수 중이거나 곧 접수하는** 기관만 제안해요
+
+**어디서 찾나**:
+1. 잡알리오 채용정보 최근 공고 (https://job.alio.go.kr/recruit.do) — 신입·정규직 공고를 낸 기관
+2. 지방공기업·출연기관: 클린아이 채용정보 (https://www.cleaneye.go.kr)
+3. 금융 협회·유관기관: 각 기관 누리집 채용 게시판
+4. 자소설닷컴·인크루트·캐치·링커리어의 공기업·금융 공고 목록 — **단서로만**. 날짜는 반드시 기관 공식 공고문으로 확인
+
+**어떻게**:
+- `companies[]` 의 `name`·`shortName` 과 견줘 이미 있는 기관은 빼요 (띄어쓰기·괄호 차이 주의 — 이미 있으면 4단계 일정 수정으로).
+- 하루 **최대 5곳**, 접수 마감이 가까운 순서로. `knownKeys` 에 `company:<id>` 가 있으면 건너뛰어요 (거절된 기관은 45일간 다시 올리지 않음).
+- 기관마다 공식 공고문을 열어 일정(`events`)을 4단계와 같은 규칙으로 정리해요. 정확한 날이 없는 단계는 `note` 에.
+
+**제안 형식** — `kind: "company"`, `companyId` 는 새로 지은 id, 선택지 `add_company` 에 `company`(기관 정보)와 `record`(첫 채용 일정)를 함께:
+
+```json
+{
+  "kind": "company",
+  "title": "새 기관: 손해보험협회 — 2027 상반기 신입 (12.20 마감)",
+  "analysis": "확인: … / 왜 새 기관인지: 사이트 목록에 없음, 금융 협회 / 일정: … / 불확실: …",
+  "companyId": "knia",
+  "confidence": "high",
+  "dedupeKey": "company:knia",
+  "sources": [{ "title": "손해보험협회 채용 공고", "url": "https://…" }],
+  "recommended": "add",
+  "options": [
+    {
+      "key": "add", "label": "기관 추가 + 일정 반영", "action": "add_company",
+      "company": {
+        "id": "knia", "name": "손해보험협회", "shortName": "손보협회", "category": "fininfra", "hq": "서울",
+        "description": "손해보험회사들이 모인 협회로, 업계 공동 업무와 소비자 보호·제도 개선을 맡는다.",
+        "homepage": "https://www.knia.or.kr", "recruitUrl": "https://…", "alioListed": false, "blind": "unknown",
+        "written": { "ncs": { "has": null, "subjects": [] }, "major": { "type": "unknown" }, "extra": [] }
+      },
+      "record": {
+        "companyId": "knia", "title": "2027년 상반기 신입직원 채용", "period": "2027 상반기", "status": "confirmed",
+        "tracks": ["사무"], "events": [{ "type": "posting", "date": "YYYY-MM-DD", "time": "10:00" }, { "type": "doc", "date": "YYYY-MM-DD", "time": "23:59" }],
+        "essayQuestions": [], "postingUrl": "https://공고 주소", "sourceUrl": "https://원문 주소", "confidence": "high", "updatedAt": "YYYY-MM-DD",
+        "note": "날짜가 정확하지 않은 단계는 여기에"
+      }
+    },
+    { "key": "skip", "label": "추가하지 않음", "action": "none" }
+  ]
+}
+```
+
+- `company.id`: 기관 공식 영문 약칭을 소문자로 (영문 소문자로 시작, 2~31자, 소문자·숫자·하이픈). 이미 있는 id 면 거절돼요.
+- `category`: 금융공기업 `finance` · 금융 유관기관·금융 협회·보증재단 `fininfra` · 공제회·공제조합 `mutual` · 그 밖의 공공기관(지방공기업·출연기관 포함) `public`.
+- `shortName`: 달력 칩에 들어갈 6자 안팎. `description`: 무엇을 하는 기관인지 한 문장 (기존 기관처럼 '~한다.' 로 끝맺음).
+- `alioListed`: 잡알리오·알리오 공시 기관이면 `true`. `blind`·`written`: **공고문에 적힌 것만** — 모르면 `unknown`·`has: null` (화면에 '확인 중').
+- `record` 는 이 단계에서 직접 써요 (`apply-updates.mjs` 는 목록에 없는 id 를 빼요). 형식은 4단계 레코드와 같아요.
+- 로고는 없어도 돼요 (화면에 이름 글자 배지). 운영자가 나중에 넣어요.
+- 5단계 `run.summary` 에 "새 기관 n곳 제안" 을 함께 적어요.
 
 ### 5. 제안 올리기 (제안이 0건이어도 꼭)
 

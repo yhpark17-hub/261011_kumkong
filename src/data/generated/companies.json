@@ -3484,5 +3484,30 @@
         "source": "ALIO"
       }
     ]
+  },
+  {
+    "id": "knia",
+    "name": "손해보험협회",
+    "shortName": "손보협회",
+    "category": "fininfra",
+    "hq": "서울",
+    "description": "손해보험회사들이 보험업법에 따라 만든 협회로, 회사 간 업무 질서를 지키고 손해보험업의 건전한 발전을 돕는다.",
+    "homepage": "https://www.knia.or.kr",
+    "recruitUrl": "https://recruit.incruit.com/knia",
+    "alioListed": false,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": null,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": [
+        "인·적성검사"
+      ]
+    },
+    "stats": []
   }
 ]

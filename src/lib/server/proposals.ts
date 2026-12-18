@@ -9,7 +9,7 @@ import {
   type ProposalOption,
   type ProposalSource,
 } from "../proposals-meta";
-import { validateRecord } from "./automation";
+import { validateCompany, validateRecord } from "./automation";
 import { db } from "./db";
 import { FEEDBACK_STATUS } from "./feedback";
 
@@ -24,7 +24,7 @@ function parseJson<T>(raw: unknown, fallback: T): T {
 function toItem(r: Row): ProposalItem {
   return {
     id: Number(r.id),
-    kind: r.kind === "feedback" ? "feedback" : "schedule",
+    kind: r.kind === "feedback" ? "feedback" : r.kind === "company" ? "company" : "schedule",
     title: String(r.title),
     analysis: String(r.analysis),
     companyId: (r.company_id as string | null) ?? null,
@@ -102,7 +102,7 @@ export async function feedbackBodies(ids: number[]): Promise<Map<number, { kind:
 /* 에이전트가 올린 제안 저장                                               */
 /* ------------------------------------------------------------------ */
 
-const ACTIONS = new Set<ProposalAction>(["update_schedule", "feedback_done", "feedback_delete", "none"]);
+const ACTIONS = new Set<ProposalAction>(["update_schedule", "add_company", "feedback_done", "feedback_delete", "none"]);
 
 export interface IncomingResult {
   index: number;
@@ -122,7 +122,7 @@ export async function saveIncomingProposals(raw: unknown[], runId: string | null
       out.push({ index: i, status: "invalid", reason: "객체가 아님" });
       continue;
     }
-    const kind: ProposalKind | null = p.kind === "schedule" || p.kind === "feedback" ? p.kind : null;
+    const kind: ProposalKind | null = p.kind === "schedule" || p.kind === "feedback" || p.kind === "company" ? p.kind : null;
     const title = str(p.title, 200);
     const analysis = str(p.analysis, 8000);
     const companyId = str(p.companyId, 80);
@@ -131,8 +131,13 @@ export async function saveIncomingProposals(raw: unknown[], runId: string | null
       out.push({ index: i, status: "invalid", reason: "kind·title·analysis 필요" });
       continue;
     }
-    if (companyId && !getCompany(companyId)) {
+    // 새 기관 제안은 아직 목록에 없는 id 라서, 기관 검증은 add_company 선택지에서 해요
+    if (companyId && kind !== "company" && !getCompany(companyId)) {
       out.push({ index: i, status: "invalid", reason: `알 수 없는 기관 ${companyId}` });
+      continue;
+    }
+    if (kind === "company" && (!companyId || getCompany(companyId))) {
+      out.push({ index: i, status: "invalid", reason: companyId ? `이미 있는 기관 ${companyId} — schedule 제안으로 올려 주세요` : "새 기관 제안에는 companyId(새 id) 필요" });
       continue;
     }
     if (kind === "feedback" && feedbackId == null) {
@@ -155,11 +160,37 @@ export async function saveIncomingProposals(raw: unknown[], runId: string | null
       }
       const option: ProposalOption = { key, label, action, ...(str(op.description, 600) ? { description: str(op.description, 600)! } : {}) };
       if (action === "update_schedule") {
+        if (kind === "company") {
+          invalid = "새 기관 제안에서는 add_company 를 써 주세요";
+          break;
+        }
         const rec = validateRecord(op.record, companyId);
         if (typeof rec === "string") {
           invalid = rec;
           break;
         }
+        option.record = rec;
+      }
+      if (action === "add_company") {
+        if (kind !== "company") {
+          invalid = "add_company 는 새 기관(company) 제안에서만 써요";
+          break;
+        }
+        const co = validateCompany(op.company);
+        if (typeof co === "string") {
+          invalid = co;
+          break;
+        }
+        if (co.id !== companyId) {
+          invalid = "제안의 companyId 와 company.id 가 달라요";
+          break;
+        }
+        const rec = validateRecord(op.record, companyId, co.id);
+        if (typeof rec === "string") {
+          invalid = rec;
+          break;
+        }
+        option.company = co;
         option.record = rec;
       }
       if ((action === "feedback_done" || action === "feedback_delete") && feedbackId == null) {
@@ -240,11 +271,11 @@ export async function automationInbox() {
       sourceUrl: (r.source_url as string | null) ?? null,
       createdAt: new Date(Number(r.created_at)).toISOString(),
     })),
-    approvedToApply: approved.rows.map(toItem).map((p) => ({
-      id: p.id,
-      title: p.title,
-      record: p.options.find((o) => o.key === p.choice)?.record ?? null,
-    })),
+    approvedToApply: approved.rows.map(toItem).map((p) => {
+      const o = p.options.find((x) => x.key === p.choice);
+      // company 가 있으면 새 기관 — apply-approved.mjs 가 기관 목록에도 더해요
+      return { id: p.id, title: p.title, record: o?.record ?? null, company: o?.action === "add_company" ? (o.company ?? null) : null };
+    }),
     // 이미 대기 중이거나 최근 45일 안에 처리한 제안 — 같은 dedupeKey 로 다시 올리지 마세요
     knownKeys: keys.rows.map((r) => ({
       key: String(r.dedupe_key),

@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash, timingSafeEqual } from "node:crypto";
-import { getCompany } from "../data";
-import type { EventType, Recruitment, ScheduleEvent } from "../types";
+import { COMPANIES, getCompany } from "../data";
+import type { Blind, Category, Company, EventType, MajorType, Recruitment, ScheduleEvent } from "../types";
 import { db } from "./db";
 import { githubConfig } from "./github";
 
@@ -129,12 +129,15 @@ const validDate = (v: unknown) => {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v ? v : undefined;
 };
 
-/** 올바른 Recruitment 레코드면 정리해서 돌려주고, 아니면 이유 문자열 */
-export function validateRecord(raw: unknown, companyId: string | null): Recruitment | string {
+/**
+ * 올바른 Recruitment 레코드면 정리해서 돌려주고, 아니면 이유 문자열
+ * newCompanyId: 새 기관 추가 제안이면 아직 목록에 없는 그 기관 id 를 허용해요
+ */
+export function validateRecord(raw: unknown, companyId: string | null, newCompanyId?: string): Recruitment | string {
   if (!raw || typeof raw !== "object") return "record 가 없어요";
   const r = raw as Record<string, unknown>;
   const id = s(r.companyId, 80);
-  if (!id || !getCompany(id)) return `알 수 없는 기관 id: ${String(r.companyId)}`;
+  if (!id || (!getCompany(id) && id !== newCompanyId)) return `알 수 없는 기관 id: ${String(r.companyId)}`;
   if (companyId && id !== companyId) return "제안의 기관과 record 의 기관이 달라요";
   if (!Array.isArray(r.events) || r.events.length === 0 || r.events.length > 40) return "events 가 비었거나 너무 많아요";
 
@@ -190,5 +193,71 @@ export function validateRecord(raw: unknown, companyId: string | null): Recruitm
     ...(confidence ? { confidence } : {}),
     updatedAt: validDate(r.updatedAt) ?? new Date().toISOString().slice(0, 10),
     ...(s(r.note, 3000) ? { note: s(r.note, 3000) } : {}),
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* 새 기관 검증 (add_company)                                            */
+/* ------------------------------------------------------------------ */
+
+const CATEGORIES = new Set<Category>(["finance", "fininfra", "public", "mutual", "assoc", "bank", "insurance", "capital"]);
+const BLINDS = new Set<Blind>(["full", "partial", "none", "unknown"]);
+const MAJORS = new Set<MajorType>(["none", "integrated", "single", "unknown"]);
+const ID = /^[a-z][a-z0-9-]{1,30}$/;
+const plainName = (n: string) => n.replace(/[\s()（）·]/g, "");
+
+/**
+ * 아직 사이트에 없는 기관이면 정리해서 돌려주고, 아니면 이유 문자열.
+ * 필기 정보는 공고에 있는 것만 — 모르면 '확인 중'(null·unknown)으로 둬요.
+ */
+export function validateCompany(raw: unknown): Company | string {
+  if (!raw || typeof raw !== "object") return "company 가 없어요";
+  const c = raw as Record<string, unknown>;
+  const id = s(c.id, 31);
+  const name = s(c.name, 60);
+  const shortName = s(c.shortName, 12);
+  const description = s(c.description, 300);
+  const category = c.category as Category;
+  if (!id || !ID.test(id)) return "company.id 는 영문 소문자로 시작하는 2~31자 (영문 소문자·숫자·하이픈)";
+  if (getCompany(id)) return `이미 있는 기관 id: ${id} — 일정 수정(schedule) 제안으로 올려 주세요`;
+  if (!name || !shortName || !description) return "company.name·shortName·description 필요";
+  const dup = COMPANIES.find((x) => plainName(x.name) === plainName(name));
+  if (dup) return `이미 있는 기관: ${dup.name} (${dup.id}) — 일정 수정(schedule) 제안으로 올려 주세요`;
+  if (!CATEGORIES.has(category)) return `company.category 는 ${[...CATEGORIES].join("·")} 중 하나`;
+
+  const w = (c.written ?? {}) as Record<string, unknown>;
+  const ncs = (w.ncs ?? {}) as Record<string, unknown>;
+  const major = (w.major ?? {}) as Record<string, unknown>;
+  const list = (v: unknown, max: number) => (Array.isArray(v) ? v.map((x) => s(x, 200)).filter((x): x is string => Boolean(x)).slice(0, max) : []);
+  const num = (v: unknown) => (typeof v === "number" && v > 0 && v < 1000 ? Math.round(v) : undefined);
+
+  return {
+    id,
+    name,
+    shortName,
+    category,
+    ...(s(c.hq, 20) ? { hq: s(c.hq, 20) } : {}),
+    description,
+    ...(url(c.homepage) ? { homepage: url(c.homepage) } : {}),
+    ...(url(c.recruitUrl) ? { recruitUrl: url(c.recruitUrl) } : {}),
+    alioListed: c.alioListed === true,
+    blind: BLINDS.has(c.blind as Blind) ? (c.blind as Blind) : "unknown",
+    written: {
+      ncs: {
+        has: ncs.has === true ? true : ncs.has === false ? false : null,
+        ...(s(ncs.type, 40) ? { type: s(ncs.type, 40) } : {}),
+        subjects: list(ncs.subjects, 12),
+        ...(num(ncs.questions) ? { questions: num(ncs.questions) } : {}),
+        ...(num(ncs.minutes) ? { minutes: num(ncs.minutes) } : {}),
+      },
+      major: {
+        type: MAJORS.has(major.type as MajorType) ? (major.type as MajorType) : "unknown",
+        ...(s(major.subjects, 400) ? { subjects: s(major.subjects, 400) } : {}),
+        ...(num(major.minutes) ? { minutes: num(major.minutes) } : {}),
+      },
+      extra: list(w.extra, 8),
+      ...(s(w.note, 600) ? { note: s(w.note, 600) } : {}),
+    },
+    stats: [],
   };
 }

@@ -10,7 +10,7 @@ import { CompanyAvatar, cn } from "@/components/ui";
 import { formatPostDateTime } from "@/lib/board-meta";
 import { getCompany, getRecruitment } from "@/lib/data";
 import { FEEDBACK_KINDS, isFeedbackKind } from "@/lib/feedback-meta";
-import { EVENT_META } from "@/lib/meta";
+import { CATEGORY_META, EVENT_META } from "@/lib/meta";
 import {
   CONFIDENCE_META,
   KIND_META,
@@ -19,7 +19,7 @@ import {
   type ProposalItem,
   type ProposalOption,
 } from "@/lib/proposals-meta";
-import type { Recruitment, ScheduleEvent } from "@/lib/types";
+import type { Company, Recruitment, ScheduleEvent } from "@/lib/types";
 import { requireAdmin } from "@/lib/server/admin";
 import { lastRun, setupStatus } from "@/lib/server/automation";
 import { todayKST } from "@/lib/date";
@@ -146,6 +146,8 @@ function ProposalCard({
   const status = PROPOSAL_STATUS_META[p.status] ?? PROPOSAL_STATUS_META[0];
   const pending = p.status === PROPOSAL_STATUS.pending;
   const chosen = p.options.find((o) => o.key === p.choice);
+  // 새 기관 제안: 아직 목록에 없는 기관 — 선택지에 실린 기관 정보로 이름을 보여 줘요
+  const proposed = company ? undefined : p.options.find((o) => o.company)?.company;
 
   return (
     <section className="card overflow-hidden shadow-level-1">
@@ -158,6 +160,11 @@ function ProposalCard({
             <CompanyAvatar company={company} size="sm" />
             {company.name}
           </Link>
+        )}
+        {proposed && (
+          <span className="type-caption font-semibold text-ink-secondary">
+            {proposed.name} <span className="font-normal text-ink-mute">· 아직 사이트에 없는 기관</span>
+          </span>
         )}
         <span className="ml-auto tabular type-micro text-ink-mute">
           #{p.id} · {formatPostDateTime(p.createdAt)}
@@ -266,6 +273,11 @@ function OptionCard({ o, recommended, defaultChecked, current }: { o: ProposalOp
         <span className="tag bg-canvas-soft text-ink-mute">{ACTION_LABEL[o.action]}</span>
       </span>
       {o.description && <span className="mt-1 block pl-6 type-caption text-ink-secondary">{o.description}</span>}
+      {o.company && (
+        <span className="mt-3 block pl-6">
+          <NewCompany c={o.company} />
+        </span>
+      )}
       {o.record && (
         <span className="mt-3 block pl-6">
           <ScheduleDiff current={current} next={o.record} />
@@ -275,8 +287,39 @@ function OptionCard({ o, recommended, defaultChecked, current }: { o: ProposalOp
   );
 }
 
+/** 새로 더할 기관 정보 — 이름·분류·소재지·누리집·필기 정보 */
+function NewCompany({ c }: { c: Company }) {
+  const ncs = c.written.ncs.has === true ? `NCS 있음${c.written.ncs.type ? ` (${c.written.ncs.type})` : ""}` : c.written.ncs.has === false ? "NCS 없음" : "NCS 확인 중";
+  const major = c.written.major.type === "unknown" ? "전공 확인 중" : c.written.major.type === "none" ? "전공 없음" : `전공 ${c.written.major.subjects ?? c.written.major.type}`;
+  return (
+    <span className="block rounded-md bg-canvas-soft p-3 type-caption text-ink-secondary">
+      <span className="block type-body-md font-semibold text-ink">
+        {c.name} <span className="font-normal text-ink-mute">({c.shortName} · {c.id})</span>
+      </span>
+      <span className="mt-0.5 block">
+        {CATEGORY_META[c.category]?.label ?? c.category}
+        {c.hq ? ` · ${c.hq}` : ""} · 블라인드 {c.blind} · {ncs} · {major}
+      </span>
+      <span className="mt-1 block">{c.description}</span>
+      <span className="mt-1 flex flex-wrap gap-x-3">
+        {c.homepage && (
+          <a href={c.homepage} target="_blank" rel="noopener noreferrer" className="link">
+            누리집
+          </a>
+        )}
+        {c.recruitUrl && (
+          <a href={c.recruitUrl} target="_blank" rel="noopener noreferrer" className="link">
+            채용 페이지
+          </a>
+        )}
+      </span>
+    </span>
+  );
+}
+
 const ACTION_LABEL: Record<ProposalOption["action"], string> = {
   update_schedule: "일정 데이터 반영",
+  add_company: "기관 추가 + 일정 반영",
   feedback_done: "제보 처리 완료",
   feedback_delete: "제보 삭제",
   none: "변경 없음",
