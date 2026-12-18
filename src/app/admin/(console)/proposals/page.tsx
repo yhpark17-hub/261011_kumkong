@@ -219,6 +219,25 @@ function ProposalCard({
                 <OptionCard key={o.key} o={o} recommended={o.key === p.recommended} defaultChecked={o.key === (p.recommended ?? p.options[0]?.key)} current={current} />
               ))}
             </fieldset>
+            {p.options.some((o) => o.logo?.avatar || o.logo?.wide) && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border border-hairline px-3 py-2 type-caption text-ink-secondary">
+                <input type="hidden" name="logoChoice" value="1" />
+                <span className="font-semibold text-ink">새 기관 로고</span>
+                {p.options.some((o) => o.logo?.avatar) && (
+                  <label className="inline-flex items-center gap-1.5">
+                    <input type="checkbox" name="includeAvatar" value="1" defaultChecked className="accent-[#533afd]" />
+                    아바타 넣기
+                  </label>
+                )}
+                {p.options.some((o) => o.logo?.wide) && (
+                  <label className="inline-flex items-center gap-1.5">
+                    <input type="checkbox" name="includeWide" value="1" defaultChecked className="accent-[#533afd]" />
+                    가로형 넣기
+                  </label>
+                )}
+                <span className="text-ink-mute">엉뚱한 로고(산하 서비스·흐린 아이콘)면 빼고 승인하세요</span>
+              </div>
+            )}
             <input name="note" placeholder="메모 (선택) — 나중에 참고할 이유" maxLength={1000} className="input w-full" />
             <div className="flex flex-wrap justify-end gap-2">
               <button type="submit" name="decision" value="reject" className="btn btn-sm btn-toggle">
@@ -275,7 +294,7 @@ function OptionCard({ o, recommended, defaultChecked, current }: { o: ProposalOp
       {o.description && <span className="mt-1 block pl-6 type-caption text-ink-secondary">{o.description}</span>}
       {o.company && (
         <span className="mt-3 block pl-6">
-          <NewCompany c={o.company} />
+          <NewCompany c={o.company} logo={o.logo} />
         </span>
       )}
       {o.record && (
@@ -287,12 +306,27 @@ function OptionCard({ o, recommended, defaultChecked, current }: { o: ProposalOp
   );
 }
 
-/** 새로 더할 기관 정보 — 이름·분류·소재지·누리집·필기 정보 */
-function NewCompany({ c }: { c: Company }) {
+/** 새로 더할 기관 정보 — 로고 미리보기·이름·분류·소재지·누리집·필기 정보 */
+function NewCompany({ c, logo }: { c: Company; logo?: ProposalOption["logo"] }) {
   const ncs = c.written.ncs.has === true ? `NCS 있음${c.written.ncs.type ? ` (${c.written.ncs.type})` : ""}` : c.written.ncs.has === false ? "NCS 없음" : "NCS 확인 중";
   const major = c.written.major.type === "unknown" ? "전공 확인 중" : c.written.major.type === "none" ? "전공 없음" : `전공 ${c.written.major.subjects ?? c.written.major.type}`;
   return (
     <span className="block rounded-md bg-canvas-soft p-3 type-caption text-ink-secondary">
+      <span className="mb-2 flex flex-wrap items-center gap-3">
+        {logo?.avatar ? (
+          // eslint-disable-next-line @next/next/no-img-element -- 제안에 담긴 로고 미리보기 (data: PNG)
+          <img src={`data:image/png;base64,${logo.avatar}`} alt={`${c.name} 로고`} width={48} height={48} className="h-12 w-12 rounded-md border border-hairline bg-canvas object-contain p-1" />
+        ) : null}
+        {logo?.wide ? (
+          // eslint-disable-next-line @next/next/no-img-element -- 제안에 담긴 가로형 로고 미리보기 (data: PNG)
+          <img src={`data:image/png;base64,${logo.wide}`} alt={`${c.name} 가로형 로고`} className="h-10 w-auto max-w-[200px] rounded-md border border-hairline bg-canvas object-contain p-1" />
+        ) : null}
+        <span className="text-ink-mute">
+          {logo?.avatar || logo?.wide
+            ? `로고 ${[logo.avatar && "아바타", logo.wide && "가로형"].filter(Boolean).join("·")} — 승인하면 함께 들어가요`
+            : "로고 못 찾음 — 승인 뒤 scripts/logo-sources.json 에 공식 CI 이미지를 넣고 fetch-logos.mjs 로 채워요"}
+        </span>
+      </span>
       <span className="block type-body-md font-semibold text-ink">
         {c.name} <span className="font-normal text-ink-mute">({c.shortName} · {c.id})</span>
       </span>

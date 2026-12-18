@@ -26,6 +26,18 @@ export interface ProposalOption {
   record?: Recruitment;
   /** add_company 일 때 새로 더할 기관 (src/data/generated/companies.json 의 한 항목) */
   company?: Company;
+  /** add_company 일 때 미리 찾아 둔 로고 — 승인하면 public/logos/{id}.png · public/logos/wide/{id}.png 로 커밋 */
+  logo?: ProposalLogo;
+}
+
+/** 새 기관 로고 (서버가 제안을 받을 때 찾아 둔 것, base64 PNG) */
+export interface ProposalLogo {
+  /** 128×128 아바타 */
+  avatar?: string;
+  /** 가로형, 최대 480×120 */
+  wide?: string;
+  source?: string;
+  wideSource?: string;
 }
 
 export interface ProposalSource {

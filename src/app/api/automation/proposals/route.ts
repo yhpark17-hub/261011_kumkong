@@ -3,6 +3,9 @@ import { automationAuthorized, json, recordChecked, recordRun, unauthorized } fr
 import { dbConfigured } from "@/lib/server/db";
 import { saveIncomingProposals } from "@/lib/server/proposals";
 
+/** 새 기관 제안은 받을 때 로고를 찾아요 (한 곳 최대 25초) — 하루 최대 5곳이라 넉넉히 */
+export const maxDuration = 180;
+
 /**
  * 제안 올리기 — 사이트는 바뀌지 않고, 운영자 화면(AI 검토 제안)에 쌓입니다.
  * body: { runId?, run?: { summary, checked?, drafts?, checkedCompanies?: string[] }, proposals: Proposal[] }

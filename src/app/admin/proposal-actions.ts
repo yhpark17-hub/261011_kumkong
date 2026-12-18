@@ -90,10 +90,20 @@ export async function decideProposal(fd: FormData): Promise<void> {
         await finish(PROPOSAL_STATUS.approved, "승인됨 — 다음 자동 점검 때 저장소에 기관과 일정이 함께 들어가요 (즉시 반영하려면 GITHUB_TOKEN 설정)");
         return done();
       }
+      // 운영자가 승인 화면에서 뺀 로고는 넣지 않아요 (다시 시도할 때는 이 칸이 없어 제안에 담긴 그대로)
+      const pick = fd.get("logoChoice") === "1";
+      const logo = option.logo
+        ? {
+            ...option.logo,
+            avatar: !pick || fd.get("includeAvatar") === "1" ? option.logo.avatar : undefined,
+            wide: !pick || fd.get("includeWide") === "1" ? option.logo.wide : undefined,
+          }
+        : undefined;
       try {
         const { commitUrl } = await addCompanyWithRecord(
           option.company,
           option.record,
+          logo,
           `새 기관: ${option.company.name} (운영자 승인 · 제안 #${p.id})\n\n${p.title}`,
         );
         await finish(PROPOSAL_STATUS.applied, commitUrl ? `기관·일정 커밋 완료 — 1~2분 뒤 사이트에 반영돼요 ${commitUrl}` : "기관·일정 커밋 완료 — 1~2분 뒤 사이트에 반영돼요");

@@ -528,5 +528,16 @@
                              "width":  321,
                              "height":  209
                          }
-            }
+            },
+    "knia":  {
+                 "url":  "https://www.knia.or.kr/img/ci/img_ci02.jpg",
+                 "kind":  "symbol",
+                 "crop":  {
+                              "left":  182,
+                              "top":  19,
+                              "width":  90,
+                              "height":  81
+                          },
+                 "wide":  "https://www.knia.or.kr/img/ci/img_ci01.jpg"
+             }
 }

@@ -56,13 +56,14 @@ mkdir -p /tmp/kk && node scripts/automation/api.mjs inbox > /tmp/kk/inbox.json
 ```bash
 node scripts/automation/apply-approved.mjs /tmp/kk/inbox.json
 npx tsc --noEmit -p .
-git add src/data/generated/recruitment-updates.json src/data/generated/companies.json
+git add src/data/generated/recruitment-updates.json src/data/generated/companies.json public/logos src/data/logos.json src/data/logos-wide.json
 git commit -m "일정 반영: 운영자 승인 제안 (자동 점검)"
 git push origin HEAD:main
 node scripts/automation/api.mjs applied applied-ids.json && rm applied-ids.json
 ```
 
-- 승인된 새 기관(`approvedToApply[].company` 가 있는 것)은 같은 스크립트가 `companies.json` 에도 더해요.
+- 승인된 새 기관(`approvedToApply[].company` 가 있는 것)은 같은 스크립트가 `companies.json` 에도 더하고, 로고(`logo`)가 있으면
+  `public/logos/{id}.png`·`public/logos/wide/{id}.png` 와 `logos.json`·`logos-wide.json` 에도 넣어요.
 - main 푸시가 거부되면 `claude/schedule-<날짜>` 브랜치로 푸시하고 `gh api repos/{owner}/{repo}/pulls` (REST) 로 PR 을 만든 뒤,
   `applied` 는 호출하지 말고 마지막 메시지에 PR 주소를 남기세요.
 
@@ -193,7 +194,16 @@ node scripts/apply-updates.mjs /tmp/kk/research.json --preview /tmp/kk/records.j
 - `shortName`: 달력 칩에 들어갈 6자 안팎. `description`: 무엇을 하는 기관인지 한 문장 (기존 기관처럼 '~한다.' 로 끝맺음).
 - `alioListed`: 잡알리오·알리오 공시 기관이면 `true`. `blind`·`written`: **공고문에 적힌 것만** — 모르면 `unknown`·`has: null` (화면에 '확인 중').
 - `record` 는 이 단계에서 직접 써요 (`apply-updates.mjs` 는 목록에 없는 id 를 빼요). 형식은 4단계 레코드와 같아요.
-- 로고는 없어도 돼요 (화면에 이름 글자 배지). 운영자가 나중에 넣어요.
+- **로고**: 사이트가 제안을 받을 때 그 기관 누리집(`homepage`)의 아이콘·헤더 로고에서 자동으로 찾아, 운영자 화면에 미리 보여 주고 승인하면 함께 넣어요.
+  누리집 아이콘이 작거나 없는 기관이 많으니, 기관 누리집의 **CI 소개 페이지**(보통 '기관 소개 → CI')에서 공식 로고 이미지를 찾아
+  선택지에 함께 적어 주세요 — PNG·JPG·GIF 주소만 (SVG 안 됨):
+  - `"logoUrl"`: 정사각형에 가까운 심볼(마크) 이미지 — 128px 아바타가 돼요
+  - `"wideLogoUrl"`: 심볼+기관명 가로 조합 이미지 — 기관 페이지 머리에 쓰여요
+  ```json
+  { "key": "add", "label": "기관 추가 + 일정 반영", "action": "add_company", "company": { … }, "record": { … },
+    "logoUrl": "https://www.knia.or.kr/img/ci/img_ci02.jpg", "wideLogoUrl": "https://www.knia.or.kr/img/ci/img_ci01.jpg" }
+  ```
+  기관 공식 도메인의 이미지만 쓰세요 (언론사·블로그·위키 이미지 금지). 못 찾으면 비워 두면 돼요 — 운영자가 나중에 넣어요.
 - 5단계 `run.summary` 에 "새 기관 n곳 제안" 을 함께 적어요.
 
 ### 5. 제안 올리기 (제안이 0건이어도 꼭)

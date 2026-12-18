@@ -4,16 +4,24 @@
  *   node scripts/automation/apply-approved.mjs inbox.json
  *
  * inbox.json 은 `api.mjs inbox` 출력. approvedToApply[].record 를 기관별로 덮어씁니다.
- * approvedToApply[].company 가 있으면 새 기관 — src/data/generated/companies.json 에도 더합니다.
+ * approvedToApply[].company 가 있으면 새 기관 — src/data/generated/companies.json 에도 더하고,
+ * approvedToApply[].logo(base64 PNG)가 있으면 public/logos/{id}.png · public/logos/wide/{id}.png 와 logos.json · logos-wide.json 에도 넣습니다.
  * 반영한 제안 id 목록을 applied-ids.json 으로 남깁니다 (→ api.mjs applied applied-ids.json).
  */
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const OUT = join(ROOT, "src", "data", "generated", "recruitment-updates.json");
 const COMPANIES = join(ROOT, "src", "data", "generated", "companies.json");
+const LOGO_DIR = join(ROOT, "public", "logos");
+const sortObj = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
+async function setManifest(file, id, value) {
+  const m = JSON.parse(await readFile(file, "utf8"));
+  m[id] = value;
+  await writeFile(file, `${JSON.stringify(sortObj(m), null, 2)}\n`);
+}
 
 const input = process.argv[2];
 if (!input) {
@@ -34,6 +42,20 @@ if (newCompanies.length) {
   const ids = new Set(newCompanies.map((c) => c.id));
   await writeFile(COMPANIES, `${JSON.stringify([...companies.filter((c) => !ids.has(c.id)), ...newCompanies], null, 2)}\n`);
   console.log(`새 기관 ${newCompanies.length}곳: ${newCompanies.map((c) => `${c.id} ${c.name}`).join(", ")}`);
+  for (const p of approved.filter((x) => x.company && x.logo)) {
+    const id = p.company.id;
+    if (!/^[a-z][a-z0-9-]{1,30}$/.test(id)) continue;
+    if (p.logo.avatar) {
+      await writeFile(join(LOGO_DIR, `${id}.png`), Buffer.from(p.logo.avatar, "base64"));
+      await setManifest(join(ROOT, "src", "data", "logos.json"), id, `/logos/${id}.png`);
+    }
+    if (p.logo.wide) {
+      await mkdir(join(LOGO_DIR, "wide"), { recursive: true });
+      await writeFile(join(LOGO_DIR, "wide", `${id}.png`), Buffer.from(p.logo.wide, "base64"));
+      await setManifest(join(ROOT, "src", "data", "logos-wide.json"), id, `/logos/wide/${id}.png`);
+    }
+    console.log(`  로고: ${id}${p.logo.avatar ? " 아바타" : ""}${p.logo.wide ? " 가로형" : ""}`);
+  }
 }
 
 const list = JSON.parse(await readFile(OUT, "utf8"));
