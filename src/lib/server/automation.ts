@@ -94,6 +94,13 @@ export async function recentlyChecked(): Promise<Record<string, string>> {
   return Object.fromEntries(res.rows.map((r) => [String(r.key).slice("checked:".length), String(r.value)]));
 }
 
+/** 지금까지 점검한 모든 기관 → 마지막 점검 시각(ISO). 기한 없이 — 순번(checkQueue) 계산용 */
+export async function checkHistory(): Promise<Record<string, string>> {
+  const client = await db();
+  const res = await client.execute("SELECT key, value FROM kv WHERE key LIKE 'checked:%'");
+  return Object.fromEntries(res.rows.map((r) => [String(r.key).slice("checked:".length), String(r.value)]));
+}
+
 export function setupStatus() {
   const gh = githubConfig();
   return {

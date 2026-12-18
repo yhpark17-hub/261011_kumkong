@@ -30,6 +30,7 @@ mkdir -p /tmp/kk && node scripts/automation/api.mjs inbox > /tmp/kk/inbox.json
 - `approvedToApply[]` — 운영자가 승인했지만 저장소에 아직 없는 일정 수정
 - `knownKeys[]` — 이미 올렸거나 최근 처리된 제안 키. **같은 `dedupeKey` 로 다시 제안하지 마세요** (`rejected` = 운영자가 거절)
 - `recentlyChecked` — 최근 7일 안에 점검한 기관 → 마지막 점검 시각
+- `checkQueue[]` — 점검 순번 10곳: 한 번도 점검 안 한 기관(`lastChecked: null`)이 먼저, 그다음 가장 오래전에 본 기관 순 (`daysSinceCheck`)
 - `dataIssues[]` — 사이트 일정 데이터의 빈 곳 (`none` 일정 없음, `noWritten` 필기 날짜 없음, `staleCycle` 지난 회차만, `lowConfidence` 출처 약함, `oldCheck` 3주 넘게 미확인, `expectedSoon` 예상 일정 임박) + `lastChecked`
 - `upcoming[]` — 오늘부터 사흘 안의 채용 일정 (사이트 데이터 그대로, `expected: true` 는 예상 일정)
 
@@ -79,8 +80,13 @@ node scripts/automation/api.mjs applied applied-ids.json && rm applied-ids.json
 
 하루 3번 돌기 때문에 **한 번에 최대 5개 기관**만 깊게 확인합니다.
 
-- `recentlyChecked` 에 **72시간 안에** 점검한 기관은 건너뜁니다 (제보로 들어온 기관은 예외).
+- **5곳 가운데 2곳은 꼭 `checkQueue` 앞에서부터** 고릅니다 (한 번도 안 본 기관 → 가장 오래전에 본 기관). 문제 표시(`dataIssues`)가 없어도
+  고릅니다 — 지난 회차가 깔끔히 끝난 기관도 새 공고가 떠 있을 수 있어요. 이렇게 해야 등록된 기관이 모두 돌아가며 점검돼요
+  (예전엔 이 칸이 없어 신용보증재단중앙회 등 9곳이 한 번도 점검되지 않았고, 12월 새 공채를 놓쳤어요).
+  `checkQueue` 의 기관을 골랐으면 "지금 시기라 공고 없을 것" 같은 짐작으로 건너뛰지 말고 실제로 공식 채용 게시판·잡알리오를 봅니다.
+- 나머지 3곳은 아래 우선순위로 고릅니다. `recentlyChecked` 에 **72시간 안에** 점검한 기관은 건너뜁니다 (제보로 들어온 기관은 예외).
 - 우선순위: ① 제보 관련 기관 ② `expectedSoon`·`noWritten` ③ 지금 시기(상·하반기)에 공고가 날 법한 `staleCycle` ④ `lowConfidence`·`oldCheck`
+- 점검한 기관은 바뀐 게 없어도 모두 5단계 `checkedCompanies` 에 넣어요 — 그래야 순번이 다음 기관으로 넘어가요.
 - `knownKeys` 에 그 기관의 `schedule:<기관id>:` 로 시작하는 pending 제안이 있으면 건너뜁니다.
 
 기관마다:
