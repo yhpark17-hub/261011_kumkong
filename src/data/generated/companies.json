@@ -3534,5 +3534,37 @@
       ]
     },
     "stats": []
+  },
+  {
+    "id": "koagi",
+    "name": "한국수목원정원관리원",
+    "shortName": "한수정",
+    "category": "public",
+    "hq": "세종",
+    "description": "국립세종수목원·국립백두대간수목원 등 국립 수목원과 정원을 운영하며 수목유전자원 보전과 정원산업 진흥을 맡는다.",
+    "homepage": "https://www.koagi.or.kr",
+    "recruitUrl": "https://koagi.ai-recruit.kr/",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "문제해결능력",
+          "대인관계능력",
+          "조직이해능력"
+        ],
+        "questions": 40
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "직무상식 20문항 (일반행정·고객지원·기록물 관리: 행정학·경영학·경제학, 개론 수준) — 직렬마다 다름"
+      },
+      "extra": [
+        "인성검사"
+      ]
+    },
+    "stats": []
   }
 ]
