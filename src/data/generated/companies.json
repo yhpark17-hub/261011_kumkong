@@ -3509,5 +3509,30 @@
       ]
     },
     "stats": []
+  },
+  {
+    "id": "kmi",
+    "name": "한국해양수산개발원",
+    "shortName": "KMI",
+    "category": "public",
+    "hq": "부산",
+    "description": "해양·수산·해운·항만 분야의 정책을 연구하는 국무총리 산하 정부출연연구기관이다.",
+    "homepage": "https://www.kmi.re.kr",
+    "recruitUrl": "https://kmi.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사"
+      ]
+    },
+    "stats": []
   }
 ]
