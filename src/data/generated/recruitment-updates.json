@@ -2036,6 +2036,49 @@
     "note": "서류 발표 2027.2.1 예정. 필기(NCS 직업기초능력, 오프라인)는 2.4~2.5 중 하루, 필기 발표 2.12 예정. 1차 면접(상황·발표)은 2.22~2.25 중, 발표 3.2 예정. 2차 면접(경험)은 3.8~3.11 중. 임용 2027.4.1 예정. 일정은 기관 사정에 따라 바뀔 수 있음."
   },
   {
+    "companyId": "kmrb",
+    "title": "2027년도 정규직(일반행정) 신입 채용",
+    "period": "2027 상반기",
+    "status": "confirmed",
+    "headcount": 3,
+    "tracks": [
+      "일반행정"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-10",
+        "time": "00:00"
+      },
+      {
+        "type": "doc",
+        "date": "2026-12-23",
+        "time": "13:00"
+      },
+      {
+        "type": "written",
+        "date": "2027-01-09",
+        "note": "예정"
+      },
+      {
+        "type": "interview1",
+        "date": "2027-01-15",
+        "note": "예정"
+      },
+      {
+        "type": "final",
+        "date": "2027-01-26",
+        "note": "예정, 합격자 검증 등 진행 후 공고"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://kmrb.or.kr/main/na/ntt/selectNttInfo.do?bbsId=1009&nttSn=99985&mi=1111",
+    "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=307984",
+    "confidence": "high",
+    "updatedAt": "2026-12-20",
+    "note": "공고 게시 2026.12.9. 서류 합격 발표 2026.12.30 전후, 필기 합격 발표 2027.1.12 전후(공고문 '전후' 표기). 입사 2027.1.29(금) 예정. 정규직 사무직 5급, 부산 근무."
+  },
+  {
     "companyId": "knbank",
     "title": "2026년 BNK경남은행 신입행원 채용",
     "period": "2026 하반기(2027년 입사)",

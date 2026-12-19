@@ -3566,5 +3566,34 @@
       ]
     },
     "stats": []
+  },
+  {
+    "id": "kmrb",
+    "name": "영상물등급위원회",
+    "shortName": "영등위",
+    "category": "public",
+    "hq": "부산",
+    "description": "영화·비디오물·공연물과 그 광고물의 등급을 분류해 청소년을 보호하고 영상물의 공공성을 지킨다.",
+    "homepage": "https://www.kmrb.or.kr",
+    "recruitUrl": "https://kmrb.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자원관리능력",
+          "조직이해능력"
+        ]
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": []
+    },
+    "stats": []
   }
 ]
