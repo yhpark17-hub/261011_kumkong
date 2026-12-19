@@ -103,7 +103,7 @@ export function FavoriteStar({ companyId, size = 22 }: { companyId: string; size
     toggle(companyId);
     // 처음 ★를 누를 때 한 번만 — 알림 받을지 물어봐요 (나중에 설정에서도 켤 수 있어요)
     if (!on && !alerts.prefs.asked && alerts.permission !== 'unsupported') {
-      Alert.alert('관심 기관 일정을 알려 드릴까요?', '서류 마감·필기·면접·발표 전날 오전 9시와 당일 오전 8시에 알려 드려요.', [
+      Alert.alert('관심 기관 소식을 알려 드릴까요?', '새 공고가 뜨면, 그리고 서류 마감·필기·면접·발표 전날과 당일 아침에 알려 드려요. 설정에서 바꿀 수 있어요.', [
         { text: '나중에', style: 'cancel', onPress: alerts.markAsked },
         { text: '알림 받기', onPress: () => void alerts.enable() },
       ]);
@@ -141,15 +141,15 @@ export function SectionHeader({ title, href, more = '전체' }: { title: string;
   );
 }
 
-/** 선택 칩 (필터) */
-export function Chip({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
+/** 선택 칩 (필터). onCard = 회색 카드 위에 놓을 때 (고르지 않은 칩을 흰색으로) */
+export function Chip({ label, active, onPress, onCard = false }: { label: string; active: boolean; onPress: () => void; onCard?: boolean }) {
   const c = useTheme();
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected: active }}
-      style={[styles.chip, { backgroundColor: active ? c.brandDark : c.canvasSoft }]}>
+      style={[styles.chip, { backgroundColor: active ? c.brandDark : onCard ? c.canvas : c.canvasSoft }]}>
       <ThemedText type="label" style={{ color: active ? c.onPrimary : c.inkSecondary }}>
         {label}
       </ThemedText>

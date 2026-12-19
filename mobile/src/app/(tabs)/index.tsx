@@ -27,6 +27,7 @@ export default function HomeScreen() {
   return (
     <Screen
       title="금콩"
+      desc="금융권 채용, 일정부터 필기 후기까지 한 곳에서"
       refreshing={catalog.refreshing}
       onRefresh={catalog.refresh}
       right={
@@ -144,7 +145,7 @@ function NewPostings({ today }: { today: string }) {
 
   return (
     <View style={styles.section}>
-      <SectionHeader title="새로 뜬 공고" />
+      <SectionHeader title="새로 뜬 공고" href="/settings" more="알림 설정" />
       <View style={[styles.postings, { borderColor: c.hairline }]}>
         {rows.map((p, i) => (
           <Pressable

@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AlertSettings } from '@/components/alert-settings';
 import { ThemedText } from '@/components/themed-text';
@@ -17,6 +18,7 @@ const LINKS = [
 
 export default function SettingsScreen() {
   const c = useTheme();
+  const insets = useSafeAreaInsets();
   const { blocked, clear } = useBlocks();
 
   const confirmClear = () =>
@@ -27,7 +29,7 @@ export default function SettingsScreen() {
 
   return (
     <ThemedView style={styles.fill}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.five }]}>
         <View style={styles.group}>
           <ThemedText type="small">알림</ThemedText>
           <AlertSettings />

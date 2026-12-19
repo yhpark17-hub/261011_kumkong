@@ -48,7 +48,7 @@ function openExternal(url: string) {
   else Linking.openURL(url).catch(() => {});
 }
 
-/** 금콩 웹 화면 (콩밭·필기 후기·매거진 글·금콩 스터디 등 앱 화면이 아직 없는 곳) */
+/** 금콩 웹 화면 (콩밭·필기 후기·매거진 글·점심 3문제 등 앱 화면이 아직 없는 곳) */
 export function SiteWebView({ path, style }: { path: string; style?: StyleProp<ViewStyle> }) {
   const c = useTheme();
   // WebView<P = undefined>의 props가 'WebViewProps & undefined'(= never)가 되는 타입 버그 → P를 object로

@@ -16,7 +16,7 @@ export default function NewsScreen() {
   const rest = items.filter((i) => i !== morning && i !== noon).slice(0, 12);
 
   return (
-    <Screen title="시사 뉴스" refreshing={list.refreshing} onRefresh={list.refresh}>
+    <Screen title="시사 뉴스" desc="아침 브리핑과 점심 3문제, 금융 블로그를 모았어요." refreshing={list.refreshing} onRefresh={list.refresh}>
       {!list.data ? (
         <LoadState loading={list.loading} error={list.error} onRetry={list.refresh} />
       ) : (
@@ -29,7 +29,7 @@ export default function NewsScreen() {
           )}
           {noon && (
             <View style={styles.section}>
-              <SectionHeader title="금콩 스터디" />
+              <SectionHeader title="점심 3문제" />
               <IssueRow issue={noon} />
             </View>
           )}

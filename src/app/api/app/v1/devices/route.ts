@@ -4,7 +4,7 @@ import { dbConfigured } from "@/lib/server/db";
 import { rateLimit, requester } from "@/lib/server/security";
 
 /**
- * 앱: 일정 알림 받을 기기 등록·해제 — 계정 없이 푸시 토큰 + 관심 기관 + 알림 설정만 (개인정보 없음)
+ * 앱: 알림 받을 기기 등록·해제 — 계정 없이 푸시 토큰 + 관심 기관 + 알림 설정만 (개인정보 없음)
  * POST { token, platform, favorites, prefs } / DELETE { token }
  */
 async function body(req: Request): Promise<Record<string, unknown> | null> {

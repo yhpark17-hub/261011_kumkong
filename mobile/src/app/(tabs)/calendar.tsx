@@ -63,6 +63,7 @@ export default function CalendarScreen() {
   return (
     <Screen
       title="채용 캘린더"
+      desc="서류 마감부터 필기·면접·최종 발표까지, 기관 공식 공고로 확인한 일정이에요."
       refreshing={catalog.refreshing}
       onRefresh={catalog.refresh}
       right={

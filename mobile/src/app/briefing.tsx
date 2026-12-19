@@ -108,7 +108,7 @@ export default function BriefingScreen() {
                   router.push({ pathname: '/web', params: { path: new URL(data.issue.webUrl).pathname, title: data.issue.label } })
                 }
                 style={styles.webButton}>
-                <Text style={styles.webButtonText}>{edition === 'noon' ? '금콩 스터디 열기' : '웹에서 보기'}</Text>
+                <Text style={styles.webButtonText}>{edition === 'noon' ? '점심 3문제 열기' : '웹에서 보기'}</Text>
               </Pressable>
             ) : (
               stories.map((s) => (

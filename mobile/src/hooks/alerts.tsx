@@ -7,10 +7,10 @@ import { Platform } from 'react-native';
 
 import { SITE_URL } from '@/constants/site';
 import { useFavorites } from '@/hooks/favorites';
-import type { EventType } from '@/shared/types';
+import type { Category, EventType } from '@/shared/types';
 
 /**
- * 관심 기관 일정 알림 — 전날 오전 9시·당일 오전 8시 (사이트 크론이 보냄, 사이트 src/lib/server/app-push.ts).
+ * 금콩 알림 — 새 공고·전형 일정·필기 후기·매거진 중 고른 것만, 고른 기관만 (사이트 크론이 보냄, 사이트 src/lib/server/app-push.ts).
  * 이 기기의 푸시 토큰 + 관심 기관 + 설정만 사이트에 보내요 (계정 없음). 알림을 끄면 서버에서도 지워요.
  */
 export const ALERT_TYPES: { types: EventType[]; label: string }[] = [
@@ -20,13 +20,26 @@ export const ALERT_TYPES: { types: EventType[]; label: string }[] = [
   { types: ['final'], label: '최종 발표' },
 ];
 
-export type AlertPrefs = { enabled: boolean; d1: boolean; d0: boolean; types: EventType[]; asked: boolean };
+/** 어느 기관 소식을 받나 — 전체, 또는 관심 기관·기관 종류를 함께 골라서 */
+export type AlertWho = { all: boolean; fav: boolean; cats: Category[] };
+
+/** 알림 종류별 설정 — 사이트 AlertPrefs 와 같은 모양 */
+export type AlertTopics = {
+  posting: { on: boolean; who: AlertWho };
+  schedule: { on: boolean; who: AlertWho; d1: boolean; d0: boolean; types: EventType[] };
+  reviews: { on: boolean; who: AlertWho };
+  magazine: { morning: boolean; noon: boolean; articles: boolean };
+};
+export type AlertPrefs = AlertTopics & { enabled: boolean; asked: boolean };
+
+const FAV_ONLY: AlertWho = { all: false, fav: true, cats: [] };
 const DEFAULT_PREFS: AlertPrefs = {
   enabled: false,
-  d1: true,
-  d0: true,
-  types: ALERT_TYPES.flatMap((t) => t.types),
   asked: false,
+  posting: { on: true, who: FAV_ONLY },
+  schedule: { on: true, who: FAV_ONLY, d1: true, d0: true, types: ALERT_TYPES.flatMap((t) => t.types) },
+  reviews: { on: false, who: FAV_ONLY },
+  magazine: { morning: false, noon: false, articles: false },
 };
 
 const KEY = 'kumkong:alerts';
@@ -48,7 +61,7 @@ type AlertsValue = {
   /** 알림 켜기 — 권한을 묻고 허락하면 서버에 등록 */
   enable: () => Promise<Permission>;
   disable: () => void;
-  update: (p: Partial<Pick<AlertPrefs, 'd1' | 'd0' | 'types'>>) => void;
+  update: (p: Partial<AlertTopics>) => void;
   markAsked: () => void;
   sendTest: () => Promise<string>;
 };
@@ -75,7 +88,7 @@ async function pushToken(): Promise<string> {
   // Android 13+ 는 채널이 있어야 권한 창이 떠요
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('alerts', {
-      name: '관심 기관 일정',
+      name: '금콩 알림',
       importance: AndroidImportance.HIGH,
     });
   }
@@ -121,8 +134,9 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
   const lastSent = useRef('');
   useEffect(() => {
     if (!loaded || !token) return;
+    const { posting, schedule, reviews, magazine } = prefs;
     const payload = prefs.enabled
-      ? { token, platform: Platform.OS, favorites: favoriteIds ? favoriteIds.split(',') : [], prefs: { d1: prefs.d1, d0: prefs.d0, types: prefs.types } }
+      ? { token, platform: Platform.OS, favorites: favoriteIds ? favoriteIds.split(',') : [], prefs: { posting, schedule, reviews, magazine } }
       : { token };
     const sig = JSON.stringify(payload);
     if (sig === lastSent.current) return;

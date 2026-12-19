@@ -44,6 +44,8 @@ export default function RootLayout() {
                   headerTintColor: c.primaryText,
                   headerTitleStyle: { fontFamily: Fonts.bold, color: c.ink },
                   headerBackButtonDisplayMode: 'minimal',
+                  // 최신 iOS 기본값은 투명한 바라서 내용 윗부분이 바 밑에 깔려요 — 바 아래에서 내용이 시작하게
+                  headerTransparent: false,
                 }}>
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
                 <Stack.Screen name="companies" options={{ title: '기관 정보' }} />

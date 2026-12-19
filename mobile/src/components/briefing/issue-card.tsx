@@ -10,11 +10,11 @@ import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { formatShort } from '@/shared/date';
 
-/** 아침판은 앱 카드뉴스, 금콩 스터디(점심판)는 웹 화면 */
+/** 아침판은 앱 카드뉴스, 점심 3문제(점심판)는 웹 화면 */
 export const openIssue = (i: Pick<IssueInfo, 'date' | 'edition'>) =>
   i.edition === 'morning'
     ? router.push({ pathname: '/briefing', params: { date: i.date, edition: i.edition } })
-    : router.push({ pathname: '/web', params: { path: `/magazine/letter/${i.date}/noon`, title: '금콩 스터디' } });
+    : router.push({ pathname: '/web', params: { path: `/magazine/letter/${i.date}/noon`, title: '점심 3문제' } });
 
 const EDITION = { morning: { name: '아침판', fg: 'onPrimary', bg: 'primary' }, noon: { name: '점심판', fg: 'onPrimary', bg: 'lemon' } } as const;
 
@@ -23,7 +23,7 @@ function BrandCover({ issue }: { issue: IssueInfo }) {
   const P = Colors.light;
   return (
     <LinearGradient colors={[P.brandDark, issue.edition === 'morning' ? P.primary : P.lemon]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.cover}>
-      <ThemedText style={styles.brandName}>{issue.edition === 'morning' ? '금콩 브리핑' : '금콩 스터디'}</ThemedText>
+      <ThemedText style={styles.brandName}>{issue.edition === 'morning' ? '금콩 브리핑' : '점심 3문제'}</ThemedText>
       <ThemedText style={styles.brandDate}>{formatShort(issue.date)}</ThemedText>
     </LinearGradient>
   );

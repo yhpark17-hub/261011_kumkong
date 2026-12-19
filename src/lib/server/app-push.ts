@@ -1,37 +1,78 @@
 import "server-only";
 import { RECRUITMENTS, getCompany } from "../data";
-import { addDays } from "../date";
-import { EVENT_META } from "../meta";
+import { addDays, diffDays, formatShort, todayKST } from "../date";
+import { CATEGORY_INFO } from "../magazine-meta";
+import { CATEGORY_ORDER, EVENT_META } from "../meta";
 import { eventLabel } from "../schedule";
-import type { EventType, ScheduleEvent } from "../types";
-import { db } from "./db";
+import type { Category, EventType, ScheduleEvent } from "../types";
+import { issuesOn } from "./briefing";
+import { STATUS, db } from "./db";
+import { listArticles } from "./magazine";
+import { getExam } from "./reviews";
 
 /**
- * 금콩 앱 일정 알림 — 관심 기관의 일정을 전날 오전 9시(d1)·당일 오전 8시(d0)에 보내요 (Vercel 크론, vercel.json).
- * 계정 없이 기기 푸시 토큰 + 관심 기관 목록만 받아요. 보내기는 Expo 푸시 서비스(iOS APNs·Android FCM을 대신 보내 줌).
+ * 금콩 앱 알림 (Vercel 크론, vercel.json) — 기기마다 고른 것만, 고른 기관만 보내요.
+ * - d1·d0: 전형 일정 전날 오전 9시·당일 오전 8시
+ * - new: 새 공고 · 그날 브리핑 · 매거진 새 글 (오전 7시부터 두 시간마다 — 새로 올라온 것만)
+ * - reviews: 하루 동안 올라온 필기 후기 묶음 (저녁 8시)
+ * 계정 없이 기기 푸시 토큰 + 관심 기관 목록 + 알림 설정만 받아요. 보내기는 Expo 푸시 서비스(iOS APNs·Android FCM을 대신 보내 줌).
  */
 
 export type AlertKind = "d1" | "d0";
-export const isAlertKind = (v: unknown): v is AlertKind => v === "d1" || v === "d0";
+export type CronKind = AlertKind | "new" | "reviews";
+export const isCronKind = (v: unknown): v is CronKind => v === "d1" || v === "d0" || v === "new" || v === "reviews";
 
 /** 알림을 보낼 수 있는 일정 (접수 시작은 '마감'이 아니라서 빼요) */
 export const ALERT_TYPES: EventType[] = ["doc", "written", "interview1", "interview2", "final"];
 
-export interface AlertPrefs {
-  d1: boolean;
-  d0: boolean;
-  types: EventType[];
+/** 어느 기관 소식을 받나 — 전체, 또는 관심 기관·기관 종류를 함께 골라서 (하나라도 맞으면 받아요) */
+export interface AlertWho {
+  all: boolean;
+  fav: boolean;
+  cats: Category[];
 }
-export const DEFAULT_PREFS: AlertPrefs = { d1: true, d0: true, types: ALERT_TYPES };
 
+export interface AlertPrefs {
+  posting: { on: boolean; who: AlertWho };
+  schedule: { on: boolean; who: AlertWho; d1: boolean; d0: boolean; types: EventType[] };
+  reviews: { on: boolean; who: AlertWho };
+  magazine: { morning: boolean; noon: boolean; articles: boolean };
+}
+
+type Loose = Record<string, unknown>;
+const obj = (v: unknown): Loose => (v && typeof v === "object" ? (v as Loose) : {});
+
+function parseWho(raw: unknown): AlertWho {
+  const w = obj(raw);
+  return { all: w.all === true, fav: w.fav !== false, cats: Array.isArray(w.cats) ? CATEGORY_ORDER.filter((c) => (w.cats as unknown[]).includes(c)) : [] };
+}
+
+/** 기기가 보낸 설정 다듬기. 종류별 설정이 없던 첫 시험판({ d1, d0, types })은 '관심 기관 일정'만 켠 것으로 봐요 */
 export function parsePrefs(raw: unknown): AlertPrefs {
-  const o = (typeof raw === "string" ? safeJson(raw) : raw) as Partial<AlertPrefs> | null;
-  if (!o || typeof o !== "object") return DEFAULT_PREFS;
+  const o = obj(typeof raw === "string" ? safeJson(raw) : raw);
+  const legacy = o.schedule === undefined;
+  const sc = legacy ? o : obj(o.schedule);
+  const topic = (v: unknown) => ({ on: obj(v).on === true, who: parseWho(obj(v).who) });
+  const mag = obj(o.magazine);
   return {
-    d1: o.d1 !== false,
-    d0: o.d0 !== false,
-    types: Array.isArray(o.types) ? ALERT_TYPES.filter((t) => o.types!.includes(t)) : ALERT_TYPES,
+    posting: topic(o.posting),
+    schedule: {
+      on: legacy || sc.on === true,
+      who: parseWho(sc.who),
+      d1: sc.d1 !== false,
+      d0: sc.d0 !== false,
+      types: Array.isArray(sc.types) ? ALERT_TYPES.filter((t) => (sc.types as unknown[]).includes(t)) : ALERT_TYPES,
+    },
+    reviews: topic(o.reviews),
+    magazine: { morning: mag.morning === true, noon: mag.noon === true, articles: mag.articles === true },
   };
+}
+
+/** 이 기관 소식을 받을 기기인지 */
+export function wants(who: AlertWho, favorites: ReadonlySet<string>, companyId: string): boolean {
+  if (who.all || (who.fav && favorites.has(companyId))) return true;
+  const category = getCompany(companyId)?.category;
+  return category !== undefined && who.cats.includes(category);
 }
 
 function safeJson(s: string): unknown {
@@ -64,6 +105,24 @@ export async function removeDevice(token: string) {
   const client = await db();
   await client.execute({ sql: "DELETE FROM app_devices WHERE token = ?", args: [token] });
   await client.execute({ sql: "DELETE FROM app_push_log WHERE token = ?", args: [token] });
+}
+
+interface Device {
+  token: string;
+  favorites: ReadonlySet<string>;
+  prefs: AlertPrefs;
+  createdAt: number;
+}
+
+async function loadDevices(): Promise<Device[]> {
+  const client = await db();
+  const res = await client.execute("SELECT token, favorites, prefs, created_at FROM app_devices");
+  return res.rows.map((r) => ({
+    token: String(r.token),
+    favorites: new Set(cleanFavorites(safeJson(String(r.favorites)))),
+    prefs: parsePrefs(r.prefs),
+    createdAt: Number(r.created_at),
+  }));
 }
 
 export async function deviceExists(token: string): Promise<boolean> {
@@ -117,6 +176,46 @@ export function dueEvents(target: string): DueEvent[] {
   return out;
 }
 
+/** 지금 접수 중인 공고 하나 */
+export interface OpenPosting {
+  key: string;
+  companyId: string;
+  name: string;
+  shortName: string;
+  title: string;
+  docDate: string | null;
+  docTime?: string;
+}
+
+/**
+ * 새 공고 알림 후보 — 공고로 확인됐고 아직 서류를 낼 수 있는 신입 채용.
+ * (마감일을 모르면 공고가 뜬 지 일주일까지. 체험형 인턴은 앱 화면에 아직 없어서 빼요)
+ */
+export function openPostings(today: string): OpenPosting[] {
+  const out: OpenPosting[] = [];
+  for (const r of RECRUITMENTS) {
+    if (r.status !== "confirmed") continue;
+    const c = getCompany(r.companyId);
+    if (!c) continue;
+    const posted = r.events.filter((e) => e.type === "posting" && e.date <= today).map((e) => e.date).sort().at(-1);
+    const doc = r.events.filter((e) => e.type === "doc" && (!posted || alertDate(e) >= posted)).sort((a, b) => (alertDate(a) < alertDate(b) ? -1 : 1))[0];
+    const docDate = doc ? alertDate(doc) : null;
+    // 공고 시작일이 아직 안 온 일정은 그날이 되면 알려요
+    if (!posted && (!docDate || r.events.some((e) => e.type === "posting"))) continue;
+    if (docDate ? docDate < today : diffDays(posted!, today) > 7) continue;
+    out.push({
+      key: `posting:${r.companyId}:${posted ?? `doc${docDate}`}`,
+      companyId: r.companyId,
+      name: c.name,
+      shortName: c.shortName,
+      title: r.title,
+      docDate,
+      docTime: doc?.time,
+    });
+  }
+  return out;
+}
+
 /* ------------------------------------------------------------------ */
 /* 알림 글                                                              */
 /* ------------------------------------------------------------------ */
@@ -131,30 +230,52 @@ export interface PushMessage {
   priority: "high";
 }
 
+/** path = 누르면 여는 화면. 앱 화면(/company/…, /calendar, /)이거나 사이트 경로(/magazine/…, /reviews/…) */
+export function message(to: string, title: string, body: string, path: string): PushMessage {
+  return { to, title, body: body.length > 160 ? `${body.slice(0, 157)}…` : body, data: { path }, sound: "default", channelId: "alerts", priority: "high" };
+}
+
 const WHEN: Record<AlertKind, string> = { d1: "내일", d0: "오늘" };
 /** 서류 마감은 이름에 '마감'이 있으니 시각만 "17:00까지" */
 const timeText = (e: DueEvent) => (e.time ? (e.type === "doc" ? `${e.time}까지` : e.time) : "");
 
-export function composeMessage(token: string, kind: AlertKind, events: DueEvent[]): PushMessage {
-  const base = { to: token, sound: "default" as const, channelId: "alerts" as const, priority: "high" as const };
+export function composeSchedule(token: string, kind: AlertKind, events: DueEvent[]): PushMessage {
   if (events.length === 1) {
     const [e] = events;
-    return {
-      ...base,
-      title: `${WHEN[kind]} ${e.name} ${e.label}`,
-      body: [timeText(e), e.recruitmentTitle].filter(Boolean).join(" · "),
-      data: { path: `/company/${e.companyId}` },
-    };
+    return message(token, `${WHEN[kind]} ${e.name} ${e.label}`, [timeText(e), e.recruitmentTitle].filter(Boolean).join(" · "), `/company/${e.companyId}`);
   }
   // 여러 건이면 한 번에 — 마감 먼저
   const sorted = [...events].sort((a, b) => EVENT_META[a.type].order - EVENT_META[b.type].order);
   const body = sorted.map((e) => [e.shortName, e.label, timeText(e)].filter(Boolean).join(" ")).join(" · ");
-  return {
-    ...base,
-    title: `${WHEN[kind]} 관심 기관 일정 ${events.length}건`,
-    body: body.length > 160 ? `${body.slice(0, 157)}…` : body,
-    data: { path: "/calendar" },
-  };
+  return message(token, `${WHEN[kind]} 채용 일정 ${events.length}건`, body, "/calendar");
+}
+
+export function composePostings(token: string, posts: OpenPosting[]): PushMessage {
+  const until = (p: OpenPosting) => (p.docDate ? `${formatShort(p.docDate)}${p.docTime ? ` ${p.docTime}` : ""}` : "");
+  if (posts.length === 1) {
+    const [p] = posts;
+    return message(token, `새 공고 · ${p.name}`, [p.title, until(p) && `서류 마감 ${until(p)}`].filter(Boolean).join(" · "), `/company/${p.companyId}`);
+  }
+  return message(token, `새 공고 ${posts.length}건`, posts.map((p) => (until(p) ? `${p.shortName} ~${until(p)}` : p.shortName)).join(" · "), "/");
+}
+
+export interface NewReviews {
+  key: string;
+  examId: string;
+  companyId: string;
+  name: string;
+  shortName: string;
+  label: string;
+  n: number;
+}
+
+export function composeReviews(token: string, exams: NewReviews[]): PushMessage {
+  if (exams.length === 1) {
+    const [e] = exams;
+    return message(token, `${e.name} 필기 후기 ${e.n}건이 새로 올라왔어요`, `${e.label} · 후기를 남기면 과목별 난이도까지 볼 수 있어요`, `/reviews/${e.examId}`);
+  }
+  const total = exams.reduce((s, e) => s + e.n, 0);
+  return message(token, `필기 후기 ${total}건이 새로 올라왔어요`, exams.map((e) => `${e.shortName} ${e.n}건`).join(" · "), "/reviews");
 }
 
 /* ------------------------------------------------------------------ */
@@ -187,9 +308,10 @@ export async function pushToExpo(messages: PushMessage[]): Promise<Ticket[]> {
 }
 
 export interface AlertRun {
-  kind: AlertKind;
-  target: string;
+  kind: CronKind;
+  /** 알릴 거리 (일정·공고·판·글·시험) 수 */
   due: number;
+  /** 받을 기기 수 (알림 종류마다 따로 셈) */
   devices: number;
   sent: number;
   skipped: number;
@@ -197,48 +319,36 @@ export interface AlertRun {
   errors: string[];
 }
 
+/** 한 기기에 보낼 한 묶음 — 같은 기기·같은 열쇠는 한 번만 */
+interface Plan<T extends { key: string }> {
+  token: string;
+  items: T[];
+}
+
 /**
- * 크론 한 번 — today(KST) 기준으로 kind(전날/당일) 일정을 관심 기관으로 고른 기기에 보내요.
- * 같은 기기·같은 일정은 기록(app_push_log)이 있으면 다시 안 보내요. dry = 보낼 것만 세고 보내지 않음.
+ * 보낼 것은 먼저 기록하고(크론이 겹쳐 돌아도 한 번만), 새로 기록된 것만 묶어 보내요.
+ * prefix = 기록 열쇠 앞머리 (전날·당일처럼 같은 일정을 두 번 알리는 경우 구분)
  */
-export async function runAlerts(kind: AlertKind, today: string, opts: { dry?: boolean } = {}): Promise<AlertRun> {
-  const target = kind === "d1" ? addDays(today, 1) : today;
-  const due = dueEvents(target);
-  const run: AlertRun = { kind, target, due: due.length, devices: 0, sent: 0, skipped: 0, removed: 0, errors: [] };
-  if (!due.length) return run;
-
+async function deliver<T extends { key: string }>(run: AlertRun, plans: Plan<T>[], compose: (token: string, items: T[]) => PushMessage, prefix = "") {
+  run.devices += plans.length;
+  if (!plans.length) return;
   const client = await db();
-  const rows = await client.execute("SELECT token, favorites, prefs FROM app_devices");
-  const byCompany = new Map<string, DueEvent[]>();
-  for (const e of due) byCompany.set(e.companyId, [...(byCompany.get(e.companyId) ?? []), e]);
-
-  const plans: { token: string; events: DueEvent[] }[] = [];
-  for (const r of rows.rows) {
-    const prefs = parsePrefs(r.prefs);
-    if (!prefs[kind]) continue;
-    const favorites = cleanFavorites(safeJson(String(r.favorites)));
-    const events = favorites.flatMap((id) => byCompany.get(id) ?? []).filter((e) => prefs.types.includes(e.type));
-    if (events.length) plans.push({ token: String(r.token), events });
-  }
-  run.devices = plans.length;
-  if (opts.dry) return run;
-
-  // 이미 보낸 일정은 빼고, 보낼 것은 먼저 기록 (크론이 겹쳐 돌아도 한 번만)
-  const messages: PushMessage[] = [];
   const now = Date.now();
-  for (const p of plans) {
-    const fresh: DueEvent[] = [];
-    for (const e of p.events) {
-      const ins = await client.execute({
-        sql: "INSERT OR IGNORE INTO app_push_log (token, event_key, sent_at) VALUES (?, ?, ?)",
-        args: [p.token, `${kind}:${e.key}`, now],
-      });
-      if (ins.rowsAffected > 0) fresh.push(e);
+  const rows = plans.flatMap((p) => p.items.map((item) => ({ token: p.token, item })));
+  const fresh = new Map<string, T[]>();
+  for (let i = 0; i < rows.length; i += 200) {
+    const chunk = rows.slice(i, i + 200);
+    const res = await client.batch(
+      chunk.map((r) => ({ sql: "INSERT OR IGNORE INTO app_push_log (token, event_key, sent_at) VALUES (?, ?, ?)", args: [r.token, `${prefix}${r.item.key}`, now] })),
+      "write",
+    );
+    for (const [k, r] of chunk.entries()) {
+      if (res[k].rowsAffected > 0) fresh.set(r.token, [...(fresh.get(r.token) ?? []), r.item]);
       else run.skipped++;
     }
-    if (fresh.length) messages.push(composeMessage(p.token, kind, fresh));
   }
 
+  const messages = [...fresh].map(([token, items]) => compose(token, items));
   const tickets = await pushToExpo(messages);
   for (const [i, t] of tickets.entries()) {
     if (t.status === "ok") run.sent++;
@@ -247,8 +357,133 @@ export async function runAlerts(kind: AlertKind, today: string, opts: { dry?: bo
       run.removed++;
     } else run.errors.push(t.message);
   }
+}
 
-  // 한 달 지난 기록은 정리
-  await client.execute({ sql: "DELETE FROM app_push_log WHERE sent_at < ?", args: [now - 31 * 86_400_000] });
+const newRun = (kind: CronKind): AlertRun => ({ kind, due: 0, devices: 0, sent: 0, skipped: 0, removed: 0, errors: [] });
+
+/** 전형 일정 — today(KST) 기준 내일(d1)·오늘(d0) 일정 */
+async function runSchedule(kind: AlertKind, today: string, dry: boolean): Promise<AlertRun> {
+  const run = newRun(kind);
+  const due = dueEvents(kind === "d1" ? addDays(today, 1) : today);
+  run.due = due.length;
+  if (!due.length) return run;
+
+  const plans: Plan<DueEvent>[] = [];
+  for (const d of await loadDevices()) {
+    const p = d.prefs.schedule;
+    if (!p.on || !p[kind]) continue;
+    const items = due.filter((e) => p.types.includes(e.type) && wants(p.who, d.favorites, e.companyId));
+    if (items.length) plans.push({ token: d.token, items });
+  }
+  if (dry) run.devices = plans.length;
+  else await deliver(run, plans, (token, items) => composeSchedule(token, kind, items), `${kind}:`);
+  return run;
+}
+
+/** 새 공고·글을 이만큼까지 '새것'으로 봐요 — 밤사이(21시~7시) 올라온 것도 아침에 알리게 */
+const FRESH_MS = 20 * 3600_000;
+
+/**
+ * 새 공고 — 사이트 일정 데이터는 배포로 바뀌니, 처음 본 공고를 app_announced 에 적어 두고 새것만 알려요.
+ * 기록이 하나도 없으면(첫 실행) 지금 있는 공고는 적기만 하고 알리지 않아요.
+ */
+async function freshPostings(today: string, dry: boolean): Promise<(OpenPosting & { at: number })[]> {
+  const open = openPostings(today);
+  if (!open.length) return [];
+  const client = await db();
+  const now = Date.now();
+  if (!dry) {
+    const first = !(await client.execute("SELECT 1 FROM app_announced LIMIT 1")).rows.length;
+    await client.batch(
+      open.map((p) => ({ sql: "INSERT OR IGNORE INTO app_announced (key, first_seen) VALUES (?, ?)", args: [p.key, first ? 0 : now] })),
+      "write",
+    );
+  }
+  const seen = new Map((await client.execute("SELECT key, first_seen FROM app_announced")).rows.map((r) => [String(r.key), Number(r.first_seen)]));
+  return open.map((p) => ({ ...p, at: seen.get(p.key) ?? now })).filter((p) => p.at > now - FRESH_MS);
+}
+
+/** 새로 올라온 것 — 새 공고 · 오늘 브리핑 · 매거진 글. 알림을 켜기 전에 올라온 것은 보내지 않아요 */
+async function runNew(today: string, dry: boolean): Promise<AlertRun> {
+  const run = newRun("new");
+  const now = Date.now();
+  const [postings, issues, articles] = await Promise.all([freshPostings(today, dry), issuesOn(today), listArticles({ pageSize: 5 })]);
+  const posts = articles.items.filter((a) => a.publishedAt != null && a.publishedAt > now - FRESH_MS);
+  run.due = postings.length + issues.length + posts.length;
+  if (!run.due) return run;
+  const devices = await loadDevices();
+
+  const postingPlans: Plan<OpenPosting>[] = [];
+  for (const d of devices) {
+    const p = d.prefs.posting;
+    const items = p.on ? postings.filter((x) => d.createdAt <= x.at && wants(p.who, d.favorites, x.companyId)) : [];
+    if (items.length) postingPlans.push({ token: d.token, items });
+  }
+
+  /** 모두에게 같은 글 하나 (브리핑 한 판·매거진 글) */
+  const feeds = [
+    ...issues.map((i) => ({
+      key: `issue:${i.date}:${i.edition}`,
+      at: i.publishedAt ?? now,
+      on: (p: AlertPrefs) => p.magazine[i.edition],
+      title: i.edition === "morning" ? "오늘의 금콩 브리핑" : "오늘의 점심 3문제",
+      body: i.title,
+      path: `/magazine/letter/${i.date}/${i.edition}`,
+    })),
+    ...posts.map((a) => ({
+      key: `article:${a.id}`,
+      at: a.publishedAt ?? now,
+      on: (p: AlertPrefs) => p.magazine.articles,
+      title: `새 글 · ${CATEGORY_INFO[a.category].label}`,
+      body: a.title,
+      path: `/magazine/${a.id}`,
+    })),
+  ].map((f) => ({ feed: f, plans: devices.filter((d) => f.on(d.prefs) && d.createdAt <= f.at).map((d) => ({ token: d.token, items: [f] })) }));
+
+  if (dry) {
+    run.devices = postingPlans.length + feeds.reduce((s, f) => s + f.plans.length, 0);
+    return run;
+  }
+  await deliver(run, postingPlans, composePostings);
+  for (const { feed, plans } of feeds) await deliver(run, plans, (token) => message(token, feed.title, feed.body, feed.path));
+  return run;
+}
+
+/** 필기 후기 — 지난 하루 동안 새로 올라온 후기를 시험별로 모아 한 번에 */
+async function runReviews(today: string, dry: boolean): Promise<AlertRun> {
+  const run = newRun("reviews");
+  const client = await db();
+  const res = await client.execute({
+    sql: "SELECT exam_id, COUNT(*) AS n FROM exam_reviews WHERE status = ? AND created_at >= ? GROUP BY exam_id ORDER BY n DESC",
+    args: [STATUS.visible, Date.now() - 86_400_000],
+  });
+  const exams = res.rows.flatMap((r): NewReviews[] => {
+    const e = getExam(String(r.exam_id));
+    return e ? [{ key: `reviews:${today}:${e.id}`, examId: e.id, companyId: e.companyId, name: e.companyName, shortName: e.shortName, label: e.label, n: Number(r.n) }] : [];
+  });
+  run.due = exams.length;
+  if (!exams.length) return run;
+
+  const plans: Plan<NewReviews>[] = [];
+  for (const d of await loadDevices()) {
+    const p = d.prefs.reviews;
+    const items = p.on ? exams.filter((e) => wants(p.who, d.favorites, e.companyId)) : [];
+    if (items.length) plans.push({ token: d.token, items });
+  }
+  if (dry) run.devices = plans.length;
+  else await deliver(run, plans, composeReviews);
+  return run;
+}
+
+/** 크론 한 번. dry = 보낼 것만 세고 보내지도 적지도 않음 */
+export async function runAlerts(kind: CronKind, opts: { dry?: boolean; today?: string } = {}): Promise<AlertRun> {
+  const today = opts.today ?? todayKST();
+  const dry = opts.dry ?? false;
+  const run = kind === "new" ? await runNew(today, dry) : kind === "reviews" ? await runReviews(today, dry) : await runSchedule(kind, today, dry);
+  if (!dry) {
+    // 한 달 지난 기록은 정리
+    const client = await db();
+    await client.execute({ sql: "DELETE FROM app_push_log WHERE sent_at < ?", args: [Date.now() - 31 * 86_400_000] });
+  }
   return run;
 }

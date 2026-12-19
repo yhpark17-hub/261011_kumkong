@@ -322,6 +322,12 @@ CREATE TABLE IF NOT EXISTS app_push_log (
   sent_at INTEGER NOT NULL,
   PRIMARY KEY (token, event_key)
 );
+
+-- 앱 '새 공고' 알림: 사이트에서 처음 본 공고와 그때 (0 = 알림을 시작하기 전부터 있던 공고)
+CREATE TABLE IF NOT EXISTS app_announced (
+  key TEXT PRIMARY KEY,
+  first_seen INTEGER NOT NULL
+);
 `;
 
 /** 이미 만들어진 DB 에 나중에 추가한 열 (없으면 ALTER TABLE 로 붙입니다) */
