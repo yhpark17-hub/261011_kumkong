@@ -47,7 +47,7 @@ function Rules({ onAgree }: { onAgree: () => void }) {
   return (
     <ThemedView style={styles.fill}>
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + Spacing.six, paddingBottom: insets.bottom + 120 }]}>
-        <Image source={require('@/assets/images/splash-icon.png')} style={styles.kong} contentFit="contain" />
+        <Image source={require('@/assets/images/icon.png')} style={styles.kong} contentFit="contain" />
         <ThemedText type="title">함께 쓰는 공간이에요</ThemedText>
         <ThemedText themeColor="inkSecondary">콩밭과 필기 후기는 금공 준비생이 함께 만드는 곳이에요. 들어가기 전에 이용 규칙을 확인해 주세요.</ThemedText>
         <View style={styles.rules}>
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1 },
   content: { paddingHorizontal: Spacing.four, gap: Spacing.four },
-  kong: { width: 72, height: 72 },
+  kong: { width: 72, height: 72, borderRadius: 16 },
   rules: { gap: Spacing.two },
   rule: { flexDirection: 'row', gap: Spacing.three, borderRadius: Radius.lg, padding: Spacing.four },
   button: { height: 52, borderRadius: Radius.lg, alignItems: 'center', justifyContent: 'center', marginTop: Spacing.two },

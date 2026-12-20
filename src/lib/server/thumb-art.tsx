@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { formatDayHeading } from "@/lib/date";
 import { EDITION_LABEL, EDITION_SLOT, type BriefingIssue } from "@/lib/news-meta";
 import { ART_H, ART_W, layoutArtText, type ArtBrand, type ArtText, type ThumbArt } from "@/lib/thumb-art";
-import { BRAND_LOGO, C, svgUri } from "./og";
+import { BRAND_LOGO, BRAND_LOGO_DARK, C, svgUri } from "./og";
 import { expandKit, kitCredits } from "./thumb-kit";
 
 /**
@@ -121,7 +121,7 @@ function Brand({ issue, brand }: { issue: Pick<BriefingIssue, "date" | "edition"
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={BRAND_LOGO} width={34} height={34} alt="" style={{ marginRight: 10 }} />
+      <img src={darkTheme ? BRAND_LOGO_DARK : BRAND_LOGO} width={34} height={34} alt="" style={{ marginRight: 10 }} />
       <div style={{ display: "flex", fontSize: 24, fontWeight: 800, color: darkTheme ? C.white : C.ink, letterSpacing: -0.5 }}>{EDITION_LABEL[issue.edition]}</div>
       <div style={{ display: "flex", marginLeft: 10, fontSize: 22, fontWeight: 700, color: darkTheme ? "rgba(255,255,255,0.78)" : C.inkSoft, letterSpacing: -0.3 }}>
         {`${formatDayHeading(issue.date)} ${EDITION_SLOT[issue.edition]}`}

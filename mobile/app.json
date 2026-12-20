@@ -17,7 +17,7 @@
     "android": {
       "package": "com.kumkong.app",
       "adaptiveIcon": {
-        "backgroundColor": "#1C1E54",
+        "backgroundColor": "#FBF2DC",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -41,9 +41,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#1C1E54",
+          "backgroundColor": "#FBF2DC",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 120
+          "imageWidth": 120,
+          "dark": {
+            "backgroundColor": "#14163D",
+            "image": "./assets/images/splash-icon-dark.png"
+          }
         }
       ],
       "expo-image",

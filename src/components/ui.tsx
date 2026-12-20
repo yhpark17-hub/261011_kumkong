@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MARK from "@/lib/logo-mark.json";
 import { BLIND_META, CATEGORY_META, EVENT_META, avatarTone } from "@/lib/meta";
 import type { Blind, Category, Company, EventType } from "@/lib/types";
 
@@ -6,30 +7,15 @@ export function cn(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
 }
 
-/** 금콩 로고 — brand-dark-900 바탕에 cream→lemon 그라디언트 콩 */
+/**
+ * 금콩 로고 '어긋난 콩' — 선으로 그린 콩과, 왼쪽 아래로 비켜난 노란 면. 바탕 없이 콩만 써요.
+ * 좌표는 lib/logo-mark.json (앱 아이콘도 같은 값으로 만들어요). 선 색은 globals.css 의 --logo-line — 어두운 화면에서는 크림색.
+ */
 export function Logo({ className = "h-8 w-8" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="kk-bean" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f5e9d4" />
-          <stop offset="1" stopColor="#ffa26b" />
-        </linearGradient>
-      </defs>
-      <rect width="32" height="32" rx="8" fill="#1c1e54" />
-      <path
-        d="M20.6 7.4c3.7 1.6 5 6.5 3 10.9-1.4 3.1-4.7 4.7-6.5 6.4-1.7 1.6-4.5 1.9-6.5.2-2.4-2-2.3-5.2-.6-7.3 1.3-1.6 3.3-2 4.1-3.9.9-2 .9-4.7 2.9-6 1-.7 2.3-.8 3.6-.3z"
-        fill="url(#kk-bean)"
-      />
-      <path d="M19 10.6c-1.3.6-1.6 2.2-2 3.5" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      {/* 콩이 얼굴 — 볼 · 눈 · 웃는 입 */}
-      <ellipse cx="12.1" cy="21.4" rx="1.3" ry=".8" fill="#ff7a8a" opacity=".6" />
-      <ellipse cx="20.3" cy="18.2" rx="1.3" ry=".8" fill="#ff7a8a" opacity=".6" />
-      <circle cx="13.7" cy="18.9" r="1.15" fill="#1c1e54" />
-      <circle cx="18.5" cy="16.9" r="1.15" fill="#1c1e54" />
-      <circle cx="14" cy="18.5" r=".35" fill="#ffffff" />
-      <circle cx="18.8" cy="16.5" r=".35" fill="#ffffff" />
-      <path d="M15.3 21.1c.9.8 2.2.6 2.9-.3" stroke="#1c1e54" strokeWidth=".9" strokeLinecap="round" fill="none" />
+    <svg viewBox={`0 0 ${MARK.box} ${MARK.box}`} className={className} aria-hidden>
+      <path d={MARK.fill} fill={MARK.yellow} />
+      <path d={MARK.line} fill="none" strokeWidth={MARK.lineWidth} strokeLinejoin="round" style={{ stroke: "var(--logo-line)" }} />
     </svg>
   );
 }

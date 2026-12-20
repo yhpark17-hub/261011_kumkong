@@ -49,7 +49,7 @@ Next.js 16(App Router) + Tailwind v4 · DB는 Turso · `main` 에 푸시하면 V
 - 후기 참여 수는 `reviews/ParticipantCount` 로 — 20명부터 옅은 루비, 50명부터 루비 알약 + 불꽃.
 - 휴대폰이 주 유입입니다. 휴대폰에서는 옆으로 넘기는 카드, 짧은 목록, 큰 터치 영역을 먼저 생각합니다.
 - 루트의 `DESIGN.md` 는 개편 전(10월) 문서라 지금 디자인과 다릅니다. 따르지 않습니다.
-- 로고(`components/ui.tsx` 의 Logo + '금콩')는 그대로 둡니다.
+- 로고는 '어긋난 콩'(2026-12-20)입니다 — 먹색 선으로 그린 콩과 왼쪽 아래로 비켜난 노란 면, 옆에 '금콩' 글자. 좌표와 색은 `src/lib/logo-mark.json` 한 곳에 두고 `components/ui.tsx` 의 Logo·공유 썸네일 이름표·앱 아이콘이 함께 씁니다. 사이트에서는 바탕 없이 콩만(어두운 화면에서는 선이 크림색), 앱 아이콘은 크림 바탕, 파비콘(`src/app/icon.svg`)은 콩을 키우고 선을 굵게 한 작은 그림용입니다. 좌표를 바꾸면 `mobile/scripts/make-icons.mjs` 를 다시 돌립니다. 얼굴이 있는 콩이(`KongMascot`)는 브리핑·썸네일 그림 속 캐릭터로만 씁니다.
 - Tailwind 테마가 기본 색을 지워 두었으니 `text-white`/`bg-white` 대신 `text-on-primary`/`bg-canvas` 를 씁니다.
 - 그린 썸네일이 들어가는 칸은 40:21 비율로 둡니다(16:9 로 하면 잘립니다).
 

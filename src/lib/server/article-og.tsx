@@ -7,17 +7,12 @@ import type { ArticleSummary, ArticleThumb, ThumbScale } from "@/lib/magazine-me
 import { captionFit, fitText, headlineFit } from "../og-text";
 import { BOND_SIGN, BOND_TITLE, CROSSING_SIGN, CROSSING_STOPS, DOC_TAG, FUND_BADGE, JOURNEY_STOPS, ROUND_SHEETS, SHIP_SIGN, SIGN, articleSceneSvg } from "./article-scenes";
 import { articleThumbPlan, type ArticleThumbPlan } from "./article-thumb";
-import { C, OG_SIZE, companyLogo, juaFont, ogFonts, svgUri } from "./og";
+import { BRAND_LOGO as LOGO, C, OG_SIZE, companyLogo, juaFont, ogFonts, svgUri } from "./og";
 
 /**
  * 금융 블로그 글 썸네일 — 표지를 올리지 않은 글의 목록 카드·공유 미리보기(og:image)
  * 주제 그림이 칸을 채우고, 왼쪽 위 금콩 이름표 · 왼쪽 아래 제목 카드. 기관 글이면 본사 건물 간판에 그 기관 로고.
  */
-
-/** 이름표 속 작은 금콩 로고 (사이트 왼쪽 위 로고와 같은 얼굴) */
-const LOGO = svgUri(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="34" height="34"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5e9d4"/><stop offset="1" stop-color="#ffa26b"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#1c1e54"/><path d="M20.6 7.4c3.7 1.6 5 6.5 3 10.9-1.4 3.1-4.7 4.7-6.5 6.4-1.7 1.6-4.5 1.9-6.5.2-2.4-2-2.3-5.2-.6-7.3 1.3-1.6 3.3-2 4.1-3.9.9-2 .9-4.7 2.9-6 1-.7 2.3-.8 3.6-.3z" fill="url(#b)"/><circle cx="13.7" cy="18.9" r="1.15" fill="#1c1e54"/><circle cx="18.5" cy="16.9" r="1.15" fill="#1c1e54"/><path d="M15.3 21.1c.9.8 2.2.6 2.9-.3" stroke="#1c1e54" stroke-width=".9" stroke-linecap="round" fill="none"/></svg>`,
-);
 
 function Abs({ style, children }: { style: CSSProperties; children?: ReactNode }) {
   return <div style={{ position: "absolute", display: "flex", ...style }}>{children}</div>;

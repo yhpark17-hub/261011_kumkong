@@ -20,8 +20,10 @@
   --primary-press: #2e2b8c;
   --primary-soft: #665efd;
   --primary-subdued: #b9b9f9;
-  /* 로고 타일·보라 그라데이션 판의 짙은 남보라 */
+  /* 보라 그라데이션 판의 짙은 남보라 */
   --brand-dark: #1c1e54;
+  /* 로고 '어긋난 콩'의 선 — 밝은 화면에서는 먹색, 어두운 화면에서는 크림색 (components/ui 의 Logo) */
+  --logo-line: #14163d;
   --ruby: #e0245e;
   --magenta: #f96bee;
   --lemon: #8a5a12;
@@ -96,6 +98,7 @@
     --primary-text: #b9b2ff;
     --brand-text: #c4bdff;
     --brand-dark: #2c2789;
+    --logo-line: #fbf2dc;
     --ruby: #ff5c8a;
     --magenta: #f58cf0;
     --lemon: #e2b26a;

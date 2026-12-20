@@ -41,4 +41,4 @@ npx expo-doctor
 
 ## 아이콘
 
-`node scripts/make-icons.mjs` — 사이트 `src/app/icon.svg`의 콩이로 앱 아이콘·스플래시를 다시 만들어요.
+`node scripts/make-icons.mjs` — 금콩 로고 '어긋난 콩'(사이트 `src/lib/logo-mark.json`)으로 앱 아이콘·스플래시·알림 그림과 사이트의 홈 화면 아이콘(`src/app/apple-icon.png`)을 다시 만들어요. 바뀐 아이콘은 앱을 새로 빌드해야 기기에 보여요.
