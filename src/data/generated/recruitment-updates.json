@@ -1097,6 +1097,59 @@
     "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=298852"
   },
   {
+    "companyId": "kangwonland",
+    "title": "2026년 2차 신입직 채용 (채용형 청년인턴)",
+    "period": "2027 상반기",
+    "status": "confirmed",
+    "headcount": 50,
+    "tracks": [
+      "사무행정(전국·폐광지역·고졸)",
+      "기계",
+      "기록물관리",
+      "재무회계(고졸)",
+      "카지노딜러",
+      "식음",
+      "조리"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-08",
+        "time": "16:00"
+      },
+      {
+        "type": "doc",
+        "date": "2026-12-23",
+        "time": "16:00",
+        "note": "온라인 접수만, 서류 결과 12.30 예정"
+      },
+      {
+        "type": "written",
+        "date": "2027-01-09",
+        "note": "필기 결과 1.15 예정"
+      },
+      {
+        "type": "interview1",
+        "date": "2027-01-22",
+        "endDate": "2027-01-29",
+        "label": "면접",
+        "note": "하이원리조트"
+      },
+      {
+        "type": "final",
+        "date": "2027-02-05",
+        "label": "면접 결과 발표",
+        "note": "이후 신체검사·성범죄경력조회 2.5~2.15"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://kangwon.cairos.co.kr/kangwon",
+    "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=307950",
+    "confidence": "high",
+    "updatedAt": "2026-12-21",
+    "note": "고용형태 청년인턴(채용형) — 약 4개월 인턴 후 평가를 거쳐 정규직 전환. 학력 무관 50명. 면접 사전절차(사전답변서·직무·조직적응성 검사) 1.15~1.18. 모든 일정은 공고상 '예정'. 분야별 인원·필기 과목은 공고문 PDF 확인 필요."
+  },
+  {
     "companyId": "kbcap",
     "title": "2027년 KB캐피탈 신입사원 공개채용",
     "period": "2026 하반기(2027년 입사)",

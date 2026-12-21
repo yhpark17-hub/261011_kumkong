@@ -3595,5 +3595,28 @@
       "extra": []
     },
     "stats": []
+  },
+  {
+    "id": "kangwonland",
+    "name": "강원랜드",
+    "shortName": "강원랜드",
+    "category": "public",
+    "hq": "정선",
+    "description": "폐광지역 경제 회생을 위해 세운 공기업으로, 정선 하이원리조트에서 카지노·호텔·리조트를 운영한다.",
+    "homepage": "https://kangwonland.high1.com",
+    "recruitUrl": "https://kangwon.cairos.co.kr/kangwon",
+    "alioListed": true,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": null,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": []
+    },
+    "stats": []
   }
 ]
