@@ -3618,5 +3618,28 @@
       "extra": []
     },
     "stats": []
+  },
+  {
+    "id": "knuh",
+    "name": "강원대학교병원",
+    "shortName": "강원대병원",
+    "category": "public",
+    "hq": "춘천",
+    "description": "강원 춘천의 국립대학교병원으로, 강원 지역 공공의료와 진료·교육·연구를 맡는다.",
+    "homepage": "https://www.knuh.or.kr",
+    "recruitUrl": "https://knuh.fairyhr.com",
+    "alioListed": true,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": null,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": []
+    },
+    "stats": []
   }
 ]
