@@ -3578,6 +3578,33 @@
     "confidence": "high"
   },
   {
+    "companyId": "nmc",
+    "title": "국립중앙의료원 사무행정직 직원 채용 (제2026-491호)",
+    "period": "2027 상반기",
+    "status": "confirmed",
+    "headcount": 5,
+    "tracks": [
+      "사무행정직 6급 행정 5명"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-22"
+      },
+      {
+        "type": "doc",
+        "date": "2027-01-05",
+        "time": "23:59"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://job.alio.go.kr/recruitview.do?idx=308251",
+    "sourceUrl": "https://www.alio.go.kr/download/download.json?fileNo=3095868",
+    "confidence": "high",
+    "updatedAt": "2026-12-23",
+    "note": "일정(안): 서류전형 ~1.8.(금), 필기(NCS 직업기초능력 50문항, 오프라인) 1.16.(토) 또는 1.23.(토), 온라인 인성검사 ~1.29.(금), 면접 2.10.(수)~2.23.(화). 최종 발표일은 공고문에 없음. 인력풀제 — 합격자는 임용후보자로 결원 때 순차 임용."
+  },
+  {
     "companyId": "pmaa",
     "title": "2026년 직원 채용(신입 6급) — 상반기 공고",
     "period": "2026 상반기",

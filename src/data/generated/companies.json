@@ -3641,5 +3641,28 @@
       "extra": []
     },
     "stats": []
+  },
+  {
+    "id": "nmc",
+    "name": "국립중앙의료원",
+    "shortName": "국립중앙의료원",
+    "category": "public",
+    "hq": "서울",
+    "description": "보건복지부 산하 국가 중앙 공공병원으로, 공공보건의료 정책 지원과 진료를 맡는다.",
+    "homepage": "https://www.nmc.or.kr",
+    "recruitUrl": "https://nmc.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": null,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": []
+    },
+    "stats": []
   }
 ]
