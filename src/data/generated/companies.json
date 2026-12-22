@@ -3664,5 +3664,28 @@
       "extra": []
     },
     "stats": []
+  },
+  {
+    "id": "snubh",
+    "name": "분당서울대학교병원",
+    "shortName": "분당서울대병원",
+    "category": "public",
+    "hq": "성남",
+    "description": "서울대학교병원이 운영하는 경기 성남의 공공 상급종합병원으로, 진료·연구·교육을 맡는다.",
+    "homepage": "https://www.snubh.org",
+    "recruitUrl": "http://snubh.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": null,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": []
+    },
+    "stats": []
   }
 ]

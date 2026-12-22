@@ -4024,6 +4024,43 @@
     "confidence": "high"
   },
   {
+    "companyId": "snubh",
+    "title": "분당서울대학교병원 신입(사무직) 직원 채용",
+    "period": "2027 상반기",
+    "status": "confirmed",
+    "headcount": 4,
+    "tracks": [
+      "일반직인턴(사무직) 상경계열",
+      "일반직인턴(사무직) 법학계열"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-22"
+      },
+      {
+        "type": "doc",
+        "date": "2026-12-31",
+        "note": "마감 시각은 공고문에 없음"
+      },
+      {
+        "type": "written",
+        "date": "2027-01-22",
+        "note": "오프라인 · 상경 또는 법학 60문항, 발표 2.2."
+      },
+      {
+        "type": "interview1",
+        "date": "2027-02-11"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://job.alio.go.kr/recruitview.do?idx=308260",
+    "sourceUrl": "https://www.alio.go.kr/download/download.json?fileNo=3095920",
+    "confidence": "high",
+    "updatedAt": "2026-12-23",
+    "note": "채용형 인턴(4개월 근무 후 직무평가 80점 이상이면 정규직 전환). 서류 합격 발표 1.6., 직무역량검사(온라인 AI) 1.6.~1.8.(발표 1.15.). 면접 합격 발표·신체검사는 2월 중 추후 안내. 토익 750 이상 등 어학 요건 있음."
+  },
+  {
     "companyId": "suhyup",
     "title": "수협중앙회 2026년 신입직원 채용",
     "period": "2026 하반기(2027년 1월 입사)",
