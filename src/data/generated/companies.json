@@ -3687,5 +3687,28 @@
       "extra": []
     },
     "stats": []
+  },
+  {
+    "id": "kier",
+    "name": "한국에너지기술연구원",
+    "shortName": "에기연",
+    "category": "public",
+    "hq": "대전",
+    "description": "에너지 기술을 연구·개발하는 과학기술정보통신부 소관 정부출연 연구기관이다.",
+    "homepage": "https://www.kier.re.kr",
+    "recruitUrl": "https://www.kier.re.kr/board?menuId=MENU00459&siteId=null",
+    "alioListed": true,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": null,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": []
+    },
+    "stats": []
   }
 ]

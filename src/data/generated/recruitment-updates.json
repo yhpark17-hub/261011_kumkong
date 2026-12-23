@@ -1956,6 +1956,32 @@
     "sourceUrl": "https://www.kidi.or.kr/data/UPLOAD/recruit/Recruitment_notice2026.jpg"
   },
   {
+    "companyId": "kier",
+    "title": "2026년도 제3차 신규직원 채용(기술직/행정직)",
+    "period": "2026 하반기",
+    "status": "confirmed",
+    "tracks": [
+      "행정직(국제홍보 및 과학문화 확산·경영기획·일반행정·회계재무)",
+      "기술직(태양광 제조장비 및 시설관리·정보기술(IT)·해상풍력발전)"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-10"
+      },
+      {
+        "type": "doc",
+        "date": "2026-12-28"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://www.kier.re.kr/board/view?menuId=MENU00459&linkId=262788",
+    "sourceUrl": "https://www.kier.re.kr/board/view?menuId=MENU00459&linkId=262788",
+    "confidence": "medium",
+    "updatedAt": "2026-12-24",
+    "note": "정규직·원급, 학력·전공 제한 없음(직무기술서). 모집 인원과 서류 발표·필기·면접 일정은 게시판 글에 없어 확인 중. 접수는 연구원 채용 사이트(kier.fairy.im). 연구직은 별도 공고."
+  },
+  {
     "companyId": "kinfa",
     "title": "2026년도 일반직(신입) 채용 (3월 공고)",
     "period": "2026 상반기",
