@@ -23,7 +23,7 @@ export const SITE = {
   description:
     "한국은행·금감원·산업은행·신용보증기금 등 금융공기업과 공공기관, 공제회, 중앙회, 시중은행 채용 일정(서류 마감·필기·면접)을 달력으로 한눈에. 필기 과목, 전공 유무, 블라인드 여부, 알리오 경쟁률, 자소서 항목까지 정리했습니다.",
   url: siteUrl(),
-  contactEmail: "contact@example.com",
+  contactEmail: "kumkong1013@gmail.com",
 } as const;
 
 /**

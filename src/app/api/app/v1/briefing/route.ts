@@ -6,7 +6,8 @@ import { dbConfigured } from "@/lib/server/db";
 
 /**
  * 앱: 브리핑 한 호 — ?edition=morning|noon (기본 아침판), ?date=YYYY-MM-DD (없으면 가장 최근 호)
- * 아침판은 기사마다 카드 장 목록까지, 금콩 스터디는 호 정보만 (앱이 웹 화면으로 열어요).
+ * 아침판은 기사마다 카드 장 목록까지, 점심 3문제는 호 정보만 (앱이 웹 화면으로 열어요).
+ * 그림 이야기 아침판이면 웹과 같은 그날 그림을 써요. ?art=1 = 그림이 없는 장을 그림 없이 받는 앱 (그전 빌드는 그 장만 예전 그림).
  * 예약 발행이 퍼지 없이 열리므로 CDN에는 짧게만 둬요.
  */
 const CACHE = { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" };
@@ -25,10 +26,16 @@ export async function GET(req: Request) {
 
   const [items, around] = await Promise.all([issueItems(issue.date, issue.edition), adjacentIssues(issue.date, issue.edition)]);
   const content = arrangeLetter(items);
+  const story = issue.edition === "morning" ? issue.extras.story : null;
+  const storyItems = new Map(story?.items.map((it) => [it.id, it]) ?? []);
+  const art = (id: number) => {
+    const item = storyItems.get(id);
+    return story && item ? { item, pointArt: story.pointArt, nullable: sp.get("art") === "1" } : undefined;
+  };
   return appJson(
     {
       issue: appIssue(issue, briefingMinutes(issue, items)),
-      stories: issue.edition === "morning" ? content.all.map((n, i) => appStory(n, i + 1)) : [],
+      stories: issue.edition === "morning" ? content.all.map((n, i) => appStory(n, i + 1, art(n.id))) : [],
       prev: near(around.prev),
       next: near(around.next),
     },

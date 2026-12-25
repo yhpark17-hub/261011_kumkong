@@ -11,6 +11,7 @@ import {
   shareImageUrl,
   type BriefingIssue,
   type NewsItem,
+  type StoryItem,
 } from "../news-meta";
 import { absUrl, contentVersion } from "./app-api";
 import { PIC_H, PIC_W, SECTION_THEME, coinStack, deckPics, findOrgs, picPerson, picSvg } from "./card-pics";
@@ -30,20 +31,22 @@ export interface AppPic {
   /** 인물 초상 사진 출처 */
   credit?: string;
   person: boolean;
+  /** 그날 그린 그림 (그림 이야기 아침판) — 칸을 꽉 채워 그려요 */
+  art?: boolean;
 }
 
 export type AppSlide =
   | { kind: "cover"; text: AppText; total: number; pic: AppPic | null; photo: { url: string; credit: string } | null; org: { name: string; logo?: string } | null }
-  | { kind: "background" | "text"; title: string; text: AppText; pic: AppPic; compact: boolean }
-  | { kind: "stat"; value: string; label: string; note: AppText; pic: AppPic; compact: boolean }
+  | { kind: "background" | "text"; title: string; text: AppText; pic: AppPic | null; compact: boolean }
+  | { kind: "stat"; value: string; label: string; note: AppText; pic: AppPic | null; compact: boolean }
   | { kind: "bars"; title: string; note: AppText; money: boolean; bars: { label: string; value: string; strong: boolean; top: number; coins?: string }[] }
   | { kind: "change"; title: string; note: AppText; rows: { label: string; from: string; to: string; fromPct: number; toPct: number; dir: -1 | 0 | 1 }[] }
   | { kind: "flow"; title: string; steps: string[] }
-  | { kind: "term"; term: string; text: AppText; pic: AppPic; compact: boolean }
-  | { kind: "quote"; text: string; name: string; note: AppText; pic: AppPic }
+  | { kind: "term"; term: string; text: AppText; pic: AppPic | null; compact: boolean }
+  | { kind: "quote"; text: string; name: string; note: AppText; pic: AppPic | null }
   | { kind: "versus"; title: string; left: { name: string; text: AppText }; right: { name: string; text: AppText } }
   | { kind: "summary"; first: boolean; text: AppText; pic: AppPic }
-  | { kind: "point"; text: AppText; pic: AppPic };
+  | { kind: "point"; text: AppText; pic: AppPic | null };
 
 export interface AppStory {
   id: number;
@@ -72,6 +75,21 @@ function appPic(name: string, accent: string): AppPic {
     aspect: PIC_W / PIC_H,
     person: false,
   };
+}
+
+/** 그날 그린 그림 한 장 (웹 StoryLetter의 Art와 같은 파일) */
+function artPic(src: string): AppPic {
+  return { url: absUrl(src)!, aspect: 5 / 3, person: false, art: true };
+}
+
+/**
+ * 그림 이야기 아침판의 기사 한 건 몫 — 웹 StoryLetter Chapter와 같은 그림을 써요.
+ * nullable = 그림이 없는 장을 그림 없이 그리는 앱(art=1로 부름). 아니면 그 장만 예전 그림으로 채워요(그전 빌드가 깨지지 않게).
+ */
+export interface StoryArt {
+  item: StoryItem;
+  pointArt: string;
+  nullable: boolean;
 }
 
 /** 글이 길면 그림 칸을 낮춰요 (웹과 같은 기준) */
@@ -131,14 +149,18 @@ function changeSlide(c: Extract<NewsCard, { type: "change" }>, g: Glosser): AppS
   };
 }
 
-/** 사이 장 하나 — 괄호 풀이는 웹 Middle이 글을 그리는 차례대로 불러요 */
-function middleSlide(c: NewsCard, g: Glosser, pic: string, accent: string): AppSlide {
+/**
+ * 사이 장 하나 — 괄호 풀이는 웹 Middle이 글을 그리는 차례대로 불러요.
+ * art = 그림 이야기의 그 장 그림 (undefined = 그림 이야기가 아니라 예전처럼 그림을 골라요, null = 그림 없는 장)
+ */
+function middleSlide(c: NewsCard, g: Glosser, pic: string, accent: string, art?: AppPic | null): AppSlide {
+  const drawn = (fallback: () => AppPic) => (art === undefined ? fallback() : art);
   switch (c.type) {
     case "background":
     case "text":
-      return { kind: c.type, title: c.title, text: g.r(c.text), pic: appPic(pic, accent), compact: c.text.length > LONG };
+      return { kind: c.type, title: c.title, text: g.r(c.text), pic: drawn(() => appPic(pic, accent)), compact: c.text.length > LONG };
     case "stat":
-      return { kind: "stat", value: c.value, label: c.label, note: g.r(c.note), pic: appPic(pic, accent), compact: c.note.length > LONG };
+      return { kind: "stat", value: c.value, label: c.label, note: g.r(c.note), pic: drawn(() => appPic(pic, accent)), compact: c.note.length > LONG };
     case "bars":
       return barsSlide(c, g);
     case "change":
@@ -146,10 +168,10 @@ function middleSlide(c: NewsCard, g: Glosser, pic: string, accent: string): AppS
     case "flow":
       return { kind: "flow", title: c.title, steps: c.steps };
     case "term":
-      return { kind: "term", term: c.term, text: g.r(c.text), pic: appPic(pic, accent), compact: c.text.length > LONG };
+      return { kind: "term", term: c.term, text: g.r(c.text), pic: drawn(() => appPic(pic, accent)), compact: c.text.length > LONG };
     case "quote": {
       const who = c.who ? `who:${c.who}` : "";
-      return { kind: "quote", text: c.text, name: c.name, note: g.r(c.note), pic: appPic(who && picPerson(who) ? who : "podium", accent) };
+      return { kind: "quote", text: c.text, name: c.name, note: g.r(c.note), pic: drawn(() => appPic(who && picPerson(who) ? who : "podium", accent)) };
     }
     case "versus": {
       const left = { name: c.left.name, text: g.r(c.left.text) };
@@ -158,8 +180,12 @@ function middleSlide(c: NewsCard, g: Glosser, pic: string, accent: string): AppS
   }
 }
 
-/** 기사 한 건 → 장 목록 (표지 → 사이 장 → '왜 중요할까', 웹 NewsDeck과 같은 차례) */
-export function appStory(n: NewsItem, no: number): AppStory {
+/**
+ * 기사 한 건 → 장 목록 (표지 → 사이 장 → '왜 중요할까', 웹 NewsDeck과 같은 차례).
+ * story가 있으면 그림 이야기 아침판 — 웹 StoryLetter처럼 그날 그린 그림을 쓰고, 그림이 없는 장은 그림 없이.
+ */
+export function appStory(n: NewsItem, no: number, story?: StoryArt): AppStory {
+  if (story) return storySlides(n, no, story);
   const theme = SECTION_THEME[n.section];
   const gloss = deckGlosser(n);
   const pics = deckPics(n);
@@ -186,12 +212,38 @@ export function appStory(n: NewsItem, no: number): AppStory {
   }
   if (n.point) slides.push({ kind: "point", text: gloss([n.point]).r(n.point), pic: appPic("kong-note", theme.accent) });
 
+  return storyShell(n, no, slides);
+}
+
+/** 그림 이야기 아침판 기사 한 건 (웹 StoryLetter Chapter) — 표지 그림 → 사이 장(그림은 있는 장만) → 왜 중요할까 */
+function storySlides(n: NewsItem, no: number, { item, pointArt, nullable }: StoryArt): AppStory {
+  const theme = SECTION_THEME[n.section];
+  const gloss = deckGlosser(n);
+  const pics = deckPics(n);
+  const or = (src: string, fallback: () => AppPic): AppPic | null => (src ? artPic(src) : nullable ? null : fallback());
+  const coverText = n.takeaway || n.title;
+  const slides: AppSlide[] = [
+    {
+      kind: "cover",
+      text: gloss([coverText]).r(coverText),
+      total: deckSize(n),
+      pic: item.art ? artPic(item.art) : null,
+      photo: null,
+      org: null,
+    },
+  ];
+  n.cards.forEach((c, i) => slides.push(middleSlide(c, gloss(proseStrings(c)), pics.card(c), theme.accent, or(item.cards[i] ?? "", () => appPic(pics.card(c), theme.accent)))));
+  if (n.point) slides.push({ kind: "point", text: gloss([n.point]).r(n.point), pic: or(pointArt, () => appPic("kong-note", theme.accent)) });
+  return storyShell(n, no, slides);
+}
+
+function storyShell(n: NewsItem, no: number, slides: AppSlide[]): AppStory {
   return {
     id: n.id,
     no,
     section: n.section,
     sectionLabel: NEWS_SECTION_INFO[n.section].label,
-    theme,
+    theme: SECTION_THEME[n.section],
     headline: n.headline,
     title: n.title,
     short: n.short || n.title,
