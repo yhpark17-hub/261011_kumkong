@@ -211,10 +211,6 @@
       "height": 176
     }
   },
-  "kpx": {
-    "url": "https://www.kpx.or.kr/main/img/content/about_ci_cont01_img01.png",
-    "kind": "symbol"
-  },
   "lh": {
     "url": "https://www.lh.or.kr/main/img/favicon/android-icon-192x192.png",
     "kind": "symbol"
@@ -264,20 +260,6 @@
   "hira": {
     "url": "https://www.hira.or.kr/images/contents/renew_bg_ci1.png",
     "kind": "symbol"
-  },
-  "comwel": {
-    "url": "https://www.comwel.or.kr/_res/comwel/img/content/cybr/ci_Symbol_230619.jpg",
-    "kind": "symbol",
-    "crop": {
-      "left": 20,
-      "top": 26,
-      "width": 142,
-      "height": 146
-    }
-  },
-  "geps": {
-    "url": "https://www.geps.or.kr/twp/images/res/layout/header/logo.png",
-    "kind": "wordmark"
   },
   "ssis": {
     "url": "https://www.ssis.or.kr/images/ssis.png",
@@ -519,16 +501,6 @@
       "height": 128
     }
   },
-  "fis": {
-    "url": "https://www.fis.kr/page/kpfis/images/contents/int_A4_01.jpg",
-    "kind": "symbol",
-    "crop": {
-      "left": 389,
-      "top": 111,
-      "width": 321,
-      "height": 209
-    }
-  },
   "knia": {
     "url": "https://www.knia.or.kr/img/ci/img_ci02.jpg",
     "kind": "symbol",
@@ -539,5 +511,31 @@
       "height": 81
     },
     "wide": "https://www.knia.or.kr/img/ci/img_ci01.jpg"
+  },
+  "kbstar": {
+    "url": "https://www.kbfg.com/kor/images/about/pc/img_symbol_logo.jpg",
+    "kind": "symbol"
+  },
+  "busanbank": {
+    "url": "https://www.bnkfg.com/images/contents/c7_logo1_202407.png",
+    "kind": "wordmark"
+  },
+  "woori": {
+    "url": "https://spot.wooribank.com/img/section/nbp/images/ba-1400-symbol.png",
+    "kind": "symbol",
+    "wide": "https://spot.wooribank.com/img/section/nbp/images/ba-1400-signature-x-kr.png"
+  },
+  "kmbc": {
+    "url": "https://www.seolbi.com/resources/client/images/contents/symbol.png",
+    "kind": "symbol",
+    "wide": "https://www.seolbi.com/resources/client/images/contents/symbol_logo_kr.png"
+  },
+  "ksd": {
+    "url": "https://www.ksd.or.kr/ko/images/header-logo-light.png",
+    "kind": "wordmark"
+  },
+  "kier": {
+    "url": "https://www.kier.re.kr/resources/images/mps/content/0202_02_4.png",
+    "kind": "wordmark"
   }
 }

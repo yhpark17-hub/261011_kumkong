@@ -15,6 +15,8 @@ Next.js 16(App Router) + Tailwind v4 · DB는 Turso · `main` 에 푸시하면 V
 
 클라우드 자동 루틴(점검·브리핑)은 `scripts/automation/ROUTINE.md` 를 따릅니다. 이 문서와 어긋나면 ROUTINE.md 가 우선입니다.
 
+잡알리오의 새 신입 공고는 서버가 매시간 찾아 승인 없이 바로 올립니다(2026-12-25부터). 훑기는 `src/lib/server/alio-scan.ts`, 가려내는 규칙은 `scripts/lib/alio-core.mjs`, 끄고 켜기는 운영자 화면 'AI 검토 제안'(`/admin/proposals`)에 있습니다. 접수 기간까지만 자동이고 필기·면접 날짜는 루틴이 공고문을 읽어 채웁니다.
+
 ## 1. 사실 — 날짜·숫자를 지어내지 않습니다
 
 - 모르는 값은 비워 둡니다(`null` → 화면에 "확인 중"). 지난 회차 정보는 '예상'·'지난해' 표시를 붙입니다.
@@ -49,7 +51,8 @@ Next.js 16(App Router) + Tailwind v4 · DB는 Turso · `main` 에 푸시하면 V
 - 후기 참여 수는 `reviews/ParticipantCount` 로 — 20명부터 옅은 루비, 50명부터 루비 알약 + 불꽃.
 - 휴대폰이 주 유입입니다. 휴대폰에서는 옆으로 넘기는 카드, 짧은 목록, 큰 터치 영역을 먼저 생각합니다.
 - 루트의 `DESIGN.md` 는 개편 전(10월) 문서라 지금 디자인과 다릅니다. 따르지 않습니다.
-- 로고는 '어긋난 콩'(2026-12-20)입니다 — 먹색 선으로 그린 콩과 왼쪽 아래로 비켜난 노란 면, 옆에 '금콩' 글자. 좌표와 색은 `src/lib/logo-mark.json` 한 곳에 두고 `components/ui.tsx` 의 Logo·공유 썸네일 이름표·앱 아이콘이 함께 씁니다. 사이트에서는 바탕 없이 콩만(어두운 화면에서는 선이 크림색), 앱 아이콘은 크림 바탕, 파비콘(`src/app/icon.svg`)은 콩을 키우고 선을 굵게 한 작은 그림용입니다. 좌표를 바꾸면 `mobile/scripts/make-icons.mjs` 를 다시 돌립니다. 얼굴이 있는 콩이(`KongMascot`)는 브리핑·썸네일 그림 속 캐릭터로만 씁니다.
+- 기관 로고는 빠짐없이 있어야 합니다. 공공기관 281곳의 이름·소개·공식 로고를 `src/data/generated/directory.json` 과 `public/logos` 에 미리 넣어 뒀으니 새 기관은 그 `id` 를 씁니다. 명부에 없는 기관은 공식 누리집 CI 이미지로 만들어 함께 올립니다.
+- 사이트 로고는 '어긋난 콩'(2026-12-20)입니다 — 먹색 선으로 그린 콩과 왼쪽 아래로 비켜난 노란 면, 옆에 '금콩' 글자. 좌표와 색은 `src/lib/logo-mark.json` 한 곳에 두고 `components/ui.tsx` 의 Logo·공유 썸네일 이름표·앱 아이콘이 함께 씁니다. 사이트에서는 바탕 없이 콩만(어두운 화면에서는 선이 크림색), 앱 아이콘은 크림 바탕, 파비콘(`src/app/icon.svg`)은 콩을 키우고 선을 굵게 한 작은 그림용입니다. 좌표를 바꾸면 `mobile/scripts/make-icons.mjs` 를 다시 돌립니다. 얼굴이 있는 콩이(`KongMascot`)는 브리핑·썸네일 그림 속 캐릭터로만 씁니다.
 - Tailwind 테마가 기본 색을 지워 두었으니 `text-white`/`bg-white` 대신 `text-on-primary`/`bg-canvas` 를 씁니다.
 - 그린 썸네일이 들어가는 칸은 40:21 비율로 둡니다(16:9 로 하면 잘립니다).
 

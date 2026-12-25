@@ -1,0 +1,26 @@
+import { connection } from "next/server";
+import { revalidatePath } from "next/cache";
+import { scanAlio } from "@/lib/server/alio-scan";
+import { automationAuthorized } from "@/lib/server/automation";
+import { dbConfigured } from "@/lib/server/db";
+
+/** 목록 1~2쪽 + 새 공고 상세 최대 40건 */
+export const maxDuration = 120;
+/** 잡알리오는 국내 서버라 서울에서 불러요 */
+export const preferredRegion = "icn1";
+
+/**
+ * 새 공고 자동 감지 크론 — vercel.json (한국 시간 오전 8시~밤 9시, 한 시간마다)
+ * 크론은 'Authorization: Bearer CRON_SECRET', 루틴은 AUTOMATION_TOKEN 으로 불러요. ?dry=1 = 올릴 것만 보고 저장하지 않아요
+ */
+export async function GET(req: Request) {
+  const secret = process.env.CRON_SECRET;
+  const cron = Boolean(secret) && req.headers.get("authorization") === `Bearer ${secret}`;
+  if (!cron && !automationAuthorized(req)) return new Response("Unauthorized", { status: 401 });
+  if (!dbConfigured()) return Response.json({ error: "DB 없음" }, { status: 503 });
+  await connection();
+  const result = await scanAlio({ dry: new URL(req.url).searchParams.get("dry") === "1" });
+  console.log("새 공고 감지", JSON.stringify({ ...result, plan: undefined }));
+  revalidatePath("/admin/proposals");
+  return Response.json(result);
+}

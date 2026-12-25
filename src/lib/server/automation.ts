@@ -3,6 +3,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { COMPANIES, getCompany } from "../data";
 import type { Blind, Category, Company, EventType, MajorType, Recruitment, ScheduleEvent } from "../types";
 import { db } from "./db";
+import { directoryEntry } from "./directory";
 import { githubConfig } from "./github";
 
 /**
@@ -223,6 +224,9 @@ export function validateCompany(raw: unknown): Company | string {
   if (!name || !shortName || !description) return "company.name·shortName·description 필요";
   const dup = COMPANIES.find((x) => plainName(x.name) === plainName(name));
   if (dup) return `이미 있는 기관: ${dup.name} (${dup.id}) — 일정 수정(schedule) 제안으로 올려 주세요`;
+  // 공공기관 명부에 있는 곳이면 그 id 로 — 로고가 그 id 로 미리 들어 있어요
+  const listed = directoryEntry(name);
+  if (listed && listed.id !== id) return `공공기관 명부에 있는 기관이에요. company.id 를 "${listed.id}" 로 해 주세요 (로고가 그 이름으로 준비돼 있어요)`;
   if (!CATEGORIES.has(category)) return `company.category 는 ${[...CATEGORIES].join("·")} 중 하나`;
 
   const w = (c.written ?? {}) as Record<string, unknown>;

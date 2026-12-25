@@ -182,3 +182,33 @@ export async function addCompanyWithRecord(
   }
   return commitFiles(changes, message);
 }
+
+/**
+ * 잡알리오에서 자동으로 찾은 공고들을 커밋 하나로 (src/lib/server/alio-scan.ts).
+ * 로고는 공공기관 명부를 만들 때 public/logos 에 미리 넣어 뒀으니 여기서는 기관 정보와 일정만 넣어요.
+ * 그사이 다른 커밋으로 그 기관에 앞으로의 일정이 들어왔으면 덮어쓰지 않아요.
+ */
+export async function addAutoPostings(companies: Company[], records: Recruitment[], message: string, today: string): Promise<{ commitUrl: string | null }> {
+  const changes: Change[] = [
+    {
+      path: FILE,
+      json: (current) => {
+        const busy = new Set(
+          ((Array.isArray(current) ? current : []) as Recruitment[]).filter((r) => r.status === "confirmed" && r.events.some((e) => (e.endDate ?? e.date) >= today)).map((r) => r.companyId),
+        );
+        return upsertRecords(records.filter((r) => !busy.has(r.companyId)))(current);
+      },
+    },
+  ];
+  if (companies.length) {
+    changes.push({
+      path: COMPANIES_FILE,
+      json: (current) => {
+        const list = (Array.isArray(current) ? current : []) as Company[];
+        const have = new Set(list.map((c) => c.id));
+        return [...list, ...companies.filter((c) => !have.has(c.id))];
+      },
+    });
+  }
+  return commitFiles(changes, message);
+}

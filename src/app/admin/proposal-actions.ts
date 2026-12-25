@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getCompany } from "@/lib/data";
 import { PROPOSAL_STATUS } from "@/lib/proposals-meta";
+import { setAlioScanOff } from "@/lib/server/alio-scan";
 import { db } from "@/lib/server/db";
 import { FEEDBACK_STATUS } from "@/lib/server/feedback";
 import { addCompanyWithRecord, githubConfig, upsertRecruitmentRecords } from "@/lib/server/github";
@@ -14,6 +15,13 @@ function done() {
   revalidatePath("/admin/proposals");
   revalidatePath("/admin/feedback");
   revalidatePath("/admin");
+}
+
+/** 새 공고 자동 등록 켜기·끄기 (alio-scan.ts) */
+export async function toggleAlioScan(fd: FormData): Promise<void> {
+  if (!(await isAdmin())) redirect("/admin/login");
+  await setAlioScanOff(fd.get("off") === "1");
+  done();
 }
 
 /**

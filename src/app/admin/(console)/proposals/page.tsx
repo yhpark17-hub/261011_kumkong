@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Bot, Check, CircleAlert, ExternalLink, Newspaper, X } from "lucide-react";
-import { decideProposal } from "@/app/admin/proposal-actions";
+import { decideProposal, toggleAlioScan } from "@/app/admin/proposal-actions";
 import { ConfirmForm } from "@/components/admin/ModerationForm";
 import { AdminCard, AdminPageTitle, AdminPager, EmptyRow, listHref, nf } from "@/components/admin/parts";
 import { AdminSkeleton } from "@/components/admin/Skeleton";
@@ -21,7 +21,9 @@ import {
 } from "@/lib/proposals-meta";
 import type { Company, Recruitment, ScheduleEvent } from "@/lib/types";
 import { requireAdmin } from "@/lib/server/admin";
+import { alioLastRun, alioScanOff } from "@/lib/server/alio-scan";
 import { lastRun, setupStatus } from "@/lib/server/automation";
+import { hasReadyLogo } from "@/lib/server/directory";
 import { todayKST } from "@/lib/date";
 import { newsAdminCounts } from "@/lib/server/news";
 import { feedbackBodies, listProposals, proposalCounts, type ProposalTab } from "@/lib/server/proposals";
@@ -50,7 +52,14 @@ async function Proposals({ sp }: { sp: SP }) {
   await requireAdmin();
   const tab = (TABS.find(([k]) => k === one(sp.tab))?.[0] ?? "pending") as ProposalTab;
   const page = Math.max(1, Number.parseInt(one(sp.page), 10) || 1);
-  const [{ items, total }, counts, run, mag] = await Promise.all([listProposals(tab, page), proposalCounts(), lastRun(), newsAdminCounts(todayKST())]);
+  const [{ items, total }, counts, run, mag, scan, scanOff] = await Promise.all([
+    listProposals(tab, page),
+    proposalCounts(),
+    lastRun(),
+    newsAdminCounts(todayKST()),
+    alioLastRun(),
+    alioScanOff(),
+  ]);
   const setup = setupStatus();
   const fb = await feedbackBodies(items.map((p) => p.feedbackId).filter((x): x is number => x != null));
 
@@ -58,7 +67,7 @@ async function Proposals({ sp }: { sp: SP }) {
     <>
       <AdminPageTitle
         title="AI 검토 제안"
-        desc="매일 정해진 시각에 클라우드 에이전트가 일정 데이터를 점검하고, 들어온 제보를 먼저 판단해서 처리 방법을 제안해요. 승인한 것만 사이트에 반영돼요."
+        desc="매일 정해진 시각에 클라우드 에이전트가 일정 데이터를 점검하고, 들어온 제보를 먼저 판단해서 처리 방법을 제안해요. 승인한 것만 사이트에 반영돼요. 잡알리오 새 공고는 승인 없이 바로 올라가요."
       />
 
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -95,6 +104,45 @@ async function Proposals({ sp }: { sp: SP }) {
           )}
         </AdminCard>
       </div>
+
+      <AdminCard title="잡알리오 새 공고 자동 등록">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 flex-1 space-y-2">
+            <p className="type-caption text-ink-mute">
+              {scanOff ? "꺼져 있어요" : "오전 8시부터 밤 9시까지 매시간 확인해요"}
+              {scan && (
+                <span className="tabular">
+                  {" "}
+                  · 마지막 {formatPostDateTime(scan.at)} · 목록 {nf.format(scan.listed)}건 중 새 공고 {nf.format(scan.read)}건 확인
+                </span>
+              )}
+            </p>
+            {scan?.error ? (
+              <p className="type-body-md text-ruby">확인하지 못했어요: {scan.error}</p>
+            ) : scan?.added.length ? (
+              <ul className="space-y-1 type-body-md text-ink-secondary">
+                {scan.added.map((a) => (
+                  <li key={a.companyId}>
+                    <Link href={`/companies/${a.companyId}`} className="link">
+                      {a.name}
+                    </Link>{" "}
+                    — {a.title}
+                    {a.newCompany && <span className="ml-1 type-caption text-ink-mute">(새 기관)</span>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="type-body-md text-ink-secondary">{scan ? "마지막 확인 때 새로 올린 공고는 없어요." : "아직 실행된 적이 없어요."}</p>
+            )}
+          </div>
+          <form action={toggleAlioScan}>
+            <input type="hidden" name="off" value={scanOff ? "0" : "1"} />
+            <button type="submit" className="btn btn-sm btn-toggle">
+              {scanOff ? "다시 켜기" : "잠시 끄기"}
+            </button>
+          </form>
+        </div>
+      </AdminCard>
 
       <div className="no-scrollbar fade-x -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0 md:fade-x-none">
         {TABS.map(([key, label]) => {
@@ -324,7 +372,9 @@ function NewCompany({ c, logo, logoUrl, wideLogoUrl }: { c: Company; logo?: Prop
         <span className="text-ink-mute">
           {logo?.avatar || logo?.wide
             ? `로고 ${[logo.avatar && "아바타", logo.wide && "가로형"].filter(Boolean).join("·")} — 승인하면 함께 들어가요`
-            : logoUrl || wideLogoUrl
+            : hasReadyLogo(c.id)
+              ? "공식 로고가 이미 준비돼 있어요 (공공기관 명부) — 승인하면 바로 보여요"
+              : logoUrl || wideLogoUrl
               ? `서버에서 로고를 받지 못했어요 (해외·클라우드 접속을 막는 누리집). 승인하면 아래 공식 로고 주소를 scripts/logo-sources.json 에 남기니, PC 에서 node scripts/fetch-logos.mjs --only ${c.id} 로 채워요`
               : "로고 못 찾음 — 승인 뒤 scripts/logo-sources.json 에 공식 CI 이미지를 넣고 PC 에서 fetch-logos.mjs 로 채워요"}
         </span>

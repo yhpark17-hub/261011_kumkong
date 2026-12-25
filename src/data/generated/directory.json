@@ -1,0 +1,2812 @@
+[
+ {
+  "org": "국립아시아문화전당재단",
+  "id": "accf",
+  "name": "국립아시아문화전당재단",
+  "shortName": "아시아전당재단",
+  "category": "public",
+  "hq": "광주",
+  "description": "광주 국립아시아문화전당의 어린이 체험과 문화상품, 편의시설을 운영한다.",
+  "homepage": "https://www.accf.or.kr"
+ },
+ {
+  "org": "국방과학연구소",
+  "id": "add",
+  "name": "국방과학연구소",
+  "shortName": "국방과학연구소",
+  "category": "public",
+  "hq": "대전",
+  "description": "무기체계와 국방 과학기술을 연구·개발하고 시험평가한다.",
+  "homepage": "https://www.add.re.kr"
+ },
+ {
+  "org": "한국학중앙연구원",
+  "id": "aks",
+  "name": "한국학중앙연구원",
+  "shortName": "한중연",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "한국의 역사와 문화를 연구하고 대학원을 운영한다.",
+  "homepage": "http://www.aks.ac.kr"
+ },
+ {
+  "org": "아시아태평양경제협력체기후센터",
+  "id": "apcc",
+  "name": "아시아·태평양경제협력체 기후센터",
+  "shortName": "APEC기후센터",
+  "category": "public",
+  "hq": "부산",
+  "description": "아시아·태평양 지역의 기후를 예측하고 정보를 제공한다.",
+  "homepage": "https://www.apcc21.org"
+ },
+ {
+  "org": "국제방송교류재단",
+  "id": "arirang",
+  "name": "국제방송교류재단",
+  "shortName": "아리랑국제방송",
+  "category": "public",
+  "hq": "서울",
+  "description": "영어 등 외국어로 한국을 알리는 아리랑TV·라디오를 운영한다.",
+  "homepage": "https://www.arirang.com"
+ },
+ {
+  "org": "한국문화예술위원회",
+  "id": "arko",
+  "name": "한국문화예술위원회",
+  "shortName": "예술위",
+  "category": "public",
+  "hq": "전남 나주",
+  "description": "문예진흥기금으로 예술가와 예술단체의 창작을 지원한다.",
+  "homepage": "https://www.arko.or.kr"
+ },
+ {
+  "org": "한국문화예술교육진흥원",
+  "id": "arte",
+  "name": "한국문화예술교육진흥원",
+  "shortName": "문화예술교육원",
+  "category": "public",
+  "hq": "서울",
+  "description": "학교와 지역의 문화예술 교육을 지원한다.",
+  "homepage": "https://www.arte.or.kr"
+ },
+ {
+  "org": "건축공간연구원",
+  "id": "auri",
+  "name": "건축공간연구원",
+  "shortName": "건축공간연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "건축과 도시 공간의 정책을 연구한다.",
+  "homepage": "https://www.auri.re.kr/"
+ },
+ {
+  "org": "한국사회복지협의회",
+  "id": "bokji",
+  "name": "한국사회복지협의회",
+  "shortName": "사회복지협의회",
+  "category": "public",
+  "hq": "서울",
+  "description": "민간 사회복지기관을 잇고 푸드뱅크와 나눔 사업을 운영한다.",
+  "homepage": "https://www.bokji.net"
+ },
+ {
+  "org": "부산항만공사",
+  "id": "busanpa",
+  "name": "부산항만공사",
+  "shortName": "부산항만공사",
+  "category": "public",
+  "hq": "부산",
+  "description": "부산항의 부두와 배후단지를 개발하고 운영한다.",
+  "homepage": "https://busanpa.com"
+ },
+ {
+  "org": "충북대학교병원",
+  "id": "cbnuh",
+  "name": "충북대학교병원",
+  "shortName": "충북대병원",
+  "category": "public",
+  "hq": "충북 청주",
+  "description": "청주의 국립대학교병원으로 진료·교육·연구를 맡는다.",
+  "homepage": "http://www.cbnuh.or.kr"
+ },
+ {
+  "org": "88관광개발",
+  "id": "cc88",
+  "name": "88관광개발",
+  "shortName": "88관광개발",
+  "category": "public",
+  "hq": "경기 용인",
+  "description": "보훈기금을 늘리기 위해 88컨트리클럽을 운영한다.",
+  "homepage": "https://www.88countryclub.co.kr"
+ },
+ {
+  "org": "양육비이행관리원",
+  "id": "childsupport",
+  "name": "양육비이행관리원",
+  "shortName": "양육비이행원",
+  "category": "public",
+  "hq": "서울",
+  "description": "한부모가족이 양육비를 받을 수 있게 상담·소송·추심을 돕는다.",
+  "homepage": "https://www.childsupport.or.kr"
+ },
+ {
+  "org": "전남대학교병원",
+  "id": "cnuh",
+  "name": "전남대학교병원",
+  "shortName": "전남대병원",
+  "category": "public",
+  "hq": "광주",
+  "description": "광주의 국립대학교병원으로 진료·교육·연구를 맡는다.",
+  "homepage": "http://www.cnuh.com"
+ },
+ {
+  "org": "충남대학교병원",
+  "id": "cnuh-daejeon",
+  "name": "충남대학교병원",
+  "shortName": "충남대병원",
+  "category": "public",
+  "hq": "대전",
+  "description": "대전과 세종에서 진료·교육·연구를 맡는 국립대학교병원이다.",
+  "homepage": "https://www.cnuh.co.kr"
+ },
+ {
+  "org": "과학기술사업화진흥원",
+  "id": "compa",
+  "name": "과학기술사업화진흥원",
+  "shortName": "과기사업화진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "대학과 연구소의 연구 성과가 기업과 시장에서 쓰이도록 기술사업화를 돕는다.",
+  "homepage": "https://www.compa.re.kr"
+ },
+ {
+  "org": "한국저작권위원회",
+  "id": "copyright",
+  "name": "한국저작권위원회",
+  "shortName": "저작권위원회",
+  "category": "public",
+  "hq": "경남 진주",
+  "description": "저작권 등록과 분쟁 조정, 교육을 맡는다.",
+  "homepage": "https://www.copyright.or.kr"
+ },
+ {
+  "org": "장애인기업종합지원센터",
+  "id": "debc",
+  "name": "장애인기업종합지원센터",
+  "shortName": "장애인기업센터",
+  "category": "public",
+  "hq": "서울",
+  "description": "장애인의 창업과 장애인기업의 판로·경영을 지원한다.",
+  "homepage": "http://www.debc.or.kr"
+ },
+ {
+  "org": "동남권원자력의학원",
+  "id": "dirams",
+  "name": "동남권원자력의학원",
+  "shortName": "동남권의학원",
+  "category": "public",
+  "hq": "부산",
+  "description": "부산 기장에서 방사선을 이용한 암 진료와 연구를 맡는다.",
+  "homepage": "https://www.dirams.re.kr"
+ },
+ {
+  "org": "국립대구과학관",
+  "id": "dnsm",
+  "name": "국립대구과학관",
+  "shortName": "국립대구과학관",
+  "category": "public",
+  "hq": "대구",
+  "description": "과학 전시와 체험 교육을 하는 대구의 국립과학관이다.",
+  "homepage": "https://www.dnsm.or.kr"
+ },
+ {
+  "org": "한국마약퇴치운동본부",
+  "id": "drugfree",
+  "name": "한국마약퇴치운동본부",
+  "shortName": "마약퇴치본부",
+  "category": "public",
+  "hq": "서울",
+  "description": "마약류 중독을 예방하고 상담과 재활을 돕는다.",
+  "homepage": "https://drugfree.or.kr"
+ },
+ {
+  "org": "한국의약품안전관리원",
+  "id": "drugsafe",
+  "name": "한국의약품안전관리원",
+  "shortName": "의약품관리원",
+  "category": "public",
+  "hq": "경기 안양",
+  "description": "의약품 부작용 등 안전 정보를 모아 분석하고 피해구제를 돕는다.",
+  "homepage": "https://www.drugsafe.or.kr/"
+ },
+ {
+  "org": "국방기술품질원",
+  "id": "dtaq",
+  "name": "국방기술품질원",
+  "shortName": "국방기술품질원",
+  "category": "public",
+  "hq": "경남",
+  "description": "군수품의 품질을 보증하고 관리한다.",
+  "homepage": "https://www.dtaq.re.kr"
+ },
+ {
+  "org": "한국에너지정보문화재단",
+  "id": "e-policy",
+  "name": "한국에너지정보문화재단",
+  "shortName": "에너지정보재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "에너지에 관한 정보를 알리고 국민과 소통한다.",
+  "homepage": "https://e-policy.or.kr"
+ },
+ {
+  "org": "축산물품질평가원",
+  "id": "ekape",
+  "name": "축산물품질평가원",
+  "shortName": "축평원",
+  "category": "public",
+  "hq": "세종",
+  "description": "소·돼지고기 등 축산물의 등급을 매기고 이력을 관리한다.",
+  "homepage": "https://www.ekape.or.kr"
+ },
+ {
+  "org": "농림수산식품교육문화정보원",
+  "id": "epis",
+  "name": "농림수산식품교육문화정보원",
+  "shortName": "농정원",
+  "category": "public",
+  "hq": "세종",
+  "description": "농업 인력 양성과 농식품 정보화, 농촌 홍보를 맡는다.",
+  "homepage": "https://www.epis.or.kr"
+ },
+ {
+  "org": "한국도로공사서비스",
+  "id": "exservice",
+  "name": "한국도로공사서비스",
+  "shortName": "도로공사서비스",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "고속도로 요금소의 통행료 수납과 콜센터를 운영한다.",
+  "homepage": "https://www.exservice.co.kr"
+ },
+ {
+  "org": "한국어촌어항공단",
+  "id": "fipa",
+  "name": "한국어촌어항공단",
+  "shortName": "어촌어항공단",
+  "category": "public",
+  "hq": "서울",
+  "description": "어항 시설을 관리하고 어촌 개발과 어장 정화를 맡는다.",
+  "homepage": "https://www.fipa.or.kr"
+ },
+ {
+  "org": "한국수산자원공단",
+  "id": "fira",
+  "name": "한국수산자원공단",
+  "shortName": "수산자원공단",
+  "category": "public",
+  "hq": "부산",
+  "description": "바다숲과 인공어초를 만들고 수산자원을 늘린다.",
+  "homepage": "http://www.fira.or.kr"
+ },
+ {
+  "org": "일제강제동원피해자지원재단",
+  "id": "fomo",
+  "name": "일제강제동원피해자지원재단",
+  "shortName": "강제동원재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "일제 강제동원 피해자를 위한 추모 사업과 조사·연구, 유족 지원을 한다.",
+  "homepage": "https://www.fomo.or.kr/"
+ },
+ {
+  "org": "식품안전정보원",
+  "id": "foodinfo",
+  "name": "식품안전정보원",
+  "shortName": "식품안전정보원",
+  "category": "public",
+  "hq": "서울",
+  "description": "국내외 식품안전 정보를 모아 분석하고 제공한다.",
+  "homepage": "http://www.foodinfo.or.kr/"
+ },
+ {
+  "org": "한국식품산업클러스터진흥원",
+  "id": "foodpolis",
+  "name": "한국식품산업클러스터진흥원",
+  "shortName": "식품산업진흥원",
+  "category": "public",
+  "hq": "전북 익산",
+  "description": "익산 국가식품클러스터에서 식품 기업의 연구와 생산을 지원한다.",
+  "homepage": "https://www.foodpolis.kr"
+ },
+ {
+  "org": "한국산림복지진흥원",
+  "id": "fowi",
+  "name": "한국산림복지진흥원",
+  "shortName": "산림복지진흥원",
+  "category": "public",
+  "hq": "대전",
+  "description": "치유의숲과 숲체원 등 산림복지 시설을 운영한다.",
+  "homepage": "https://www.fowi.or.kr"
+ },
+ {
+  "org": "가덕도신공항건설공단",
+  "id": "g-airport",
+  "name": "가덕도신공항건설공단",
+  "shortName": "가덕도공단",
+  "category": "public",
+  "hq": "부산",
+  "description": "가덕도신공항의 건설과 이에 필요한 조사·연구를 맡는다.",
+  "homepage": "https://www.g-airport.or.kr"
+ },
+ {
+  "org": "그랜드코리아레저",
+  "id": "gkl",
+  "name": "그랜드코리아레저",
+  "shortName": "GKL",
+  "category": "public",
+  "hq": "서울",
+  "description": "외국인 전용 카지노 세븐럭을 운영하는 관광 공기업이다.",
+  "homepage": "https://www.grandkorea.com"
+ },
+ {
+  "org": "국립광주과학관",
+  "id": "gnsm",
+  "name": "국립광주과학관",
+  "shortName": "국립광주과학관",
+  "category": "public",
+  "hq": "광주",
+  "description": "과학 전시와 체험 교육을 하는 광주의 국립과학관이다.",
+  "homepage": "https://www.sciencecenter.or.kr"
+ },
+ {
+  "org": "경상국립대학교병원",
+  "id": "gnuh",
+  "name": "경상국립대학교병원",
+  "shortName": "경상국립대병원",
+  "category": "public",
+  "hq": "경남 진주",
+  "description": "진주와 창원에서 진료·교육·연구를 맡는 국립대학교병원이다.",
+  "homepage": "http://www.gnuh.co.kr"
+ },
+ {
+  "org": "예술경영지원센터",
+  "id": "gokams",
+  "name": "예술경영지원센터",
+  "shortName": "예술경영센터",
+  "category": "public",
+  "hq": "서울",
+  "description": "예술단체의 경영과 유통, 해외 진출을 돕고 서울아트마켓을 연다.",
+  "homepage": "http://www.gokams.or.kr/"
+ },
+ {
+  "org": "공영홈쇼핑",
+  "id": "gongyoung",
+  "name": "공영홈쇼핑",
+  "shortName": "공영홈쇼핑",
+  "category": "public",
+  "hq": "서울",
+  "description": "중소기업 제품과 농축수산물을 파는 공공 TV홈쇼핑을 운영한다.",
+  "homepage": "https://www.gongyoung.kr"
+ },
+ {
+  "org": "게임물관리위원회",
+  "id": "grac",
+  "name": "게임물관리위원회",
+  "shortName": "게임위",
+  "category": "public",
+  "hq": "부산",
+  "description": "게임물의 등급을 분류하고 불법 게임물과 사행성 문제를 관리한다.",
+  "homepage": "https://www.grac.or.kr"
+ },
+ {
+  "org": "한국식품안전관리인증원",
+  "id": "haccp",
+  "name": "한국식품안전관리인증원",
+  "shortName": "해썹인증원",
+  "category": "public",
+  "hq": "충북 청주",
+  "description": "식품과 축산물의 안전관리인증(HACCP) 심사와 교육을 맡는다.",
+  "homepage": "https://www.haccp.or.kr"
+ },
+ {
+  "org": "한식진흥원",
+  "id": "hansik",
+  "name": "한식진흥원",
+  "shortName": "한식진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "한식을 조사·연구하고 국내외에 알린다.",
+  "homepage": "https://www.hansik.or.kr"
+ },
+ {
+  "org": "국립호남권생물자원관",
+  "id": "hnibr",
+  "name": "국립호남권생물자원관",
+  "shortName": "호남권생물자원관",
+  "category": "public",
+  "hq": "전남 목포",
+  "description": "섬과 바닷가의 생물자원을 조사·연구하고 전시한다.",
+  "homepage": "http://hnibr.re.kr"
+ },
+ {
+  "org": "전국재해구호협회",
+  "id": "hopebridge",
+  "name": "전국재해구호협회",
+  "shortName": "재해구호협회",
+  "category": "public",
+  "hq": "서울",
+  "description": "재난 때 의연금을 모아 나누고 구호 물품을 지원한다.",
+  "homepage": "https://hopebridge.or.kr"
+ },
+ {
+  "org": "독립기념관",
+  "id": "i815",
+  "name": "독립기념관",
+  "shortName": "독립기념관",
+  "category": "public",
+  "hq": "충남 천안",
+  "description": "독립운동의 역사를 모으고 연구·전시하는 천안의 기념관이다.",
+  "homepage": "https://www.i815.or.kr"
+ },
+ {
+  "org": "기초과학연구원",
+  "id": "ibs",
+  "name": "기초과학연구원",
+  "shortName": "기초과학연구원",
+  "category": "public",
+  "hq": "대전",
+  "description": "기초과학을 장기·대형 연구단 중심으로 연구한다.",
+  "homepage": "http://ibs.re.kr"
+ },
+ {
+  "org": "인천항만공사",
+  "id": "icpa",
+  "name": "인천항만공사",
+  "shortName": "인천항만공사",
+  "category": "public",
+  "hq": "인천",
+  "description": "인천항의 부두와 배후단지를 개발하고 운영한다.",
+  "homepage": "https://icpa.or.kr"
+ },
+ {
+  "org": "국악방송",
+  "id": "igbf",
+  "name": "국악방송",
+  "shortName": "국악방송",
+  "category": "public",
+  "hq": "서울",
+  "description": "국악 전문 라디오와 TV 방송을 만들고 내보낸다.",
+  "homepage": "https://www.igbf.kr"
+ },
+ {
+  "org": "정보통신기획평가원",
+  "id": "iitp",
+  "name": "정보통신기획평가원",
+  "shortName": "IITP",
+  "category": "public",
+  "hq": "대전",
+  "description": "정보통신 분야 연구개발과 인력 양성 사업을 기획·평가한다.",
+  "homepage": "http://www.iitp.kr"
+ },
+ {
+  "org": "국립인천해양박물관",
+  "id": "inmm",
+  "name": "국립인천해양박물관",
+  "shortName": "인천해양박물관",
+  "category": "public",
+  "hq": "인천",
+  "description": "바다의 역사와 문화를 모으고 전시하는 인천의 국립박물관이다.",
+  "homepage": "https://www.inmm.or.kr"
+ },
+ {
+  "org": "연구개발특구진흥재단",
+  "id": "innopolis",
+  "name": "연구개발특구진흥재단",
+  "shortName": "특구재단",
+  "category": "public",
+  "hq": "대전",
+  "description": "대덕 등 연구개발특구에서 기술사업화와 창업을 지원한다.",
+  "homepage": "https://www.innopolis.or.kr"
+ },
+ {
+  "org": "국제식물검역인증원",
+  "id": "ipab",
+  "name": "국제식물검역인증원",
+  "shortName": "식물검역인증원",
+  "category": "public",
+  "hq": "부산",
+  "description": "수출입 화물과 선박의 식물 병해충 검사와 방제 관리를 맡는다.",
+  "homepage": "https://www.ipab.or.kr"
+ },
+ {
+  "org": "농림식품기술기획평가원",
+  "id": "ipet",
+  "name": "농림식품기술기획평가원",
+  "shortName": "농기평",
+  "category": "public",
+  "hq": "전남 나주",
+  "description": "농림·식품 분야 연구개발 사업을 기획·관리하고 평가한다.",
+  "homepage": "https://www.ipet.re.kr/"
+ },
+ {
+  "org": "한국고전번역원",
+  "id": "itkc",
+  "name": "한국고전번역원",
+  "shortName": "고전번역원",
+  "category": "public",
+  "hq": "서울",
+  "description": "한문으로 쓰인 우리 고전을 번역하고 연구한다.",
+  "homepage": "https://www.itkc.or.kr"
+ },
+ {
+  "org": "전북대학교병원",
+  "id": "jbuh",
+  "name": "전북대학교병원",
+  "shortName": "전북대병원",
+  "category": "public",
+  "hq": "전북 전주",
+  "description": "전주의 국립대학교병원으로 진료·교육·연구를 맡는다.",
+  "homepage": "https://www.jbuh.co.kr"
+ },
+ {
+  "org": "제주국제자유도시개발센터",
+  "id": "jdc",
+  "name": "제주국제자유도시개발센터",
+  "shortName": "JDC",
+  "category": "public",
+  "hq": "제주",
+  "description": "제주 국제자유도시의 관광·교육·첨단산업 단지를 개발하고 면세점을 운영한다.",
+  "homepage": "https://www.jdcenter.com"
+ },
+ {
+  "org": "제주대학교병원",
+  "id": "jejunuh",
+  "name": "제주대학교병원",
+  "shortName": "제주대병원",
+  "category": "public",
+  "hq": "제주",
+  "description": "제주의 국립대학교병원으로 진료·교육·연구를 맡는다.",
+  "homepage": "https://www.jejunuh.co.kr"
+ },
+ {
+  "org": "한국의료분쟁조정중재원",
+  "id": "k-medi",
+  "name": "한국의료분쟁조정중재원",
+  "shortName": "의료중재원",
+  "category": "public",
+  "hq": "서울",
+  "description": "의료사고 분쟁을 감정하고 조정·중재한다.",
+  "homepage": "https://www.k-medi.or.kr"
+ },
+ {
+  "org": "스포츠윤리센터",
+  "id": "k-sec",
+  "name": "스포츠윤리센터",
+  "shortName": "스포츠윤리센터",
+  "category": "public",
+  "hq": "서울",
+  "description": "체육계 인권침해와 비리 신고를 받아 조사하고 피해자를 지원한다.",
+  "homepage": "https://www.k-sec.or.kr"
+ },
+ {
+  "org": "한국치산기술협회",
+  "id": "kafet",
+  "name": "한국치산기술협회",
+  "shortName": "치산기술협회",
+  "category": "public",
+  "hq": "충북 청주",
+  "description": "산사태를 막는 사방사업과 임도의 조사·점검을 맡는다.",
+  "homepage": "https://www.kafet.or.kr"
+ },
+ {
+  "org": "국토교통과학기술진흥원",
+  "id": "kaia",
+  "name": "국토교통과학기술진흥원",
+  "shortName": "국토교통진흥원",
+  "category": "public",
+  "hq": "경기 안양",
+  "description": "국토교통 분야 연구개발 사업을 기획·관리하고 신기술을 인증한다.",
+  "homepage": "https://www.kaia.re.kr"
+ },
+ {
+  "org": "국토안전관리원",
+  "id": "kalis",
+  "name": "국토안전관리원",
+  "shortName": "국토안전관리원",
+  "category": "public",
+  "hq": "경남 진주",
+  "description": "건설 현장과 다리·터널 등 시설물의 안전을 점검하고 관리한다.",
+  "homepage": "http://www.kalis.or.kr"
+ },
+ {
+  "org": "한국나노기술원",
+  "id": "kanc",
+  "name": "한국나노기술원",
+  "shortName": "나노기술원",
+  "category": "public",
+  "hq": "경기 수원",
+  "description": "기업과 연구자가 함께 쓰는 나노·반도체 시설을 운영한다.",
+  "homepage": "https://www.kanc.re.kr"
+ },
+ {
+  "org": "한국사학진흥재단",
+  "id": "kasfo",
+  "name": "한국사학진흥재단",
+  "shortName": "사학진흥재단",
+  "category": "public",
+  "hq": "대구",
+  "description": "사립학교의 시설과 경영 개선에 자금을 빌려주고 지원한다.",
+  "homepage": "https://www.kasfo.or.kr"
+ },
+ {
+  "org": "한국항로표지기술원",
+  "id": "katon",
+  "name": "한국항로표지기술원",
+  "shortName": "항로표지기술원",
+  "category": "public",
+  "hq": "세종",
+  "description": "등대 등 항로표지의 검사와 관리, 기술 개발을 맡는다.",
+  "homepage": "https://www.katon.or.kr"
+ },
+ {
+  "org": "한국예술인복지재단",
+  "id": "kawf",
+  "name": "한국예술인복지재단",
+  "shortName": "예술인복지재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "예술인의 예술활동준비금과 사회보험, 권익 보호를 지원한다.",
+  "homepage": "http://www.kawf.kr"
+ },
+ {
+  "org": "오송첨단의료산업진흥재단",
+  "id": "kbiohealth",
+  "name": "오송첨단의료산업진흥재단",
+  "shortName": "케이바이오헬스",
+  "category": "public",
+  "hq": "충북 청주",
+  "description": "오송 첨단의료복합단지에서 바이오의약품과 의료기기 개발을 지원한다.",
+  "homepage": "https://www.kbiohealth.kr"
+ },
+ {
+  "org": "한국방송통신전파진흥원",
+  "id": "kca",
+  "name": "한국방송통신전파진흥원",
+  "shortName": "방송통신전파원",
+  "category": "public",
+  "hq": "전남 나주",
+  "description": "무선국 검사와 전파·통신 분야 국가기술자격 시험을 맡는다.",
+  "homepage": "https://www.kca.kr"
+ },
+ {
+  "org": "한국소비자원",
+  "id": "kca-consumer",
+  "name": "한국소비자원",
+  "shortName": "한국소비자원",
+  "category": "public",
+  "hq": "충북 음성",
+  "description": "소비자 피해를 상담·구제하고 제품의 안전과 품질을 시험한다.",
+  "homepage": "https://www.kca.go.kr"
+ },
+ {
+  "org": "한국탄소산업진흥원",
+  "id": "kcarbon",
+  "name": "한국탄소산업진흥원",
+  "shortName": "탄소산업진흥원",
+  "category": "public",
+  "hq": "전북 전주",
+  "description": "탄소섬유 등 탄소 소재 산업의 정책과 기업을 지원한다.",
+  "homepage": "https://www.kcarbon.or.kr"
+ },
+ {
+  "org": "한국공예디자인문화진흥원",
+  "id": "kcdf",
+  "name": "한국공예디자인문화진흥원",
+  "shortName": "공예디자인진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "공예와 디자인, 한복 등 전통 생활문화를 알리고 산업화를 돕는다.",
+  "homepage": "https://www.kcdf.or.kr"
+ },
+ {
+  "org": "대한건설기계안전관리원",
+  "id": "kcesi",
+  "name": "대한건설기계안전관리원",
+  "shortName": "건설기계관리원",
+  "category": "public",
+  "hq": "서울",
+  "description": "건설기계의 안전 검사와 제작 확인을 맡는다.",
+  "homepage": "https://www.kcesi.or.kr"
+ },
+ {
+  "org": "한국도박문제예방치유원",
+  "id": "kcgp",
+  "name": "한국도박문제예방치유원",
+  "shortName": "도박예방치유원",
+  "category": "public",
+  "hq": "서울",
+  "description": "도박 문제를 예방하고 상담과 치유를 돕는다.",
+  "homepage": "https://www.kcgp.or.kr"
+ },
+ {
+  "org": "한국문화정보원",
+  "id": "kcisa",
+  "name": "한국문화정보원",
+  "shortName": "문화정보원",
+  "category": "public",
+  "hq": "서울",
+  "description": "문화 데이터와 문화포털 등 문화 분야 정보화를 맡는다.",
+  "homepage": "https://www.kcisa.kr"
+ },
+ {
+  "org": "한국관세정보원",
+  "id": "kcits",
+  "name": "한국관세정보원",
+  "shortName": "관세정보원",
+  "category": "public",
+  "hq": "대전",
+  "description": "수출입 통관에 쓰는 관세정보시스템을 운영하고 관리한다.",
+  "homepage": "https://kcits.or.kr"
+ },
+ {
+  "org": "시청자미디어재단",
+  "id": "kcmf",
+  "name": "시청자미디어재단",
+  "shortName": "시청자재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "미디어 교육을 하고 전국 시청자미디어센터를 운영한다.",
+  "homepage": "https://www.kcmf.or.kr"
+ },
+ {
+  "org": "한국저작권보호원",
+  "id": "kcopa",
+  "name": "한국저작권보호원",
+  "shortName": "저작권보호원",
+  "category": "public",
+  "hq": "서울",
+  "description": "불법 복제물을 단속하고 저작권 보호 정책을 지원한다.",
+  "homepage": "https://www.kcopa.or.kr"
+ },
+ {
+  "org": "중앙사회서비스원",
+  "id": "kcpass",
+  "name": "중앙사회서비스원",
+  "shortName": "중앙사회서비스원",
+  "category": "public",
+  "hq": "서울",
+  "description": "돌봄 등 사회서비스의 품질을 평가하고 시도 사회서비스원을 지원한다.",
+  "homepage": "https://www.kcpass.or.kr"
+ },
+ {
+  "org": "한국문화관광연구원",
+  "id": "kcti",
+  "name": "한국문화관광연구원",
+  "shortName": "문화관광연구원",
+  "category": "public",
+  "hq": "서울",
+  "description": "문화예술과 문화산업, 관광 정책을 연구한다.",
+  "homepage": "http://www.kcti.re.kr"
+ },
+ {
+  "org": "한국데이터산업진흥원",
+  "id": "kdata",
+  "name": "한국데이터산업진흥원",
+  "shortName": "데이터진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "데이터 유통과 활용, 데이터 전문인력 양성을 지원한다.",
+  "homepage": "https://www.kdata.or.kr/"
+ },
+ {
+  "org": "민주화운동기념사업회",
+  "id": "kdemo",
+  "name": "민주화운동기념사업회",
+  "shortName": "민주화기념사업회",
+  "category": "public",
+  "hq": "경기 의왕",
+  "description": "민주화운동을 기념하고 민주화운동기념관과 시민교육을 운영한다.",
+  "homepage": "https://www.kdemo.or.kr/"
+ },
+ {
+  "org": "한국개발연구원",
+  "id": "kdi",
+  "name": "한국개발연구원",
+  "shortName": "KDI",
+  "category": "public",
+  "hq": "세종",
+  "description": "경제·사회 전반의 정책을 연구하는 국책 연구기관이다.",
+  "homepage": "https://www.kdi.re.kr/"
+ },
+ {
+  "org": "KDI국제정책대학원",
+  "id": "kdischool",
+  "name": "KDI국제정책대학원",
+  "shortName": "KDI대학원",
+  "category": "public",
+  "hq": "세종",
+  "description": "공공정책과 국제개발을 가르치는 전문대학원이다.",
+  "homepage": "https://www.kdischool.ac.kr"
+ },
+ {
+  "org": "한국자활복지개발원",
+  "id": "kdissw",
+  "name": "한국자활복지개발원",
+  "shortName": "자활복지개발원",
+  "category": "public",
+  "hq": "서울",
+  "description": "저소득층의 자립을 돕는 자활사업을 개발하고 지원한다.",
+  "homepage": "https://www.kdissw.or.kr"
+ },
+ {
+  "org": "한국환경보전원",
+  "id": "keci",
+  "name": "한국환경보전원",
+  "shortName": "환경보전원",
+  "category": "public",
+  "hq": "서울",
+  "description": "환경 교육과 수변 생태계 복원 등 환경 보전 사업을 맡는다.",
+  "homepage": "https://www.keci.or.kr"
+ },
+ {
+  "org": "한국교육개발원",
+  "id": "kedi",
+  "name": "한국교육개발원",
+  "shortName": "교육개발원",
+  "category": "public",
+  "hq": "충북 진천",
+  "description": "유치원부터 평생교육까지 교육 정책을 연구한다.",
+  "homepage": "https://www.kedi.re.kr"
+ },
+ {
+  "org": "에너지경제연구원",
+  "id": "keei",
+  "name": "에너지경제연구원",
+  "shortName": "에너지경제연구원",
+  "category": "public",
+  "hq": "울산",
+  "description": "에너지와 자원 정책을 연구한다.",
+  "homepage": "https://www.keei.re.kr"
+ },
+ {
+  "org": "한국환경연구원",
+  "id": "kei",
+  "name": "한국환경연구원",
+  "shortName": "환경연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "환경 정책을 연구하고 환경영향평가를 검토한다.",
+  "homepage": "https://www.kei.re.kr"
+ },
+ {
+  "org": "한국산업기술기획평가원",
+  "id": "keit",
+  "name": "한국산업기술기획평가원",
+  "shortName": "산업기술기획원",
+  "category": "public",
+  "hq": "대구",
+  "description": "산업기술 연구개발 과제를 기획·평가·관리한다.",
+  "homepage": "https://www.keit.re.kr"
+ },
+ {
+  "org": "한국환경산업기술원",
+  "id": "keiti",
+  "name": "한국환경산업기술원",
+  "shortName": "환경산업기술원",
+  "category": "public",
+  "hq": "서울",
+  "description": "환경 기술 개발과 환경 기업, 친환경 제품 인증을 지원한다.",
+  "homepage": "https://www.keiti.re.kr"
+ },
+ {
+  "org": "한국고용노동교육원",
+  "id": "keli",
+  "name": "한국고용노동교육원",
+  "shortName": "고용노동교육원",
+  "category": "public",
+  "hq": "경기 광주",
+  "description": "근로자와 사업주, 학생에게 노동법과 노사관계를 교육한다.",
+  "homepage": "https://www.keli.kr"
+ },
+ {
+  "org": "한국전력기술",
+  "id": "kepco-enc",
+  "name": "한국전력기술주식회사",
+  "shortName": "한전기술",
+  "category": "public",
+  "hq": "경북 김천",
+  "description": "원자력·화력 발전소를 설계하는 한국전력 그룹의 엔지니어링 회사다.",
+  "homepage": "https://www.kepco-enc.com"
+ },
+ {
+  "org": "한전KPS",
+  "id": "kepco-kps",
+  "name": "한전KPS",
+  "shortName": "한전KPS",
+  "category": "public",
+  "hq": "전남 나주",
+  "description": "발전소와 송전 설비를 정비하는 한국전력 그룹의 회사다.",
+  "homepage": "https://www.kps.co.kr"
+ },
+ {
+  "org": "한전MCS",
+  "id": "kepcomcs",
+  "name": "한전MCS",
+  "shortName": "한전MCS",
+  "category": "public",
+  "hq": "전남 나주",
+  "description": "전기 검침과 요금 청구서 송달 등 전력 고객 업무를 맡는다.",
+  "homepage": "https://www.kepcomcs.co.kr"
+ },
+ {
+  "org": "한국교육학술정보원",
+  "id": "keris",
+  "name": "한국교육학술정보원",
+  "shortName": "교육학술정보원",
+  "category": "public",
+  "hq": "대구",
+  "description": "나이스와 학술정보서비스 등 교육 정보 시스템을 운영한다.",
+  "homepage": "https://www.keris.or.kr"
+ },
+ {
+  "org": "한국에너지기술평가원",
+  "id": "ketep",
+  "name": "한국에너지기술평가원",
+  "shortName": "에기평",
+  "category": "public",
+  "hq": "서울",
+  "description": "에너지 기술개발 사업을 기획·평가·관리한다.",
+  "homepage": "https://www.ketep.re.kr"
+ },
+ {
+  "org": "한국국제교류재단",
+  "id": "kf",
+  "name": "한국국제교류재단",
+  "shortName": "국제교류재단",
+  "category": "public",
+  "hq": "제주",
+  "description": "해외에 한국을 알리는 학술·문화 교류를 지원한다.",
+  "homepage": "https://www.kf.or.kr"
+ },
+ {
+  "org": "한국소방산업기술원",
+  "id": "kfi",
+  "name": "한국소방산업기술원",
+  "shortName": "소방산업기술원",
+  "category": "public",
+  "hq": "경기 용인",
+  "description": "소방용품을 검사·인증하고 소방 산업을 지원한다.",
+  "homepage": "https://www.kfi.or.kr"
+ },
+ {
+  "org": "한국생명존중희망재단",
+  "id": "kfsp",
+  "name": "한국생명존중희망재단",
+  "shortName": "생명존중재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "자살 예방 정책을 지원하고 관련 연구와 교육을 한다.",
+  "homepage": "https://www.kfsp.or.kr"
+ },
+ {
+  "org": "정부법무공단",
+  "id": "kgls",
+  "name": "정부법무공단",
+  "shortName": "정부법무공단",
+  "category": "public",
+  "hq": "서울",
+  "description": "국가와 공공기관의 소송과 법률 자문을 맡는 공공 로펌이다.",
+  "homepage": "http://www.kgls.or.kr"
+ },
+ {
+  "org": "국가유산진흥원",
+  "id": "kh-heritage",
+  "name": "국가유산진흥원",
+  "shortName": "국가유산진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "궁궐 행사와 전통공연, 무형유산 전수 등 국가유산의 보존과 활용을 맡는다.",
+  "homepage": "https://www.kh.or.kr"
+ },
+ {
+  "org": "한국건강증진개발원",
+  "id": "khepi",
+  "name": "한국건강증진개발원",
+  "shortName": "건강증진개발원",
+  "category": "public",
+  "hq": "서울",
+  "description": "금연·절주·비만 예방 등 국민 건강증진 사업을 지원한다.",
+  "homepage": "https://www.khepi.or.kr"
+ },
+ {
+  "org": "한국보건산업진흥원",
+  "id": "khidi",
+  "name": "한국보건산업진흥원",
+  "shortName": "보건산업진흥원",
+  "category": "public",
+  "hq": "충북 청주",
+  "description": "제약·의료기기·화장품 등 보건산업의 연구개발과 수출을 지원한다.",
+  "homepage": "https://www.khidi.or.kr"
+ },
+ {
+  "org": "한국보건의료정보원",
+  "id": "khis",
+  "name": "한국보건의료정보원",
+  "shortName": "보건의료정보원",
+  "category": "public",
+  "hq": "서울",
+  "description": "의료 데이터의 표준을 만들고 전자의무기록 인증과 의료정보 연계 시스템을 운영한다.",
+  "homepage": "https://www.khis.kr"
+ },
+ {
+  "org": "한국해양조사협회",
+  "id": "khra",
+  "name": "한국해양조사협회",
+  "shortName": "해양조사협회",
+  "category": "public",
+  "hq": "서울",
+  "description": "바닷길 조사 성과를 관리하고 해도 등 해양 정보를 보급한다.",
+  "homepage": "https://www.khra.kr"
+ },
+ {
+  "org": "한국수치모델개발원",
+  "id": "kiaps",
+  "name": "한국수치모델개발원",
+  "shortName": "수치모델개발원",
+  "category": "public",
+  "hq": "서울",
+  "description": "날씨 예보에 쓰는 수치예보모델을 개발한다.",
+  "homepage": "https://www.kiaps.org"
+ },
+ {
+  "org": "항공안전기술원",
+  "id": "kiast",
+  "name": "항공안전기술원",
+  "shortName": "항공안전기술원",
+  "category": "public",
+  "hq": "인천",
+  "description": "항공기와 드론의 안전을 인증하고 관련 기술을 연구한다.",
+  "homepage": "https://www.kiast.or.kr"
+ },
+ {
+  "org": "한국산업기술진흥원",
+  "id": "kiat",
+  "name": "한국산업기술진흥원",
+  "shortName": "산업기술진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "산업기술 정책을 기획하고 기술사업화와 인력 양성을 지원한다.",
+  "homepage": "https://www.kiat.or.kr"
+ },
+ {
+  "org": "육아정책연구소",
+  "id": "kicce",
+  "name": "육아정책연구소",
+  "shortName": "육아정책연구소",
+  "category": "public",
+  "hq": "서울",
+  "description": "유아교육과 보육 정책을 연구한다.",
+  "homepage": "https://www.kicce.re.kr"
+ },
+ {
+  "org": "한국교육과정평가원",
+  "id": "kice",
+  "name": "한국교육과정평가원",
+  "shortName": "교육과정평가원",
+  "category": "public",
+  "hq": "충북 진천",
+  "description": "교육과정을 연구하고 대학수학능력시험을 출제·관리한다.",
+  "homepage": "https://www.kice.re.kr"
+ },
+ {
+  "org": "한국영유아보육교육진흥원",
+  "id": "kicece",
+  "name": "한국영유아보육·교육진흥원",
+  "shortName": "보육교육진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "어린이집과 유치원의 평가와 보육교직원 자격을 관리한다.",
+  "homepage": "http://www.kicece.or.kr"
+ },
+ {
+  "org": "한국세라믹기술원",
+  "id": "kicet",
+  "name": "한국세라믹기술원",
+  "shortName": "세라믹기술원",
+  "category": "public",
+  "hq": "경남 진주",
+  "description": "세라믹 소재를 연구하고 시험·분석과 기업 지원을 한다.",
+  "homepage": "https://www.kicet.re.kr"
+ },
+ {
+  "org": "한국형사법무정책연구원",
+  "id": "kicj",
+  "name": "한국형사·법무정책연구원",
+  "shortName": "형사정책연구원",
+  "category": "public",
+  "hq": "서울",
+  "description": "범죄의 원인과 대책, 형사사법 정책을 연구한다.",
+  "homepage": "http://www.kicj.re.kr"
+ },
+ {
+  "org": "건설기술교육원",
+  "id": "kicte",
+  "name": "건설기술교육원",
+  "shortName": "건설기술교육원",
+  "category": "public",
+  "hq": "인천",
+  "description": "건설기술인 교육과 건설 기능인력 훈련을 한다.",
+  "homepage": "https://www.kicte.or.kr"
+ },
+ {
+  "org": "한국국방연구원",
+  "id": "kida",
+  "name": "한국국방연구원",
+  "shortName": "국방연구원",
+  "category": "public",
+  "hq": "서울",
+  "description": "안보 환경과 국방 정책을 연구한다.",
+  "homepage": "https://www.kida.re.kr"
+ },
+ {
+  "org": "한국디자인진흥원",
+  "id": "kidp",
+  "name": "한국디자인진흥원",
+  "shortName": "디자인진흥원",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "기업의 디자인 개발을 지원하고 우수디자인을 선정한다.",
+  "homepage": "https://www.kidp.or.kr"
+ },
+ {
+  "org": "대외경제정책연구원",
+  "id": "kiep",
+  "name": "대외경제정책연구원",
+  "shortName": "대외경제연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "국제 무역·금융과 세계 지역 경제를 연구한다.",
+  "homepage": "https://www.kiep.go.kr/"
+ },
+ {
+  "org": "산업연구원",
+  "id": "kiet",
+  "name": "산업연구원",
+  "shortName": "산업연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "산업과 무역, 중소기업 정책을 연구한다.",
+  "homepage": "https://www.kiet.re.kr"
+ },
+ {
+  "org": "한국산림재난안전기술공단",
+  "id": "kifds",
+  "name": "한국산림재난안전기술공단",
+  "shortName": "산림재난공단",
+  "category": "public",
+  "hq": "충북 청주",
+  "description": "산불·산사태 등 산림 재난의 예방과 안전 기술을 맡는다.",
+  "homepage": "https://www.kifds.or.kr"
+ },
+ {
+  "org": "한국양성평등교육진흥원",
+  "id": "kigepe",
+  "name": "한국양성평등교육진흥원",
+  "shortName": "양성평등교육원",
+  "category": "public",
+  "hq": "서울",
+  "description": "공무원과 전문강사 등에게 양성평등 교육을 한다.",
+  "homepage": "http://www.kigepe.or.kr"
+ },
+ {
+  "org": "한국보건사회연구원",
+  "id": "kihasa",
+  "name": "한국보건사회연구원",
+  "shortName": "보사연",
+  "category": "public",
+  "hq": "세종",
+  "description": "보건의료와 사회보장, 인구 정책을 연구한다.",
+  "homepage": "https://www.kihasa.re.kr"
+ },
+ {
+  "org": "한국건강가정진흥원",
+  "id": "kihf",
+  "name": "한국건강가정진흥원",
+  "shortName": "건강가정진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "가족 상담과 아이돌봄, 다문화가족 등 가족 지원 사업을 맡는다.",
+  "homepage": "http://www.kihf.or.kr"
+ },
+ {
+  "org": "한국수자원조사기술원",
+  "id": "kihs",
+  "name": "한국수자원조사기술원",
+  "shortName": "수자원조사원",
+  "category": "public",
+  "hq": "경기 고양",
+  "description": "하천의 수위와 유량 등 물 자료를 조사하고 관리한다.",
+  "homepage": "https://www.kihs.re.kr"
+ },
+ {
+  "org": "한국지식재산연구원",
+  "id": "kiip",
+  "name": "한국지식재산연구원",
+  "shortName": "지재연구원",
+  "category": "public",
+  "hq": "서울",
+  "description": "특허 등 지식재산 제도와 정책을 연구한다.",
+  "homepage": "https://www.kiip.re.kr"
+ },
+ {
+  "org": "해양수산과학기술진흥원",
+  "id": "kimst",
+  "name": "해양수산과학기술진흥원",
+  "shortName": "해양수산진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "해양수산 분야 연구개발 사업을 기획·평가·관리한다.",
+  "homepage": "https://www.kimst.re.kr"
+ },
+ {
+  "org": "한국원자력통제기술원",
+  "id": "kinac",
+  "name": "한국원자력통제기술원",
+  "shortName": "원자력통제원",
+  "category": "public",
+  "hq": "대전",
+  "description": "핵물질과 원자력 시설의 안전조치와 물리적 방호, 수출입 통제를 맡는다.",
+  "homepage": "https://www.kinac.re.kr"
+ },
+ {
+  "org": "한국해외인프라도시개발지원공사",
+  "id": "kind",
+  "name": "한국해외인프라도시개발지원공사",
+  "shortName": "KIND",
+  "category": "public",
+  "hq": "서울",
+  "description": "해외 인프라와 도시개발 사업을 발굴하고 투자해 우리 기업의 진출을 돕는다.",
+  "homepage": "https://www.kindkorea.or.kr/"
+ },
+ {
+  "org": "한국전력국제원자력대학원대학교",
+  "id": "kings",
+  "name": "한국전력국제원자력대학원대학교",
+  "shortName": "KINGS",
+  "category": "public",
+  "hq": "울산",
+  "description": "원자력발전 전문 인력을 기르는 울산의 전문대학원이다.",
+  "homepage": "https://kings.ac.kr"
+ },
+ {
+  "org": "한국원자력안전기술원",
+  "id": "kins",
+  "name": "한국원자력안전기술원",
+  "shortName": "KINS",
+  "category": "public",
+  "hq": "대전",
+  "description": "원자력발전소 등 원자력 시설의 안전을 심사하고 검사한다.",
+  "homepage": "https://www.kins.re.kr"
+ },
+ {
+  "org": "통일연구원",
+  "id": "kinu",
+  "name": "통일연구원",
+  "shortName": "통일연구원",
+  "category": "public",
+  "hq": "서울",
+  "description": "통일과 북한, 한반도 평화 정책을 연구한다.",
+  "homepage": "https://www.kinu.or.kr"
+ },
+ {
+  "org": "한국해양과학기술원",
+  "id": "kiost",
+  "name": "한국해양과학기술원",
+  "shortName": "KIOST",
+  "category": "public",
+  "hq": "부산",
+  "description": "해양 자원과 환경 등 해양과학기술을 연구한다.",
+  "homepage": "https://www.kiost.ac.kr"
+ },
+ {
+  "org": "한국발명진흥회",
+  "id": "kipa",
+  "name": "한국발명진흥회",
+  "shortName": "발명진흥회",
+  "category": "public",
+  "hq": "서울",
+  "description": "발명 교육과 지식재산 인력 양성, 중소기업의 특허 활용을 돕는다.",
+  "homepage": "https://www.kipa.org"
+ },
+ {
+  "org": "한국행정연구원",
+  "id": "kipa-re",
+  "name": "한국행정연구원",
+  "shortName": "행정연구원",
+  "category": "public",
+  "hq": "서울",
+  "description": "정부 조직과 규제 등 행정 제도를 연구한다.",
+  "homepage": "https://www.kipa.re.kr"
+ },
+ {
+  "org": "한국조세재정연구원",
+  "id": "kipf",
+  "name": "한국조세재정연구원",
+  "shortName": "조세재정연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "세금과 나라 재정, 공공기관 정책을 연구한다.",
+  "homepage": "https://www.kipf.re.kr"
+ },
+ {
+  "org": "한국특허정보원",
+  "id": "kipi",
+  "name": "한국특허정보원",
+  "shortName": "특허정보원",
+  "category": "public",
+  "hq": "대전",
+  "description": "특허 검색서비스 키프리스와 특허 행정 시스템을 운영한다.",
+  "homepage": "https://www.kipi.or.kr"
+ },
+ {
+  "org": "한국특허기술진흥원",
+  "id": "kipro",
+  "name": "한국특허기술진흥원",
+  "shortName": "특허기술진흥원",
+  "category": "public",
+  "hq": "대전",
+  "description": "특허 심사에 필요한 선행기술 조사와 분류를 맡는다.",
+  "homepage": "https://www.kipro.or.kr"
+ },
+ {
+  "org": "한국제품안전관리원",
+  "id": "kips",
+  "name": "한국제품안전관리원",
+  "shortName": "제품안전관리원",
+  "category": "public",
+  "hq": "서울",
+  "description": "시중 제품의 안전을 조사하고 불법·불량 제품을 단속한다.",
+  "homepage": "https://www.kips.kr"
+ },
+ {
+  "org": "한국원자력의학원",
+  "id": "kirams",
+  "name": "한국원자력의학원",
+  "shortName": "원자력의학원",
+  "category": "public",
+  "hq": "서울",
+  "description": "방사선을 이용한 암 진료와 의학 연구를 하고 원자력병원을 운영한다.",
+  "homepage": "https://www.kirams.re.kr"
+ },
+ {
+  "org": "국가과학기술인력개발원",
+  "id": "kird",
+  "name": "국가과학기술인력개발원",
+  "shortName": "과기인력개발원",
+  "category": "public",
+  "hq": "충북 청주",
+  "description": "과학기술인과 연구 관리자를 교육한다.",
+  "homepage": "https://www.kird.re.kr"
+ },
+ {
+  "org": "한국로봇산업진흥원",
+  "id": "kiria",
+  "name": "한국로봇산업진흥원",
+  "shortName": "로봇산업진흥원",
+  "category": "public",
+  "hq": "대구",
+  "description": "로봇의 보급과 인증, 로봇 기업의 성장을 지원한다.",
+  "homepage": "https://www.kiria.org"
+ },
+ {
+  "org": "정보통신정책연구원",
+  "id": "kisdi",
+  "name": "정보통신정책연구원",
+  "shortName": "정보통신연구원",
+  "category": "public",
+  "hq": "충북 진천",
+  "description": "정보통신과 방송·미디어, 디지털 경제 정책을 연구한다.",
+  "homepage": "http://www.kisdi.re.kr"
+ },
+ {
+  "org": "창업진흥원",
+  "id": "kised",
+  "name": "창업진흥원",
+  "shortName": "창업진흥원",
+  "category": "public",
+  "hq": "세종",
+  "description": "예비창업자와 창업기업에 자금과 교육, 판로를 지원한다.",
+  "homepage": "https://www.kised.or.kr/"
+ },
+ {
+  "org": "한국특허전략개발원",
+  "id": "kista",
+  "name": "한국특허전략개발원",
+  "shortName": "특허전략개발원",
+  "category": "public",
+  "hq": "대전",
+  "description": "연구개발 단계의 특허 전략 수립과 특허 정보 분석을 지원한다.",
+  "homepage": "https://www.kista.re.kr"
+ },
+ {
+  "org": "한국과학기술기획평가원",
+  "id": "kistep",
+  "name": "한국과학기술기획평가원",
+  "shortName": "KISTEP",
+  "category": "public",
+  "hq": "충북 음성",
+  "description": "과학기술 정책을 기획하고 국가 연구개발 사업을 평가한다.",
+  "homepage": "https://www.kistep.re.kr/"
+ },
+ {
+  "org": "대한법률구조공단",
+  "id": "klac",
+  "name": "대한법률구조공단",
+  "shortName": "법률구조공단",
+  "category": "public",
+  "hq": "경북 김천",
+  "description": "경제적으로 어려운 국민에게 법률상담과 소송 대리를 지원한다.",
+  "homepage": "https://www.klac.or.kr"
+ },
+ {
+  "org": "한국노동연구원",
+  "id": "kli",
+  "name": "한국노동연구원",
+  "shortName": "노동연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "고용과 노동시장, 노사관계 정책을 연구한다.",
+  "homepage": "https://www.kli.re.kr"
+ },
+ {
+  "org": "한국법제연구원",
+  "id": "klri",
+  "name": "한국법제연구원",
+  "shortName": "법제연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "국내외 법제를 연구하고 우리 법령을 영어로 옮긴다.",
+  "homepage": "https://www.klri.re.kr"
+ },
+ {
+  "org": "대구경북첨단의료산업진흥재단",
+  "id": "kmedihub",
+  "name": "대구경북첨단의료산업진흥재단",
+  "shortName": "케이메디허브",
+  "category": "public",
+  "hq": "대구",
+  "description": "대구 첨단의료복합단지에서 신약과 의료기기 개발을 지원한다.",
+  "homepage": "https://www.kmedihub.re.kr"
+ },
+ {
+  "org": "한국기상산업기술원",
+  "id": "kmiti",
+  "name": "한국기상산업기술원",
+  "shortName": "기상산업기술원",
+  "category": "public",
+  "hq": "대전",
+  "description": "기상 산업을 키우고 기상 장비와 기술 개발을 지원한다.",
+  "homepage": "https://www.kmiti.or.kr"
+ },
+ {
+  "org": "한전원자력연료",
+  "id": "knfc",
+  "name": "한전원자력연료주식회사",
+  "shortName": "한전원자력연료",
+  "category": "public",
+  "hq": "대전",
+  "description": "원자력발전소에 쓰는 핵연료를 설계하고 만든다.",
+  "homepage": "https://www.knfc.co.kr"
+ },
+ {
+  "org": "국립공원공단",
+  "id": "knps",
+  "name": "국립공원공단",
+  "shortName": "국립공원공단",
+  "category": "public",
+  "hq": "강원 원주",
+  "description": "전국 국립공원의 자연을 보전하고 탐방로와 시설을 관리한다.",
+  "homepage": "https://www.knps.or.kr"
+ },
+ {
+  "org": "강원대학교치과병원",
+  "id": "knudh",
+  "name": "강원대학교치과병원",
+  "shortName": "강원대치과병원",
+  "category": "public",
+  "hq": "강원 강릉",
+  "description": "강원대학교 치과대학의 교육병원으로 치과 진료와 연구를 맡는다.",
+  "homepage": "http://www.knudh.or.kr"
+ },
+ {
+  "org": "경북대학교치과병원",
+  "id": "knudh-daegu",
+  "name": "경북대학교치과병원",
+  "shortName": "경북대치과병원",
+  "category": "public",
+  "hq": "대구",
+  "description": "경북대학교 치과대학의 교육병원으로 치과 진료와 연구를 맡는다.",
+  "homepage": "https://www.knudh.kr"
+ },
+ {
+  "org": "경북대학교병원",
+  "id": "knuh-daegu",
+  "name": "경북대학교병원",
+  "shortName": "경북대병원",
+  "category": "public",
+  "hq": "대구",
+  "description": "대구의 국립대학교병원으로 진료·교육·연구를 맡는다.",
+  "homepage": "http://knuh.kr"
+ },
+ {
+  "org": "한국농업기술진흥원",
+  "id": "koat",
+  "name": "한국농업기술진흥원",
+  "shortName": "농업기술진흥원",
+  "category": "public",
+  "hq": "전북 익산",
+  "description": "농업 연구 성과의 실용화와 농업 벤처 창업을 지원한다.",
+  "homepage": "https://www.koat.or.kr/"
+ },
+ {
+  "org": "한국방송광고진흥공사",
+  "id": "kobaco",
+  "name": "한국방송광고진흥공사",
+  "shortName": "코바코",
+  "category": "public",
+  "hq": "서울",
+  "description": "방송광고 판매를 대행하고 공익광고를 만든다.",
+  "homepage": "https://www.kobaco.co.kr"
+ },
+ {
+  "org": "한국콘텐츠진흥원",
+  "id": "kocca",
+  "name": "한국콘텐츠진흥원",
+  "shortName": "콘진원",
+  "category": "public",
+  "hq": "전남 나주",
+  "description": "게임·방송·음악·만화 등 콘텐츠 산업의 제작과 수출을 지원한다.",
+  "homepage": "https://www.kocca.kr/"
+ },
+ {
+  "org": "대한석탄공사",
+  "id": "kocoal",
+  "name": "대한석탄공사",
+  "shortName": "석탄공사",
+  "category": "public",
+  "hq": "강원 원주",
+  "description": "국내 석탄의 개발과 생산을 맡아 온 공기업이다.",
+  "homepage": "https://www.kocoal.or.kr"
+ },
+ {
+  "org": "한국장기조직기증원",
+  "id": "koda",
+  "name": "한국장기조직기증원",
+  "shortName": "장기조직기증원",
+  "category": "public",
+  "hq": "서울",
+  "description": "뇌사자의 장기와 사후 인체조직 기증 절차를 맡고 기증자 가족을 돕는다.",
+  "homepage": "https://www.koda1458.kr"
+ },
+ {
+  "org": "한국장애인개발원",
+  "id": "koddi",
+  "name": "한국장애인개발원",
+  "shortName": "장애인개발원",
+  "category": "public",
+  "hq": "서울",
+  "description": "장애인 정책을 연구하고 일자리와 편의시설 인증 사업을 한다.",
+  "homepage": "https://www.koddi.or.kr"
+ },
+ {
+  "org": "한국중소벤처기업유통원",
+  "id": "kodma",
+  "name": "한국중소벤처기업유통원",
+  "shortName": "중기유통원",
+  "category": "public",
+  "hq": "서울",
+  "description": "중소기업과 소상공인의 온라인·오프라인 판로를 지원한다.",
+  "homepage": "https://www.kodma.or.kr"
+ },
+ {
+  "org": "한국승강기안전공단",
+  "id": "koelsa",
+  "name": "한국승강기안전공단",
+  "shortName": "승강기안전공단",
+  "category": "public",
+  "hq": "경남 진주",
+  "description": "승강기의 안전 검사와 인증, 교육을 맡는다.",
+  "homepage": "https://home.koelsa.or.kr"
+ },
+ {
+  "org": "해양환경공단",
+  "id": "koem",
+  "name": "해양환경공단",
+  "shortName": "해양환경공단",
+  "category": "public",
+  "hq": "서울",
+  "description": "바다 기름 유출을 방제하고 해양 환경을 조사·관리한다.",
+  "homepage": "https://www.koem.or.kr"
+ },
+ {
+  "org": "한국공정거래조정원",
+  "id": "kofair",
+  "name": "한국공정거래조정원",
+  "shortName": "공정거래조정원",
+  "category": "public",
+  "hq": "서울",
+  "description": "중소사업자의 불공정거래 분쟁을 조정하고 시장을 연구한다.",
+  "homepage": "https://www.kofair.or.kr"
+ },
+ {
+  "org": "영화진흥위원회",
+  "id": "kofic",
+  "name": "영화진흥위원회",
+  "shortName": "영화진흥위원회",
+  "category": "public",
+  "hq": "부산",
+  "description": "한국 영화의 제작과 유통, 해외 진출을 지원한다.",
+  "homepage": "https://www.kofic.or.kr"
+ },
+ {
+  "org": "한국국제보건의료재단",
+  "id": "kofih",
+  "name": "한국국제보건의료재단",
+  "shortName": "KOFIH",
+  "category": "public",
+  "hq": "서울",
+  "description": "개발도상국의 보건의료를 돕는 사업을 한다.",
+  "homepage": "https://www.kofih.org"
+ },
+ {
+  "org": "한국원자력안전재단",
+  "id": "kofons",
+  "name": "한국원자력안전재단",
+  "shortName": "원자력안전재단",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "원자력 안전 교육과 연구 관리, 생활 주변 방사선 안전을 맡는다.",
+  "homepage": "https://www.kofons.or.kr"
+ },
+ {
+  "org": "한국임업진흥원",
+  "id": "kofpi",
+  "name": "한국임업진흥원",
+  "shortName": "임업진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "임산물의 품질 관리와 임업인의 소득, 산림 기술의 실용화를 돕는다.",
+  "homepage": "https://www.kofpi.or.kr"
+ },
+ {
+  "org": "한국가스기술공사",
+  "id": "kogas-tech",
+  "name": "한국가스기술공사",
+  "shortName": "가스기술공사",
+  "category": "public",
+  "hq": "대전",
+  "description": "천연가스 배관망과 가스 설비의 점검·정비, 플랜트 엔지니어링을 맡는다.",
+  "homepage": "https://www.kogas-tech.or.kr"
+ },
+ {
+  "org": "한국보건복지인재원",
+  "id": "kohi",
+  "name": "한국보건복지인재원",
+  "shortName": "보건복지인재원",
+  "category": "public",
+  "hq": "충북 청주",
+  "description": "보건복지 분야 공무원과 종사자를 교육한다.",
+  "homepage": "https://www.kohi.or.kr"
+ },
+ {
+  "org": "주택관리공단",
+  "id": "kohom",
+  "name": "주택관리공단",
+  "shortName": "주택관리공단",
+  "category": "public",
+  "hq": "경남 진주",
+  "description": "공공임대주택 단지의 관리와 입주민 서비스를 맡는다.",
+  "homepage": "https://www.kohom.or.kr"
+ },
+ {
+  "org": "한국국제협력단",
+  "id": "koica",
+  "name": "한국국제협력단",
+  "shortName": "KOICA",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "개발도상국을 돕는 정부 무상원조와 해외봉사단 사업을 맡는다.",
+  "homepage": "https://www.koica.go.kr"
+ },
+ {
+  "org": "의료기관평가인증원",
+  "id": "koiha",
+  "name": "의료기관평가인증원",
+  "shortName": "의료평가인증원",
+  "category": "public",
+  "hq": "서울",
+  "description": "병원의 의료 질과 환자 안전 수준을 평가해 인증한다.",
+  "homepage": "https://www.koiha.or.kr"
+ },
+ {
+  "org": "한국지식재산보호원",
+  "id": "koipa",
+  "name": "한국지식재산보호원",
+  "shortName": "지재보호원",
+  "category": "public",
+  "hq": "서울",
+  "description": "국내외 위조상품과 지식재산 침해에 대응하도록 돕는다.",
+  "homepage": "https://www.koipa.re.kr"
+ },
+ {
+  "org": "한국광해광업공단",
+  "id": "komir",
+  "name": "한국광해광업공단",
+  "shortName": "광해광업공단",
+  "category": "public",
+  "hq": "강원 원주",
+  "description": "광산 피해를 복구하고 핵심광물의 확보와 비축을 맡는다.",
+  "homepage": "https://www.komir.or.kr"
+ },
+ {
+  "org": "한국등산트레킹지원센터",
+  "id": "komount",
+  "name": "한국등산·트레킹지원센터",
+  "shortName": "등산트레킹센터",
+  "category": "public",
+  "hq": "대전",
+  "description": "등산·숲길 교육을 하고 국가숲길을 관리한다.",
+  "homepage": "https://komount.or.kr/"
+ },
+ {
+  "org": "한국해양교통안전공단",
+  "id": "komsa",
+  "name": "한국해양교통안전공단",
+  "shortName": "해양교통안전공단",
+  "category": "public",
+  "hq": "세종",
+  "description": "선박 검사와 여객선 운항 안전관리를 맡는다.",
+  "homepage": "https://www.komsa.or.kr"
+ },
+ {
+  "org": "한국폴리텍",
+  "id": "kopo",
+  "name": "한국폴리텍대학",
+  "shortName": "한국폴리텍대학",
+  "category": "public",
+  "hq": "인천",
+  "description": "전국 캠퍼스에서 기술 인력을 기르는 직업교육 대학이다.",
+  "homepage": "http://www.kopo.ac.kr"
+ },
+ {
+  "org": "극지연구소",
+  "id": "kopri",
+  "name": "극지연구소",
+  "shortName": "극지연구소",
+  "category": "public",
+  "hq": "인천",
+  "description": "남극과 북극을 연구하고 과학기지와 쇄빙연구선을 운영한다.",
+  "homepage": "https://www.kopri.re.kr"
+ },
+ {
+  "org": "한국원자력환경공단",
+  "id": "korad",
+  "name": "한국원자력환경공단",
+  "shortName": "원자력환경공단",
+  "category": "public",
+  "hq": "경북 경주",
+  "description": "방사성폐기물을 옮기고 저장·처분하며 경주 처분시설을 운영한다.",
+  "homepage": "https://www.korad.or.kr"
+ },
+ {
+  "org": "코레일로지스",
+  "id": "koraillogis",
+  "name": "코레일로지스",
+  "shortName": "코레일로지스",
+  "category": "public",
+  "hq": "서울",
+  "description": "철도와 트럭을 잇는 화물 운송과 물류 사업을 한다.",
+  "homepage": "https://www.koraillogis.com/"
+ },
+ {
+  "org": "코레일네트웍스",
+  "id": "korailnetworks",
+  "name": "코레일네트웍스",
+  "shortName": "코레일네트웍스",
+  "category": "public",
+  "hq": "서울",
+  "description": "역 주차장과 역무·승차권 서비스 등 철도 역 운영을 맡는다.",
+  "homepage": "https://www.korailnetworks.com"
+ },
+ {
+  "org": "코레일유통",
+  "id": "korailretail",
+  "name": "코레일유통",
+  "shortName": "코레일유통",
+  "category": "public",
+  "hq": "서울",
+  "description": "기차역의 편의점과 상업시설, 광고를 운영한다.",
+  "homepage": "https://www.korailretail.com"
+ },
+ {
+  "org": "코레일테크",
+  "id": "korailtech",
+  "name": "코레일테크",
+  "shortName": "코레일테크",
+  "category": "public",
+  "hq": "대전",
+  "description": "철도 차량과 전기·선로 시설의 정비와 환경 관리를 맡는다.",
+  "homepage": "https://www.korailtech.com"
+ },
+ {
+  "org": "코레일관광개발",
+  "id": "korailtravel",
+  "name": "코레일관광개발",
+  "shortName": "코레일관광개발",
+  "category": "public",
+  "hq": "서울",
+  "description": "KTX 승무 서비스와 관광열차 등 철도 관광 사업을 한다.",
+  "homepage": "https://www.korailtravel.com"
+ },
+ {
+  "org": "한국노인인력개발원",
+  "id": "kordi",
+  "name": "한국노인인력개발원",
+  "shortName": "노인인력개발원",
+  "category": "public",
+  "hq": "경기 고양",
+  "description": "노인 일자리를 개발하고 보급한다.",
+  "homepage": "https://www.kordi.or.kr"
+ },
+ {
+  "org": "한국영상자료원",
+  "id": "koreafilm",
+  "name": "한국영상자료원",
+  "shortName": "영상자료원",
+  "category": "public",
+  "hq": "서울",
+  "description": "한국 영화 필름과 자료를 모아 보존하고 상영한다.",
+  "homepage": "https://www.koreafilm.or.kr"
+ },
+ {
+  "org": "북한이탈주민지원재단",
+  "id": "koreahana",
+  "name": "북한이탈주민지원재단",
+  "shortName": "남북하나재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "북한이탈주민의 정착과 취업·교육을 지원한다.",
+  "homepage": "https://www.koreahana.or.kr"
+ },
+ {
+  "org": "한국잡월드",
+  "id": "koreajobworld",
+  "name": "한국잡월드",
+  "shortName": "한국잡월드",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "어린이와 청소년을 위한 직업 체험관을 운영한다.",
+  "homepage": "http://www.koreajobworld.or.kr"
+ },
+ {
+  "org": "대한장애인체육회",
+  "id": "koreanpc",
+  "name": "대한장애인체육회",
+  "shortName": "장애인체육회",
+  "category": "public",
+  "hq": "서울",
+  "description": "장애인 체육을 진흥하고 패럴림픽 국가대표를 지원한다.",
+  "homepage": "http://www.koreanpc.kr"
+ },
+ {
+  "org": "한국기술교육대학교",
+  "id": "koreatech",
+  "name": "한국기술교육대학교",
+  "shortName": "한기대",
+  "category": "public",
+  "hq": "충남 천안",
+  "description": "천안에 있는 공학·인력개발 분야 대학으로 직업훈련 교사를 기른다.",
+  "homepage": "https://www.koreatech.ac.kr"
+ },
+ {
+  "org": "한국에너지재단",
+  "id": "koref",
+  "name": "한국에너지재단",
+  "shortName": "에너지재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "저소득층의 난방과 단열 등 에너지 복지 사업을 한다.",
+  "homepage": "https://www.koref.or.kr"
+ },
+ {
+  "org": "한국법무보호복지공단",
+  "id": "koreha",
+  "name": "한국법무보호복지공단",
+  "shortName": "법무보호공단",
+  "category": "public",
+  "hq": "경북 김천",
+  "description": "출소자의 숙식과 취업, 가족 회복을 도와 재범을 막는다.",
+  "homepage": "https://koreha.or.kr/"
+ },
+ {
+  "org": "한국도로교통공단",
+  "id": "koroad",
+  "name": "한국도로교통공단",
+  "shortName": "도로교통공단",
+  "category": "public",
+  "hq": "강원 원주",
+  "description": "교통안전 교육과 운전면허시험, 교통방송을 맡는다.",
+  "homepage": "https://www.koroad.or.kr"
+ },
+ {
+  "org": "한국과학창의재단",
+  "id": "kosac",
+  "name": "한국과학창의재단",
+  "shortName": "과학창의재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "과학 문화를 알리고 수학·과학 교육과 창의 인재 육성을 지원한다.",
+  "homepage": "https://www.kosac.re.kr"
+ },
+ {
+  "org": "한국사회적기업진흥원",
+  "id": "kosea",
+  "name": "한국사회적기업진흥원",
+  "shortName": "사회적기업진흥원",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "사회적기업과 협동조합의 창업과 성장을 지원한다.",
+  "homepage": "https://www.socialenterprise.or.kr"
+ },
+ {
+  "org": "중소벤처기업연구원",
+  "id": "kosi",
+  "name": "중소벤처기업연구원",
+  "shortName": "중기연구원",
+  "category": "public",
+  "hq": "서울",
+  "description": "중소기업과 벤처기업, 소상공인 정책을 연구한다.",
+  "homepage": "https://www.kosi.re.kr"
+ },
+ {
+  "org": "한국통계정보원",
+  "id": "kosii",
+  "name": "한국통계정보원",
+  "shortName": "통계정보원",
+  "category": "public",
+  "hq": "대전",
+  "description": "국가 통계 시스템과 소프트웨어를 개발하고 운영한다.",
+  "homepage": "https://www.kosii.or.kr"
+ },
+ {
+  "org": "국립울진해양과학관",
+  "id": "kosm",
+  "name": "국립울진해양과학관",
+  "shortName": "울진해양과학관",
+  "category": "public",
+  "hq": "경북 울진",
+  "description": "해양과학을 전시하고 교육하는 경북 울진의 국립과학관이다.",
+  "homepage": "https://www.kosm.or.kr"
+ },
+ {
+  "org": "한국스포츠레저",
+  "id": "kospole",
+  "name": "한국스포츠레저",
+  "shortName": "한국스포츠레저",
+  "category": "public",
+  "hq": "서울",
+  "description": "스포츠토토로 알려진 체육진흥투표권의 발매와 환급을 맡는다.",
+  "homepage": "https://www.kospole.co.kr"
+ },
+ {
+  "org": "무역안보관리원",
+  "id": "kosti",
+  "name": "무역안보관리원",
+  "shortName": "무역안보관리원",
+  "category": "public",
+  "hq": "서울",
+  "description": "전략물자의 수출 관리를 지원하고 무역안보 정책을 연구한다.",
+  "homepage": "https://www.kosti.or.kr"
+ },
+ {
+  "org": "한국교통연구원",
+  "id": "koti",
+  "name": "한국교통연구원",
+  "shortName": "교통연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "도로·철도·항공·물류 정책을 연구한다.",
+  "homepage": "https://www.koti.re.kr"
+ },
+ {
+  "org": "한국석유관리원",
+  "id": "kpetro",
+  "name": "한국석유관리원",
+  "shortName": "석유관리원",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "휘발유·경유 등 석유 제품의 품질을 검사하고 유통을 감시한다.",
+  "homepage": "http://www.kpetro.or.kr"
+ },
+ {
+  "org": "한국언론진흥재단",
+  "id": "kpf",
+  "name": "한국언론진흥재단",
+  "shortName": "언론재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "신문과 뉴스 산업을 지원하고 정부광고를 대행한다.",
+  "homepage": "https://www.kpf.or.kr"
+ },
+ {
+  "org": "한국출판문화산업진흥원",
+  "id": "kpipa",
+  "name": "한국출판문화산업진흥원",
+  "shortName": "출판진흥원",
+  "category": "public",
+  "hq": "전북 전주",
+  "description": "출판 산업과 독서 문화를 지원한다.",
+  "homepage": "http://www.kpipa.or.kr"
+ },
+ {
+  "org": "한국공공조직은행",
+  "id": "kptb",
+  "name": "한국공공조직은행",
+  "shortName": "공공조직은행",
+  "category": "public",
+  "hq": "서울",
+  "description": "기증받은 인체조직을 안전하게 가공해 병원에 공급한다.",
+  "homepage": "https://kptb.kr"
+ },
+ {
+  "org": "한국농촌경제연구원",
+  "id": "krei",
+  "name": "한국농촌경제연구원",
+  "shortName": "농촌경제연구원",
+  "category": "public",
+  "hq": "전남 나주",
+  "description": "농업·농촌과 식품산업 정책을 연구한다.",
+  "homepage": "https://www.krei.re.kr"
+ },
+ {
+  "org": "국토연구원",
+  "id": "krihs",
+  "name": "국토연구원",
+  "shortName": "국토연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "국토와 도시, 주택·토지 정책을 연구한다.",
+  "homepage": "http://www.krihs.re.kr"
+ },
+ {
+  "org": "선박해양플랜트연구소",
+  "id": "kriso",
+  "name": "선박해양플랜트연구소",
+  "shortName": "KRISO",
+  "category": "public",
+  "hq": "대전",
+  "description": "선박과 해양플랜트 기술을 연구한다.",
+  "homepage": "https://www.kriso.re.kr"
+ },
+ {
+  "org": "국방기술진흥연구소",
+  "id": "krit",
+  "name": "국방기술진흥연구소",
+  "shortName": "국방기술연구소",
+  "category": "public",
+  "hq": "경남 진주",
+  "description": "국방기술을 기획·관리하고 방위산업의 육성과 수출을 지원한다.",
+  "homepage": "https://www.krit.re.kr"
+ },
+ {
+  "org": "한국직업능력연구원",
+  "id": "krivet",
+  "name": "한국직업능력연구원",
+  "shortName": "직능연",
+  "category": "public",
+  "hq": "세종",
+  "description": "직업교육과 훈련, 자격 제도를 연구한다.",
+  "homepage": "https://www.krivet.re.kr"
+ },
+ {
+  "org": "세종학당재단",
+  "id": "ksif",
+  "name": "세종학당재단",
+  "shortName": "세종학당재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "해외 세종학당을 지원하며 한국어와 한국문화를 알린다.",
+  "homepage": "http://www.ksif.or.kr"
+ },
+ {
+  "org": "한국체육산업개발",
+  "id": "ksponco",
+  "name": "한국체육산업개발",
+  "shortName": "한국체육산업개발",
+  "category": "public",
+  "hq": "서울",
+  "description": "올림픽공원 등 올림픽 시설과 경륜·경정 시설을 관리한다.",
+  "homepage": "https://www.ksponco.or.kr"
+ },
+ {
+  "org": "한국통계진흥원",
+  "id": "kstat",
+  "name": "한국통계진흥원",
+  "shortName": "통계진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "국가 통계의 개발·개선과 품질 진단, 통계 교육을 지원한다.",
+  "homepage": "https://www.stat.or.kr"
+ },
+ {
+  "org": "한국산업기술시험원",
+  "id": "ktl",
+  "name": "한국산업기술시험원",
+  "shortName": "산업기술시험원",
+  "category": "public",
+  "hq": "경남 진주",
+  "description": "제품과 부품을 시험하고 인증하는 공공 시험기관이다.",
+  "homepage": "https://www.ktl.re.kr"
+ },
+ {
+  "org": "한국보건의료인국가시험원",
+  "id": "kuksiwon",
+  "name": "한국보건의료인국가시험원",
+  "shortName": "국시원",
+  "category": "public",
+  "hq": "서울",
+  "description": "의사·간호사 등 보건의료인 국가시험을 시행한다.",
+  "homepage": "https://www.kuksiwon.or.kr"
+ },
+ {
+  "org": "한국여성정책연구원",
+  "id": "kwdi",
+  "name": "한국여성정책연구원",
+  "shortName": "여성정책연구원",
+  "category": "public",
+  "hq": "서울",
+  "description": "성평등과 여성, 가족 정책을 연구한다.",
+  "homepage": "https://www.kwdi.re.kr"
+ },
+ {
+  "org": "한국물기술인증원",
+  "id": "kwtc",
+  "name": "한국물기술인증원",
+  "shortName": "물기술인증원",
+  "category": "public",
+  "hq": "대구",
+  "description": "물 관리 기술과 수도용 제품을 검사하고 인증한다.",
+  "homepage": "https://www.kwtc.or.kr/"
+ },
+ {
+  "org": "한국상하수도협회",
+  "id": "kwwa",
+  "name": "한국상하수도협회",
+  "shortName": "상하수도협회",
+  "category": "public",
+  "hq": "서울",
+  "description": "상하수도 기술과 인증, 종사자 교육을 맡는다.",
+  "homepage": "https://www.kwwa.or.kr"
+ },
+ {
+  "org": "한국청소년상담복지개발원",
+  "id": "kyci",
+  "name": "한국청소년상담복지개발원",
+  "shortName": "청소년상담원",
+  "category": "public",
+  "hq": "부산",
+  "description": "청소년 상담과 위기청소년 지원 정책을 맡는다.",
+  "homepage": "http://www.kyci.or.kr"
+ },
+ {
+  "org": "한국청소년활동진흥원",
+  "id": "kywa",
+  "name": "한국청소년활동진흥원",
+  "shortName": "청소년진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "청소년 활동과 국립청소년수련시설 운영을 맡는다.",
+  "homepage": "https://www.kywa.or.kr"
+ },
+ {
+  "org": "축산환경관리원",
+  "id": "lemi",
+  "name": "축산환경관리원",
+  "shortName": "축산환경관리원",
+  "category": "public",
+  "hq": "세종",
+  "description": "가축분뇨 처리와 악취 저감 등 축산 환경을 관리하고 농가를 돕는다.",
+  "homepage": "https://www.lemi.or.kr"
+ },
+ {
+  "org": "가축위생방역지원본부",
+  "id": "lhca",
+  "name": "가축위생방역지원본부",
+  "shortName": "가축방역본부",
+  "category": "public",
+  "hq": "세종",
+  "description": "가축 전염병 예방과 축산물 위생검사, 수입 축산물 검역 업무를 지원한다.",
+  "homepage": "https://www.lhca.or.kr"
+ },
+ {
+  "org": "한국문학번역원",
+  "id": "ltikorea",
+  "name": "한국문학번역원",
+  "shortName": "문학번역원",
+  "category": "public",
+  "hq": "서울",
+  "description": "한국 문학을 번역해 해외에 알리고 번역가를 기른다.",
+  "homepage": "https://www.ltikorea.or.kr/"
+ },
+ {
+  "org": "국립해양생물자원관",
+  "id": "mabik",
+  "name": "국립해양생물자원관",
+  "shortName": "해양생물자원관",
+  "category": "public",
+  "hq": "충남 서천",
+  "description": "해양생물 자원을 모아 보존하고 연구·전시한다.",
+  "homepage": "https://www.mabik.re.kr"
+ },
+ {
+  "org": "국립해양박물관",
+  "id": "mmk",
+  "name": "국립해양박물관",
+  "shortName": "국립해양박물관",
+  "category": "public",
+  "hq": "부산",
+  "description": "바다의 역사와 문화를 모으고 전시하는 부산의 국립박물관이다.",
+  "homepage": "https://www.mmk.or.kr"
+ },
+ {
+  "org": "국방전직교육원",
+  "id": "moti",
+  "name": "국방전직교육원",
+  "shortName": "국방전직교육원",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "전역하는 군인의 재취업 교육과 취업 지원을 맡는다.",
+  "homepage": "https://www.moti.or.kr"
+ },
+ {
+  "org": "동북아역사재단",
+  "id": "nahf",
+  "name": "동북아역사재단",
+  "shortName": "동북아역사재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "동북아시아 역사와 독도 문제를 조사·연구한다.",
+  "homepage": "https://www.nahf.or.kr"
+ },
+ {
+  "org": "국립항공박물관",
+  "id": "nam-aviation",
+  "name": "국립항공박물관",
+  "shortName": "국립항공박물관",
+  "category": "public",
+  "hq": "서울",
+  "description": "항공의 역사와 산업을 모으고 전시하는 서울 김포공항 옆 국립박물관이다.",
+  "homepage": "https://www.aviation.or.kr"
+ },
+ {
+  "org": "국립농업박물관",
+  "id": "namuk",
+  "name": "국립농업박물관",
+  "shortName": "국립농업박물관",
+  "category": "public",
+  "hq": "경기 수원",
+  "description": "농업의 역사와 문화를 모으고 전시하는 수원의 국립박물관이다.",
+  "homepage": "https://namuk.or.kr"
+ },
+ {
+  "org": "국립암센터",
+  "id": "ncc",
+  "name": "국립암센터",
+  "shortName": "국립암센터",
+  "category": "public",
+  "hq": "경기 고양",
+  "description": "암을 연구하고 진료하며 국가 암 관리 사업을 지원한다.",
+  "homepage": "https://www.ncc.re.kr"
+ },
+ {
+  "org": "국가아동권리보장원",
+  "id": "ncrc",
+  "name": "국가아동권리보장원",
+  "shortName": "아동권리보장원",
+  "category": "public",
+  "hq": "서울",
+  "description": "아동 정책을 지원하고 아동보호·입양·자립 지원 사업을 맡는다.",
+  "homepage": "https://www.ncrc.or.kr"
+ },
+ {
+  "org": "한국보건의료연구원",
+  "id": "neca",
+  "name": "한국보건의료연구원",
+  "shortName": "보건의료연구원",
+  "category": "public",
+  "hq": "서울",
+  "description": "새로운 의료기술이 안전하고 효과가 있는지 평가한다.",
+  "homepage": "https://www.neca.re.kr"
+ },
+ {
+  "org": "한국문화진흥",
+  "id": "newseoul",
+  "name": "한국문화진흥주식회사",
+  "shortName": "문화진흥",
+  "category": "public",
+  "hq": "경기 광주",
+  "description": "뉴서울컨트리클럽을 운영해 문화예술진흥기금을 만든다.",
+  "homepage": "https://newseoulgolf.co.kr"
+ },
+ {
+  "org": "국민건강보험공단일산병원",
+  "id": "nhimc",
+  "name": "국민건강보험공단 일산병원",
+  "shortName": "건보 일산병원",
+  "category": "public",
+  "hq": "경기 고양",
+  "description": "국민건강보험공단이 직접 운영하는 경기 고양의 종합병원이다.",
+  "homepage": "https://www.nhimc.or.kr"
+ },
+ {
+  "org": "한국지능정보사회진흥원",
+  "id": "nia",
+  "name": "한국지능정보사회진흥원",
+  "shortName": "NIA",
+  "category": "public",
+  "hq": "대구",
+  "description": "인공지능과 데이터, 디지털 정부 등 국가 정보화 사업을 추진한다.",
+  "homepage": "https://www.nia.or.kr"
+ },
+ {
+  "org": "국가생명윤리정책원",
+  "id": "nibp",
+  "name": "국가생명윤리정책원",
+  "shortName": "생명윤리정책원",
+  "category": "public",
+  "hq": "서울",
+  "description": "국가생명윤리심의위원회를 지원하고 연명의료결정제도를 관리한다.",
+  "homepage": "https://nibp.kr/"
+ },
+ {
+  "org": "한국의료기기안전정보원",
+  "id": "nids",
+  "name": "한국의료기기안전정보원",
+  "shortName": "의료기기정보원",
+  "category": "public",
+  "hq": "서울",
+  "description": "의료기기의 안전 정보를 모으고 인허가와 기술 개발을 지원한다.",
+  "homepage": "http://www.nids.or.kr"
+ },
+ {
+  "org": "국립생태원",
+  "id": "nie",
+  "name": "국립생태원",
+  "shortName": "국립생태원",
+  "category": "public",
+  "hq": "충남 서천",
+  "description": "생태계를 조사·연구하고 전시·교육하는 서천의 기관이다.",
+  "homepage": "http://www.nie.re.kr"
+ },
+ {
+  "org": "한국한의약진흥원",
+  "id": "nikom",
+  "name": "한국한의약진흥원",
+  "shortName": "한의약진흥원",
+  "category": "public",
+  "hq": "경북 경산",
+  "description": "한의약 기술의 연구와 산업화를 지원한다.",
+  "homepage": "https://www.nikom.or.kr"
+ },
+ {
+  "org": "국가평생교육진흥원",
+  "id": "nile",
+  "name": "국가평생교육진흥원",
+  "shortName": "평생교육진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "평생교육 정책을 지원하고 학점은행제와 독학학위제를 운영한다.",
+  "homepage": "https://www.nile.or.kr"
+ },
+ {
+  "org": "국가수리과학연구소",
+  "id": "nims",
+  "name": "국가수리과학연구소",
+  "shortName": "수리과학연구소",
+  "category": "public",
+  "hq": "대전",
+  "description": "수학을 산업과 사회 문제에 활용하는 연구를 한다.",
+  "homepage": "http://www.nims.re.kr"
+ },
+ {
+  "org": "정보통신산업진흥원",
+  "id": "nipa",
+  "name": "정보통신산업진흥원",
+  "shortName": "정보통신진흥원",
+  "category": "public",
+  "hq": "충북 진천",
+  "description": "소프트웨어와 인공지능 등 정보통신 산업의 성장을 지원한다.",
+  "homepage": "https://www.nipa.kr"
+ },
+ {
+  "org": "국립박물관문화재단",
+  "id": "nmf",
+  "name": "국립박물관문화재단",
+  "shortName": "박물관문화재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "국립박물관의 공연장과 문화상품점, 전시 콘텐츠 사업을 운영한다.",
+  "homepage": "https://www.nmf.or.kr"
+ },
+ {
+  "org": "국립낙동강생물자원관",
+  "id": "nnibr",
+  "name": "국립낙동강생물자원관",
+  "shortName": "낙동강생물자원관",
+  "category": "public",
+  "hq": "경북 상주",
+  "description": "강과 호수에 사는 담수생물을 조사·연구하고 전시한다.",
+  "homepage": "https://www.nnibr.re.kr"
+ },
+ {
+  "org": "노사발전재단",
+  "id": "nosa",
+  "name": "노사발전재단",
+  "shortName": "노사발전재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "노사 협력과 중장년 재취업, 일터 혁신을 지원한다.",
+  "homepage": "https://www.nosa.or.kr"
+ },
+ {
+  "org": "경제인문사회연구회",
+  "id": "nrc",
+  "name": "경제인문사회연구회",
+  "shortName": "경인사연",
+  "category": "public",
+  "hq": "세종",
+  "description": "경제·인문사회 분야의 국책 연구기관들을 지원하고 관리한다.",
+  "homepage": "https://www.nrc.re.kr"
+ },
+ {
+  "org": "한국연구재단",
+  "id": "nrf",
+  "name": "한국연구재단",
+  "shortName": "연구재단",
+  "category": "public",
+  "hq": "대전",
+  "description": "대학과 연구자의 학술·기초연구를 지원하고 연구비를 관리한다.",
+  "homepage": "https://www.nrf.re.kr"
+ },
+ {
+  "org": "한국청소년정책연구원",
+  "id": "nypi",
+  "name": "한국청소년정책연구원",
+  "shortName": "청소년연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "청소년의 생활과 정책을 연구한다.",
+  "homepage": "https://www.nypi.re.kr"
+ },
+ {
+  "org": "재외동포협력센터",
+  "id": "okocc",
+  "name": "재외동포협력센터",
+  "shortName": "재외동포센터",
+  "category": "public",
+  "hq": "서울",
+  "description": "재외동포를 위한 초청 연수와 교육·문화 사업을 한다.",
+  "homepage": "https://www.okocc.or.kr"
+ },
+ {
+  "org": "한국원산지정보원",
+  "id": "origin",
+  "name": "한국원산지정보원",
+  "shortName": "원산지정보원",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "자유무역협정의 원산지 기준을 연구하고 기업의 활용을 돕는다.",
+  "homepage": "https://www.origin.or.kr"
+ },
+ {
+  "org": "부산대학교치과병원",
+  "id": "pnudh",
+  "name": "부산대학교치과병원",
+  "shortName": "부산대치과병원",
+  "category": "public",
+  "hq": "경남 양산",
+  "description": "부산대학교 치의학전문대학원의 교육병원으로 치과 진료와 연구를 맡는다.",
+  "homepage": "https://www.pnudh.co.kr"
+ },
+ {
+  "org": "부산대학교병원",
+  "id": "pnuh",
+  "name": "부산대학교병원",
+  "shortName": "부산대병원",
+  "category": "public",
+  "hq": "부산",
+  "description": "부산의 국립대학교병원으로 진료·교육·연구를 맡는다.",
+  "homepage": "http://www.pnuh.or.kr"
+ },
+ {
+  "org": "우체국물류지원단",
+  "id": "pola",
+  "name": "우체국물류지원단",
+  "shortName": "우체국물류지원단",
+  "category": "public",
+  "hq": "서울",
+  "description": "우편물 운송·분류 등 우체국의 물류를 맡는다.",
+  "homepage": "http://www.pola.or.kr"
+ },
+ {
+  "org": "우체국시설관리단",
+  "id": "poma",
+  "name": "우체국시설관리단",
+  "shortName": "우체국시설관리단",
+  "category": "public",
+  "hq": "서울",
+  "description": "우체국 청사와 우정사업 시설의 유지·위생·경비를 맡는다.",
+  "homepage": "http://www.poma.or.kr"
+ },
+ {
+  "org": "한국우편사업진흥원",
+  "id": "posa",
+  "name": "한국우편사업진흥원",
+  "shortName": "우편사업진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "우체국쇼핑과 우표·우편 문화 사업, 우편 고객센터를 운영한다.",
+  "homepage": "https://www.posa.or.kr"
+ },
+ {
+  "org": "우체국금융개발원",
+  "id": "posid",
+  "name": "우체국금융개발원",
+  "shortName": "우체국금융개발원",
+  "category": "public",
+  "hq": "서울",
+  "description": "우체국 예금·보험 상품을 개발하고 보험 심사와 고객센터 운영을 맡는다.",
+  "homepage": "https://www.posid.or.kr"
+ },
+ {
+  "org": "대한적십자사",
+  "id": "redcross",
+  "name": "대한적십자사",
+  "shortName": "대한적십자사",
+  "category": "public",
+  "hq": "강원 원주",
+  "description": "재난 구호와 혈액 사업, 적십자병원 운영을 맡는 인도주의 단체다.",
+  "homepage": "https://www.redcross.or.kr"
+ },
+ {
+  "org": "예술의전당",
+  "id": "sac",
+  "name": "예술의전당",
+  "shortName": "예술의전당",
+  "category": "public",
+  "hq": "서울",
+  "description": "서울 서초동의 공연장과 전시장을 운영하는 복합문화예술기관이다.",
+  "homepage": "https://www.sac.or.kr"
+ },
+ {
+  "org": "국립부산과학관",
+  "id": "sciport",
+  "name": "국립부산과학관",
+  "shortName": "국립부산과학관",
+  "category": "public",
+  "hq": "부산",
+  "description": "과학 전시와 체험 교육을 하는 부산의 국립과학관이다.",
+  "homepage": "http://www.sciport.or.kr"
+ },
+ {
+  "org": "새만금개발공사",
+  "id": "sdco",
+  "name": "새만금개발공사",
+  "shortName": "새만금개발공사",
+  "category": "public",
+  "hq": "전북 군산",
+  "description": "새만금 지역의 매립과 도시·관광·재생에너지 개발을 맡는다.",
+  "homepage": "https://sdco.or.kr"
+ },
+ {
+  "org": "한국해양수산연수원",
+  "id": "seaman",
+  "name": "한국해양수산연수원",
+  "shortName": "해양수산연수원",
+  "category": "public",
+  "hq": "부산",
+  "description": "선원과 해양수산 종사자의 교육과 자격시험을 맡는다.",
+  "homepage": "https://www.seaman.or.kr"
+ },
+ {
+  "org": "공간정보품질관리원",
+  "id": "siqms",
+  "name": "공간정보품질관리원",
+  "shortName": "공간정보관리원",
+  "category": "public",
+  "hq": "서울",
+  "description": "공공측량 성과를 심사하고 지도 등 공간정보의 품질을 관리한다.",
+  "homepage": "https://www.siqms.or.kr"
+ },
+ {
+  "org": "수도권매립지관리공사",
+  "id": "slc",
+  "name": "수도권매립지관리공사",
+  "shortName": "매립지관리공사",
+  "category": "public",
+  "hq": "인천",
+  "description": "인천의 수도권매립지에서 폐기물을 처리하고 매립지를 자원으로 되살린다.",
+  "homepage": "http://www.slc.or.kr"
+ },
+ {
+  "org": "서울요양원",
+  "id": "slongterm",
+  "name": "서울요양원",
+  "shortName": "서울요양원",
+  "category": "public",
+  "hq": "서울",
+  "description": "국민건강보험공단이 직접 운영하는 장기요양 시설이다.",
+  "homepage": "https://www.서울요양원.kr"
+ },
+ {
+  "org": "서울대학교치과병원",
+  "id": "snudh",
+  "name": "서울대학교치과병원",
+  "shortName": "서울대치과병원",
+  "category": "public",
+  "hq": "서울",
+  "description": "서울대학교의 교육병원으로 치과 진료와 연구를 맡는다.",
+  "homepage": "http://www.snudh.org"
+ },
+ {
+  "org": "서울대학교병원",
+  "id": "snuh",
+  "name": "서울대학교병원",
+  "shortName": "서울대병원",
+  "category": "public",
+  "hq": "서울",
+  "description": "서울의 국립대학법인 서울대학교 병원으로 진료·교육·연구를 맡는다.",
+  "homepage": "http://snuh.org"
+ },
+ {
+  "org": "남북교류협력지원협회",
+  "id": "sonosa",
+  "name": "남북교류협력지원협회",
+  "shortName": "남북교류협회",
+  "category": "public",
+  "hq": "서울",
+  "description": "남북 교류협력과 관련한 정부 위탁 사업과 조사·연구를 맡는다.",
+  "homepage": "https://www.sonosa.or.kr"
+ },
+ {
+  "org": "공간정보산업진흥원",
+  "id": "spacen",
+  "name": "공간정보산업진흥원",
+  "shortName": "공간정보진흥원",
+  "category": "public",
+  "hq": "경기 안양",
+  "description": "지도와 위치 데이터를 다루는 공간정보산업의 기업과 인력을 지원한다.",
+  "homepage": "https://www.spacen.or.kr"
+ },
+ {
+  "org": "대한체육회",
+  "id": "sports",
+  "name": "대한체육회",
+  "shortName": "대한체육회",
+  "category": "public",
+  "hq": "서울",
+  "description": "국가대표와 종목단체를 지원하고 전국체육대회를 여는 체육 단체다.",
+  "homepage": "https://www.sports.or.kr"
+ },
+ {
+  "org": "소프트웨어정책연구소",
+  "id": "spri",
+  "name": "소프트웨어정책연구소",
+  "shortName": "SW정책연구소",
+  "category": "public",
+  "hq": "경기 성남",
+  "description": "소프트웨어와 인공지능 산업의 정책과 통계를 연구한다.",
+  "homepage": "https://www.spri.kr/"
+ },
+ {
+  "org": "에스알",
+  "id": "srail",
+  "name": "에스알",
+  "shortName": "SR",
+  "category": "public",
+  "hq": "서울",
+  "description": "수서역에서 출발하는 고속열차 SRT를 운영한다.",
+  "homepage": "https://www.srail.or.kr"
+ },
+ {
+  "org": "과학기술정책연구원",
+  "id": "stepi",
+  "name": "과학기술정책연구원",
+  "shortName": "과기정책연구원",
+  "category": "public",
+  "hq": "세종",
+  "description": "과학기술 정책과 국가 혁신체제를 연구한다.",
+  "homepage": "https://www.stepi.re.kr"
+ },
+ {
+  "org": "한국여성인권진흥원",
+  "id": "stop-violence",
+  "name": "한국여성인권진흥원",
+  "shortName": "여성인권진흥원",
+  "category": "public",
+  "hq": "서울",
+  "description": "성폭력·가정폭력·디지털성범죄 피해자를 돕는 기관과 상담을 지원한다.",
+  "homepage": "https://www.stop.or.kr"
+ },
+ {
+  "org": "자동차손해배상진흥원",
+  "id": "tacss",
+  "name": "자동차손해배상진흥원",
+  "shortName": "자배원",
+  "category": "public",
+  "hq": "서울",
+  "description": "자동차 손해배상 보장사업을 관리하고 공제조합을 검사하며 피해자를 지원한다.",
+  "homepage": "https://www.tacss.or.kr"
+ },
+ {
+  "org": "중소기업기술정보진흥원",
+  "id": "tipa",
+  "name": "중소기업기술정보진흥원",
+  "shortName": "중소기업기정원",
+  "category": "public",
+  "hq": "세종",
+  "description": "중소기업의 기술개발과 스마트공장 도입을 지원한다.",
+  "homepage": "https://www.tipa.or.kr"
+ },
+ {
+  "org": "태권도진흥재단",
+  "id": "tpf",
+  "name": "태권도진흥재단",
+  "shortName": "태권도진흥재단",
+  "category": "public",
+  "hq": "전북 무주",
+  "description": "무주 태권도원을 운영하고 태권도를 국내외에 알린다.",
+  "homepage": "https://www.tpf.or.kr"
+ },
+ {
+  "org": "울산항만공사",
+  "id": "upa",
+  "name": "울산항만공사",
+  "shortName": "울산항만공사",
+  "category": "public",
+  "hq": "울산",
+  "description": "울산항의 부두와 배후단지를 개발하고 운영한다.",
+  "homepage": "https://www.upa.or.kr"
+ },
+ {
+  "org": "전쟁기념사업회",
+  "id": "warmemo",
+  "name": "전쟁기념사업회",
+  "shortName": "전쟁기념사업회",
+  "category": "public",
+  "hq": "서울",
+  "description": "서울 용산의 전쟁기념관을 운영한다.",
+  "homepage": "https://www.warmemo.or.kr"
+ },
+ {
+  "org": "한국여성과학기술인육성재단",
+  "id": "wiset",
+  "name": "한국여성과학기술인육성재단",
+  "shortName": "여성과기인재단",
+  "category": "public",
+  "hq": "서울",
+  "description": "여성 과학기술인의 육성과 취업, 경력 복귀를 지원한다.",
+  "homepage": "https://www.wiset.or.kr"
+ },
+ {
+  "org": "여수광양항만공사",
+  "id": "ygpa",
+  "name": "여수광양항만공사",
+  "shortName": "여수광양항만공사",
+  "category": "public",
+  "hq": "전남 광양",
+  "description": "여수항과 광양항의 부두와 배후단지를 개발하고 운영한다.",
+  "homepage": "https://www.ygpa.or.kr"
+ }
+]

@@ -3710,5 +3710,1569 @@
       "extra": []
     },
     "stats": []
+  },
+  {
+    "id": "kice",
+    "name": "한국교육과정평가원",
+    "shortName": "교육과정평가원",
+    "category": "public",
+    "hq": "충북 진천",
+    "description": "교육과정을 연구하고 대학수학능력시험을 출제·관리한다.",
+    "homepage": "https://www.kice.re.kr",
+    "recruitUrl": "https://kice.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "대인관계능력"
+        ]
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사",
+        "직무 관련 보고서 작성(행정지원)",
+        "전산 약술형(전산)"
+      ],
+      "note": "직업기초능력 40%, 직무수행능력 60%로 평가해요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kriso",
+    "name": "선박해양플랜트연구소",
+    "shortName": "KRISO",
+    "category": "public",
+    "hq": "대전",
+    "description": "선박과 해양플랜트 기술을 연구한다.",
+    "homepage": "https://www.kriso.re.kr",
+    "recruitUrl": "https://kriso.recruiter.co.kr/",
+    "alioListed": true,
+    "blind": "partial",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "문제해결능력",
+          "자원관리능력",
+          "조직이해능력"
+        ],
+        "questions": 80,
+        "minutes": 90
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "온라인 인·적성검사(AI 역량검사)"
+      ],
+      "note": "연구직 선임급은 필기 없이 영어 발표 평가를 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "koda",
+    "name": "한국장기조직기증원",
+    "shortName": "장기조직기증원",
+    "category": "public",
+    "hq": "서울",
+    "description": "뇌사자의 장기와 사후 인체조직 기증 절차를 맡고 기증자 가족을 돕는다.",
+    "homepage": "https://www.koda1458.kr",
+    "recruitUrl": "https://koda1458.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "온라인 인성검사(통합역량검사)"
+      ],
+      "note": "필기시험 없이 서류, 온라인 인성검사, 면접으로 뽑아요."
+    },
+    "stats": []
+  },
+  {
+    "id": "knfc",
+    "name": "한전원자력연료주식회사",
+    "shortName": "한전원자력연료",
+    "category": "public",
+    "hq": "대전",
+    "description": "원자력발전소에 쓰는 핵연료를 설계하고 만든다.",
+    "homepage": "https://www.knfc.co.kr",
+    "recruitUrl": "https://knfc.scout.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "디지털능력"
+        ],
+        "questions": 70
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "사무직(일반) 경영학·경제학·회계학 통합 40문항"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "기술직(전산 포함)은 기사 시험 수준, 생산기술직은 기능사 시험 수준으로 전공을 봐요. 연구직은 직업공통능력평가만 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kistep",
+    "name": "한국과학기술기획평가원",
+    "shortName": "KISTEP",
+    "category": "public",
+    "hq": "충북 음성",
+    "description": "과학기술 정책을 기획하고 국가 연구개발 사업을 평가한다.",
+    "homepage": "https://www.kistep.re.kr/",
+    "alioListed": true,
+    "blind": "partial",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "논술(120분)",
+        "인성검사"
+      ],
+      "note": "필기는 논술심사만으로 합격을 정하고, 인성검사는 면접 참고 자료로 써요."
+    },
+    "stats": []
+  },
+  {
+    "id": "ltikorea",
+    "name": "한국문학번역원",
+    "shortName": "문학번역원",
+    "category": "public",
+    "hq": "서울",
+    "description": "한국 문학을 번역해 해외에 알리고 번역가를 기른다.",
+    "homepage": "https://www.ltikorea.or.kr/",
+    "recruitUrl": "https://ltikorea.recruiter.co.kr/career/home",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "객관식",
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자기관리능력",
+          "대인관계능력"
+        ]
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "직무논술(1문제)",
+        "영어작문",
+        "인성검사(온라인)"
+      ],
+      "note": "일반행정·사업운영은 NCS 50%, 직무논술 30%, 영어작문 20%예요. 정보기술은 논술 대신 전산 전공 객관식을 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kordi",
+    "name": "한국노인인력개발원",
+    "shortName": "노인인력개발원",
+    "category": "public",
+    "hq": "경기 고양",
+    "description": "노인 일자리를 개발하고 보급한다.",
+    "homepage": "https://www.kordi.or.kr",
+    "recruitUrl": "https://kordi1.applyin.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "문제해결능력",
+          "수리능력",
+          "의사소통능력",
+          "자기관리능력"
+        ],
+        "questions": 60
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "노인일자리법, 행정학(기초이론), 경영학(인사관리), 사회복지학(사회복지실천론) 각 5문항, 모두 20문항"
+      },
+      "extra": [
+        "온라인 통합역량검사(인성검사)",
+        "온라인 AI면접"
+      ],
+      "note": "고졸신입은 직업공통능력만 보고 직무수행능력은 보지 않아요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kicte",
+    "name": "건설기술교육원",
+    "shortName": "건설기술교육원",
+    "category": "public",
+    "hq": "인천",
+    "description": "건설기술인 교육과 건설 기능인력 훈련을 한다.",
+    "homepage": "https://www.kicte.or.kr",
+    "recruitUrl": "https://kicte.incruit.com/hire/viewhire.asp?projectid=105",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "객관식(5지선택)",
+        "subjects": [
+          "의사소통능력",
+          "문제해결능력",
+          "대인관계능력",
+          "디지털능력",
+          "직업윤리"
+        ],
+        "questions": 50,
+        "minutes": 60
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "기업교육, 총무, 사무행정, 기관특화(건설기술인 교육훈련) 50문항 60분"
+      },
+      "extra": [
+        "인성검사(온라인)"
+      ]
+    },
+    "stats": []
+  },
+  {
+    "id": "ncc",
+    "name": "국립암센터",
+    "shortName": "국립암센터",
+    "category": "public",
+    "hq": "경기 고양",
+    "description": "암을 연구하고 진료하며 국가 암 관리 사업을 지원한다.",
+    "homepage": "https://www.ncc.re.kr",
+    "recruitUrl": "http://ncc.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자원관리능력",
+          "정보능력"
+        ],
+        "questions": 50
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "조직적합성 검사(온라인)"
+      ]
+    },
+    "stats": []
+  },
+  {
+    "id": "kdissw",
+    "name": "한국자활복지개발원",
+    "shortName": "자활복지개발원",
+    "category": "public",
+    "hq": "서울",
+    "description": "저소득층의 자립을 돕는 자활사업을 개발하고 지원한다.",
+    "homepage": "https://www.kdissw.or.kr",
+    "recruitUrl": "https://kdissw.fairyhr.com/",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사(온라인)"
+      ],
+      "note": "따로 보는 필기전형은 없어요. 정규직(6급)은 면접 날 분야 관련 필기시험 또는 심층면접(자료 작성 등)을 함께 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kins",
+    "name": "한국원자력안전기술원",
+    "shortName": "KINS",
+    "category": "public",
+    "hq": "대전",
+    "description": "원자력발전소 등 원자력 시설의 안전을 심사하고 검사한다.",
+    "homepage": "https://www.kins.re.kr",
+    "recruitUrl": "https://kins.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "partial",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "객관식",
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자원관리능력",
+          "조직이해능력"
+        ],
+        "minutes": 100
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "필기는 행정직만 봐요. 시험 시간은 공고문에 '약 100분'으로 적혀 있어요."
+    },
+    "stats": []
+  },
+  {
+    "id": "add",
+    "name": "국방과학연구소",
+    "shortName": "국방과학연구소",
+    "category": "public",
+    "hq": "대전",
+    "description": "무기체계와 국방 과학기술을 연구·개발하고 시험평가한다.",
+    "homepage": "https://www.add.re.kr",
+    "recruitUrl": "http://add.applyin.co.kr",
+    "alioListed": true,
+    "blind": "partial",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사(면접일 현장)"
+      ],
+      "note": "필기시험 없이 서류전형, 인성검사와 면접으로 뽑아요."
+    },
+    "stats": []
+  },
+  {
+    "id": "pola",
+    "name": "우체국물류지원단",
+    "shortName": "우체국물류지원단",
+    "category": "public",
+    "hq": "서울",
+    "description": "우편물 운송·분류 등 우체국의 물류를 맡는다.",
+    "homepage": "http://www.pola.or.kr",
+    "recruitUrl": "https://pola.plusrecruit.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "객관식",
+        "subjects": [
+          "자기관리능력",
+          "수리능력",
+          "디지털능력",
+          "문제해결능력",
+          "의사소통능력",
+          "대인관계능력"
+        ],
+        "questions": 60,
+        "minutes": 60
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "보고서 작성(4문항, 60분)",
+        "인성검사"
+      ],
+      "note": "NCS 50점, 보고서 작성 50점이에요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kywa",
+    "name": "한국청소년활동진흥원",
+    "shortName": "청소년진흥원",
+    "category": "public",
+    "hq": "서울",
+    "description": "청소년 활동과 국립청소년수련시설 운영을 맡는다.",
+    "homepage": "https://www.kywa.or.kr",
+    "recruitUrl": "https://kywa.fairyhr.com",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [],
+      "note": "필기 없이 서류와 면접으로 뽑아요."
+    },
+    "stats": []
+  },
+  {
+    "id": "khra",
+    "name": "한국해양조사협회",
+    "shortName": "해양조사협회",
+    "category": "public",
+    "hq": "서울",
+    "description": "바닷길 조사 성과를 관리하고 해도 등 해양 정보를 보급한다.",
+    "homepage": "https://www.khra.kr",
+    "recruitUrl": "https://khra.brms.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "객관식",
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "기술능력"
+        ],
+        "questions": 40,
+        "minutes": 50
+      },
+      "major": {
+        "type": "single",
+        "subjects": "해양조사·정보는 지구과학, 전산정보는 전산(정보처리기사 수준), 국제협력은 통번역 논술"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "직무수행능력평가는 40분이고 객관식 40문항이에요(국제협력은 주관식 3문항)."
+    },
+    "stats": []
+  },
+  {
+    "id": "k-medi",
+    "name": "한국의료분쟁조정중재원",
+    "shortName": "의료중재원",
+    "category": "public",
+    "hq": "서울",
+    "description": "의료사고 분쟁을 감정하고 조정·중재한다.",
+    "homepage": "https://www.k-medi.or.kr",
+    "recruitUrl": "https://k-medi.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [],
+      "note": "필기 없이 서류와 면접으로 뽑아요. 정규직은 면접 당일 개별과제를 먼저 해요."
+    },
+    "stats": []
+  },
+  {
+    "id": "jdc",
+    "name": "제주국제자유도시개발센터",
+    "shortName": "JDC",
+    "category": "public",
+    "hq": "제주",
+    "description": "제주 국제자유도시의 관광·교육·첨단산업 단지를 개발하고 면세점을 운영한다.",
+    "homepage": "https://www.jdcenter.com",
+    "recruitUrl": "https://jdc.recruit-zone.co.kr/",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "객관식 5지선다",
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자원관리능력",
+          "정보능력"
+        ],
+        "questions": 40
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "법학·행정학·경영학·경제학"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "6급은 직업기초능력 40문항에 직무수행능력 10문항, 7급은 직업기초능력 50문항이에요. 회계 직군은 회계 과목을 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kedi",
+    "name": "한국교육개발원",
+    "shortName": "교육개발원",
+    "category": "public",
+    "hq": "충북 진천",
+    "description": "유치원부터 평생교육까지 교육 정책을 연구한다.",
+    "homepage": "https://www.kedi.re.kr",
+    "recruitUrl": "https://kedi.recruiter.co.kr/",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사",
+        "논술"
+      ],
+      "note": "NCS기반 직업기초능력평가(인성검사·적성검사)는 참고자료로만 써요. 2차 전형은 논술 30점과 면접 70점으로 매기고, 전체 점수에는 1차 40%, 2차 60%로 반영해요."
+    },
+    "stats": []
+  },
+  {
+    "id": "i815",
+    "name": "독립기념관",
+    "shortName": "독립기념관",
+    "category": "public",
+    "hq": "충남 천안",
+    "description": "독립운동의 역사를 모으고 연구·전시하는 천안의 기념관이다.",
+    "homepage": "https://www.i815.or.kr",
+    "recruitUrl": "https://i815.ncsplus.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "객관식 5지선다",
+        "subjects": [
+          "대인관계능력",
+          "의사소통능력",
+          "문제해결능력"
+        ],
+        "questions": 20
+      },
+      "major": {
+        "type": "single",
+        "subjects": "전산(IT 직무), 박물관학(전시기획 직무)"
+      },
+      "extra": [
+        "한국사",
+        "인성검사"
+      ],
+      "note": "한국사 20문항, 직업기초능력 20문항, 전공 20문항을 60분 동안 한 번에 풀어요."
+    },
+    "stats": []
+  },
+  {
+    "id": "komsa",
+    "name": "한국해양교통안전공단",
+    "shortName": "해양교통안전공단",
+    "category": "public",
+    "hq": "세종",
+    "description": "선박 검사와 여객선 운항 안전관리를 맡는다.",
+    "homepage": "https://www.komsa.or.kr",
+    "recruitUrl": "https://komsa.ncsplus.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "객관식",
+        "subjects": [
+          "의사소통능력",
+          "문제해결능력",
+          "디지털능력",
+          "대인관계능력",
+          "직업윤리"
+        ],
+        "questions": 50
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "실무직은 NCS직업공통능력만 봐요. 경력 행정직은 해사법규 등 직무수행능력 40문항을 더 보고, 선장·기관장은 필기가 없어요."
+    },
+    "stats": []
+  },
+  {
+    "id": "upa",
+    "name": "울산항만공사",
+    "shortName": "울산항만공사",
+    "category": "public",
+    "hq": "울산",
+    "description": "울산항의 부두와 배후단지를 개발하고 운영한다.",
+    "homepage": "https://www.upa.or.kr",
+    "recruitUrl": "https://upa.incruit.com",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자원관리능력",
+          "조직이해능력"
+        ],
+        "questions": 50,
+        "minutes": 60
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "경영학원론(재무·회계 포함)·경제학원론"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "직무수행능력평가는 50문항 70분이고, 정보기술(IT)은 정보처리산업기사 수준이에요. 인성검사는 11.18.~11.20.에 온라인으로 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kiat",
+    "name": "한국산업기술진흥원",
+    "shortName": "산업기술진흥원",
+    "category": "public",
+    "hq": "서울",
+    "description": "산업기술 정책을 기획하고 기술사업화와 인력 양성을 지원한다.",
+    "homepage": "https://www.kiat.or.kr",
+    "recruitUrl": "https://kiat.careerlink.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "필기시험 없이 서류, 온라인 인성검사, 면접으로 뽑아요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kofic",
+    "name": "영화진흥위원회",
+    "shortName": "영화진흥위원회",
+    "category": "public",
+    "hq": "부산",
+    "description": "한국 영화의 제작과 유통, 해외 진출을 지원한다.",
+    "homepage": "https://www.kofic.or.kr",
+    "recruitUrl": "https://kofic.saramin.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "문제해결능력",
+          "자원관리능력"
+        ],
+        "questions": 60,
+        "minutes": 60
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "영화·영상 10문항 + 경영학 15·경제학 10·법학 10·행정학 15문항"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "직무심화평가(전공)는 60문항 60분이고 반영 비율은 60%예요. 인성검사는 12.14.~12.16.에 온라인으로 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "krict",
+    "name": "한국화학연구원",
+    "shortName": "화학연구원",
+    "category": "public",
+    "hq": "대전",
+    "description": "화학 분야의 원천기술을 연구하고 화학산업에 필요한 기술을 개발해 보급한다.",
+    "homepage": "https://www.krict.re.kr",
+    "recruitUrl": "https://krict.fairy.im",
+    "alioListed": true,
+    "blind": "partial",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "필기 없이 서류, 전공면접(발표), 종합면접으로 뽑아요. 인성검사는 서류 합격자가 온라인으로 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kawf",
+    "name": "한국예술인복지재단",
+    "shortName": "예술인복지재단",
+    "category": "public",
+    "hq": "서울",
+    "description": "예술인의 예술활동준비금과 사회보험, 권익 보호를 지원한다.",
+    "homepage": "http://www.kawf.kr",
+    "recruitUrl": "https://kawf.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "디지털능력",
+          "자기관리능력",
+          "대인관계능력"
+        ]
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "4급 법무감사는 NCS 대신 직무수행능력검사를 보고, 계약직은 인성검사만 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "namuk",
+    "name": "국립농업박물관",
+    "shortName": "국립농업박물관",
+    "category": "public",
+    "hq": "경기 수원",
+    "description": "농업의 역사와 문화를 모으고 전시하는 수원의 국립박물관이다.",
+    "homepage": "https://namuk.or.kr",
+    "recruitUrl": "https://namuk.or.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "논술",
+        "인성검사"
+      ],
+      "note": "일반직만 필기를 봐요. 직무 관련 논술 1~3문항(60분)이 점수에 들어가고, 인성검사(50분 내외)는 면접 참고 자료로 써요."
+    },
+    "stats": []
+  },
+  {
+    "id": "ygpa",
+    "name": "여수광양항만공사",
+    "shortName": "여수광양항만공사",
+    "category": "public",
+    "hq": "전남 광양",
+    "description": "여수항과 광양항의 부두와 배후단지를 개발하고 운영한다.",
+    "homepage": "https://www.ygpa.or.kr",
+    "recruitUrl": "http://ygpa.incruit.com",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "자원관리능력",
+          "수리능력",
+          "조직이해능력",
+          "문제해결능력"
+        ],
+        "questions": 50
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "사무(일반) 경영학원론·경제학원론 50문항"
+      },
+      "extra": [
+        "AI 인성검사"
+      ],
+      "note": "사무(AI)는 정보처리산업기사·ADsP 수준, 토목은 토목산업기사 수준, 기계(AI)는 기계설계산업기사·ADsP 수준으로 직무능력을 50문항 봐요. 무기계약직은 AI 인성검사만 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "koreajobworld",
+    "name": "한국잡월드",
+    "shortName": "한국잡월드",
+    "category": "public",
+    "hq": "경기 성남",
+    "description": "어린이와 청소년을 위한 직업 체험관을 운영한다.",
+    "homepage": "http://www.koreajobworld.or.kr",
+    "recruitUrl": "https://koreajobworld.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "조직이해능력",
+          "문제해결능력",
+          "수리능력",
+          "자원관리능력"
+        ],
+        "questions": 50
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인성검사"
+      ]
+    },
+    "stats": []
+  },
+  {
+    "id": "khepi",
+    "name": "한국건강증진개발원",
+    "shortName": "건강증진개발원",
+    "category": "public",
+    "hq": "서울",
+    "description": "금연·절주·비만 예방 등 국민 건강증진 사업을 지원한다.",
+    "homepage": "https://www.khepi.or.kr",
+    "recruitUrl": "https://khepi-hr.jobnlab.co.kr/",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "문제해결능력",
+          "자기관리능력",
+          "대인관계능력",
+          "직업윤리"
+        ]
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "건강증진사업일반: 기관 사업내용, 국민건강증진종합계획(제6차), 국민건강증진법, 지역보건법"
+      },
+      "extra": [
+        "직업성격(인성)검사"
+      ],
+      "note": "NCS 직업공통능력검사와 직업역량검사를 반씩 반영해요. 전산·개인정보보호는 기관 사업내용, 소프트웨어공학, 데이터베이스, 개인정보보호법을 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kmiti",
+    "name": "한국기상산업기술원",
+    "shortName": "기상산업기술원",
+    "category": "public",
+    "hq": "대전",
+    "description": "기상 산업을 키우고 기상 장비와 기술 개발을 지원한다.",
+    "homepage": "https://www.kmiti.or.kr",
+    "recruitUrl": "https://kmiti.recruitlab.co.kr/",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "객관식 4지선다",
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자원관리능력",
+          "조직이해능력"
+        ],
+        "questions": 100,
+        "minutes": 100
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": []
+    },
+    "stats": []
+  },
+  {
+    "id": "kepco-kps",
+    "name": "한전KPS",
+    "shortName": "한전KPS",
+    "category": "public",
+    "hq": "전남 나주",
+    "description": "발전소와 송전 설비를 정비하는 한국전력 그룹의 회사다.",
+    "homepage": "https://www.kps.co.kr",
+    "recruitUrl": "https://kps.saramin.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "문제해결능력",
+          "정보능력",
+          "수리능력",
+          "조직이해능력"
+        ]
+      },
+      "major": {
+        "type": "single",
+        "subjects": "경영·회계·사무는 전산만 뽑고 전산학을 봐요"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "NCS 100점과 전공 50점이에요. NCS 과목은 전산 기준이고, 기계·전기·비파괴는 의사소통·문제해결·자원관리·기술·수리능력을 봐요. 전공은 지원 분야별로 기계공학, 전기공학·전자공학, 기계일반, 전기일반, 비파괴일반이에요."
+    },
+    "stats": []
+  },
+  {
+    "id": "korailtech",
+    "name": "코레일테크",
+    "shortName": "코레일테크",
+    "category": "public",
+    "hq": "대전",
+    "description": "철도 차량과 전기·선로 시설의 정비와 환경 관리를 맡는다.",
+    "homepage": "https://www.korailtech.com",
+    "recruitUrl": "https://korailtech.cairos.co.kr/korailtech/",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력"
+        ],
+        "questions": 30
+      },
+      "major": {
+        "type": "single",
+        "subjects": "사무직군: 경영학원론(회계학원론 포함) 20문항"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "채용형 인턴은 직업기초 30문항과 직무수행 20문항을 합쳐 60분 동안 봐요. 고졸 사무직군과 경력직은 직업기초(정보·조직이해능력 포함) 50문항만 60분 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kpf",
+    "name": "한국언론진흥재단",
+    "shortName": "언론재단",
+    "category": "public",
+    "hq": "서울",
+    "description": "신문과 뉴스 산업을 지원하고 정부광고를 대행한다.",
+    "homepage": "https://www.kpf.or.kr",
+    "recruitUrl": "https://kpf.plusrecruit.co.kr/#/",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "선택형",
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자기관리능력",
+          "디지털능력"
+        ],
+        "questions": 50
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "일반행정: 미디어·광고·경영·경제 등 직무 관련 과목 50문항"
+      },
+      "extra": [
+        "논술"
+      ],
+      "note": "필기를 두 번 봐요. 1차는 직업기초능력과 직무수행능력 선택형이고, 2차는 직무논술(일반행정은 미디어·광고·경영 관련 주제 3문항)이에요."
+    },
+    "stats": []
+  },
+  {
+    "id": "gnuh",
+    "name": "경상국립대학교병원",
+    "shortName": "경상국립대병원",
+    "category": "public",
+    "hq": "경남 진주",
+    "description": "진주와 창원에서 진료·교육·연구를 맡는 국립대학교병원이다.",
+    "homepage": "http://www.gnuh.co.kr",
+    "recruitUrl": "https://gnuh.recruiter.co.kr/",
+    "alioListed": true,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "조직이해능력",
+          "직업윤리"
+        ]
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "일반행정: 경영학, 법학"
+      },
+      "extra": [],
+      "note": "일반행정은 직업기초와 직무수행을 합쳐 50문항을 50분 동안 봐요. 임상병리사는 임상병리학 40문항이에요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kwwa",
+    "name": "한국상하수도협회",
+    "shortName": "상하수도협회",
+    "category": "public",
+    "hq": "서울",
+    "description": "상하수도 기술과 인증, 종사자 교육을 맡는다.",
+    "homepage": "https://www.kwwa.or.kr",
+    "recruitUrl": "https://kwwa.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자원관리능력",
+          "대인관계능력"
+        ],
+        "questions": 50
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "환경·토목 분야 40문항, AI 10문항"
+      },
+      "extra": [
+        "인성검사"
+      ]
+    },
+    "stats": []
+  },
+  {
+    "id": "jbuh",
+    "name": "전북대학교병원",
+    "shortName": "전북대병원",
+    "category": "public",
+    "hq": "전북 전주",
+    "description": "전주의 국립대학교병원으로 진료·교육·연구를 맡는다.",
+    "homepage": "https://www.jbuh.co.kr",
+    "recruitUrl": "https://jbuh.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "객관식 5지선다",
+        "subjects": [],
+        "questions": 40
+      },
+      "major": {
+        "type": "single",
+        "subjects": "일반행정 행정학, 재무회계 경영학, 사회복지 사회복지실천론(각 40문항)"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "행정직 기준이에요. 영어 과목은 토익 700점 등 영어능력검정시험으로 대신해요. 인성검사는 필기 합격자가 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "ibs",
+    "name": "기초과학연구원",
+    "shortName": "기초과학연구원",
+    "category": "public",
+    "hq": "대전",
+    "description": "기초과학을 장기·대형 연구단 중심으로 연구한다.",
+    "homepage": "http://ibs.re.kr",
+    "recruitUrl": "https://ibs.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": [
+        "온라인 인성검사"
+      ],
+      "note": "행정직만 필기로 직업기초능력검사를 봐요. 연구직은 필기가 없어요."
+    },
+    "stats": []
+  },
+  {
+    "id": "cbnuh",
+    "name": "충북대학교병원",
+    "shortName": "충북대병원",
+    "category": "public",
+    "hq": "충북 청주",
+    "description": "청주의 국립대학교병원으로 진료·교육·연구를 맡는다.",
+    "homepage": "http://www.cbnuh.or.kr",
+    "recruitUrl": "https://cbnuh.recruiter.co.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": null,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "필기를 보는 직종은 필기 50%, 최종면접 50%로 합격자를 정해요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kocfc",
+    "name": "한국콘텐츠공제조합",
+    "shortName": "콘텐츠공제",
+    "category": "mutual",
+    "hq": "서울",
+    "description": "콘텐츠산업진흥법에 따라 세워져 콘텐츠 기업에 이행보증·융자·투자를 지원한다.",
+    "homepage": "https://www.kocfc.or.kr",
+    "recruitUrl": "https://recruit.incruit.com/kocfc",
+    "alioListed": false,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [],
+      "note": "공고의 전형은 서류전형과 면접전형 두 단계이고 필기시험은 없어요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kbiz",
+    "name": "중소기업중앙회",
+    "shortName": "중기중앙회",
+    "category": "public",
+    "hq": "서울",
+    "description": "중소기업의 이익을 대변하고 협동조합 육성과 공제사업 등으로 중소기업의 경영을 지원한다.",
+    "homepage": "https://www.kbiz.or.kr",
+    "recruitUrl": "https://kbiz.careeron.co.kr/",
+    "alioListed": false,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "문제해결능력",
+          "수리능력",
+          "조직이해능력",
+          "정보능력"
+        ],
+        "questions": 50,
+        "minutes": 60
+      },
+      "major": {
+        "type": "single",
+        "subjects": "직무역량평가(서술형 2문항): 공통 일반시사 1 + 경영·경제 또는 디지털·산업기술 중 택1",
+        "minutes": 80
+      },
+      "extra": [
+        "인성검사"
+      ],
+      "note": "배점은 NCS 30%, 직무역량평가 70%예요. 인성검사(173문항, 30분)는 적부만 판단해요."
+    },
+    "stats": []
+  },
+  {
+    "id": "kfpa",
+    "name": "한국화재보험협회",
+    "shortName": "화보협회",
+    "category": "fininfra",
+    "hq": "서울",
+    "description": "화재로 인한 재해보상과 보험가입에 관한 법률에 따라 손해보험회사들이 세운 방재기관으로, 재해 예방과 위험관리를 맡는다.",
+    "homepage": "https://www.kfpa.or.kr",
+    "recruitUrl": "https://kfpa.careerlink.kr",
+    "alioListed": false,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인적성검사",
+        "AI영상면접"
+      ],
+      "note": "공고에 NCS나 전공 필기는 없고, 2단계가 인적성검사와 AI영상면접이에요."
+    },
+    "stats": []
+  },
+  {
+    "id": "klia",
+    "name": "생명보험협회",
+    "shortName": "생보협회",
+    "category": "fininfra",
+    "hq": "서울",
+    "description": "생명보험회사들을 회원으로 두고 생명보험 관련 공시, 설계사 자격시험, 소비자 안내를 맡는다.",
+    "homepage": "https://www.klia.or.kr",
+    "recruitUrl": "https://recruit.incruit.com/klia",
+    "alioListed": false,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인·적성검사"
+      ],
+      "note": "필기전형은 인·적성검사예요. 변호사·회계사 자격 취득자는 인성검사만 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "crefia",
+    "name": "여신금융협회",
+    "shortName": "여신협회",
+    "category": "fininfra",
+    "hq": "서울",
+    "description": "신용카드사, 리스·할부금융사, 신기술금융사를 회원으로 두고 업계 의견 조정과 금융소비자 보호, 제도 개선을 맡는다.",
+    "homepage": "https://www.crefia.or.kr",
+    "recruitUrl": "https://www.crefia.or.kr/portal/news/recruit/recruitGuide.xx",
+    "alioListed": false,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "인·적성검사"
+      ],
+      "note": "서류 다음 단계가 인·적성검사예요. 경력직은 인성검사만 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "fsb",
+    "name": "저축은행중앙회",
+    "shortName": "저축중앙회",
+    "category": "fininfra",
+    "hq": "서울",
+    "description": "저축은행들을 회원으로 두고 저축은행의 발전과 서민·중소기업의 금융 편의를 돕는다.",
+    "homepage": "https://www.fsb.or.kr",
+    "recruitUrl": "https://fsb.saramin.co.kr/",
+    "alioListed": false,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "single",
+        "subjects": "일반직군 금융경제상식, 전산직군 전산학 (객관식 각 50문항)"
+      },
+      "extra": [],
+      "note": "직군별로 객관식 50문항을 한 과목씩 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "ish",
+    "name": "서울주택도시개발공사",
+    "shortName": "SH공사",
+    "category": "public",
+    "hq": "서울",
+    "description": "서울시민의 주거 안정을 위해 공공주택을 짓고 임대·관리하며 도시를 개발·정비한다.",
+    "homepage": "https://www.i-sh.co.kr",
+    "recruitUrl": "https://www.i-sh.co.kr/main/lay2/program/S1T542C544/www/brd/m_259/list.do?multi_itm_seq=128",
+    "alioListed": false,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "대인관계능력",
+          "조직이해능력",
+          "직업윤리"
+        ],
+        "questions": 50
+      },
+      "major": {
+        "type": "single",
+        "subjects": "경영지원/사업관리는 법학·행정학·경영학(회계 제외)·경제학·회계학 중 택1, 전산은 전산학, 기술직은 직무별 전공 (50문항)"
+      },
+      "extra": [
+        "인성검사(300문항 내외, 탈락 없음)"
+      ],
+      "note": "2027년 상반기부터 서울시 공공기관 통합채용에 참여하며 전공 과목이 바뀐다고 미리 안내했어요."
+    },
+    "stats": []
+  },
+  {
+    "id": "seoulenergy",
+    "name": "서울에너지공사",
+    "shortName": "서울에너지",
+    "category": "public",
+    "hq": "서울",
+    "description": "서울시의 집단에너지 시설을 운영해 지역난방 열을 공급하고 친환경 에너지 사업을 한다.",
+    "homepage": "https://www.i-se.co.kr",
+    "recruitUrl": "https://www.i-se.co.kr/intro82",
+    "alioListed": false,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": null,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": [],
+      "note": "필기전형이 있었다는 것만 공사 누리집에서 확인했고 과목은 확인하지 못했어요."
+    },
+    "stats": []
+  },
+  {
+    "id": "sfac",
+    "name": "서울문화재단",
+    "shortName": "서울문화재단",
+    "category": "public",
+    "hq": "서울",
+    "description": "서울의 예술가와 문화예술 활동을 지원하고 시민이 누릴 문화 사업과 공간을 운영한다.",
+    "homepage": "https://www.sfac.or.kr",
+    "recruitUrl": "https://www.sfac.or.kr/opensquare/notice/recruit_list.do",
+    "alioListed": false,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자원관리능력",
+          "조직이해능력"
+        ],
+        "questions": 50
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "온라인 인성검사"
+      ],
+      "note": "서울시 공공기관 통합채용으로 필기를 먼저 보고 서류전형을 해요. 경비 분야는 기초 직무소양 20문항이에요. 2027년 상반기부터 조직이해능력 대신 대인관계능력이 들어간다고 안내했어요."
+    },
+    "stats": []
+  },
+  {
+    "id": "swr",
+    "name": "서울물재생시설공단",
+    "shortName": "물재생공단",
+    "category": "public",
+    "hq": "서울",
+    "description": "서울의 하수를 깨끗하게 처리하는 물재생센터를 운영·관리한다.",
+    "homepage": "https://www.swr.or.kr",
+    "recruitUrl": "https://www.swr.or.kr/cpage/board/job.do?menu_cd=C0003&srch_input1=00002",
+    "alioListed": false,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "디지털능력",
+          "대인관계능력"
+        ],
+        "questions": 50
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "일반직 9급만 50문항. 행정은 경영학·경제학·회계학·행정학, 환경은 환경공학개론·수질오염개론·수질오염공정시험기준·수질환경 관계 법규"
+      },
+      "extra": [
+        "온라인 인성검사"
+      ],
+      "note": "일반직 9급과 관리운영직만 필기를 보고, 관리운영직은 NCS만 봐요."
+    },
+    "stats": []
+  },
+  {
+    "id": "gijang",
+    "name": "기장군도시관리공단",
+    "shortName": "기장도시공단",
+    "category": "public",
+    "hq": "부산",
+    "description": "부산 기장군의 체육·공원·주차·청소년 시설 같은 공공시설을 맡아 운영한다.",
+    "homepage": "https://www.gijangcmc.or.kr",
+    "recruitUrl": "https://www.gijangcmc.or.kr/cmc/06_notice/notice_03.asp?id=che",
+    "alioListed": false,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자원관리능력",
+          "조직이해능력"
+        ],
+        "questions": 50
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "25문항 30분. 행정은 경제학·경영학, 나머지는 분야별 전공"
+      },
+      "extra": [
+        "온라인 인성검사"
+      ],
+      "note": "NCS 과목은 일반직 6급 기준이에요."
+    },
+    "stats": []
+  },
+  {
+    "id": "iiacenergy",
+    "name": "인천공항에너지",
+    "shortName": "공항에너지",
+    "category": "public",
+    "hq": "인천",
+    "description": "인천공항과 주변 지역에 열과 전기를 공급하는 열병합발전소를 운영한다.",
+    "homepage": "https://www.iae.co.kr",
+    "recruitUrl": "https://iae.ninehire.site",
+    "alioListed": false,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [
+        "온라인 인적성검사(적/부)"
+      ],
+      "note": "필기시험 없이 접수 뒤 온라인 인적성검사(12월 10~13일)를 봤어요. 공인영어 성적이 있어야 지원할 수 있어요."
+    },
+    "stats": []
+  },
+  {
+    "id": "klid",
+    "name": "한국지역정보개발원",
+    "shortName": "지역정보원",
+    "category": "public",
+    "hq": "서울",
+    "description": "지방자치단체가 함께 쓰는 행정 정보시스템을 구축하고 운영한다.",
+    "homepage": "https://www.klid.or.kr",
+    "recruitUrl": "https://www.klid.or.kr/open/bbs.do?PID=hreAnc",
+    "alioListed": false,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "type": "직무능력평가",
+        "subjects": [
+          "의사소통능력",
+          "문제해결능력",
+          "자원관리능력",
+          "정보능력",
+          "기술능력"
+        ],
+        "questions": 75
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "직무지식평가: 정보시스템 20문항, 정보보안 20문항"
+      },
+      "extra": [
+        "인성검사(PASS/FAIL)"
+      ],
+      "note": "5급 정보시스템 분야 기준이에요."
+    },
+    "stats": []
   }
 ]

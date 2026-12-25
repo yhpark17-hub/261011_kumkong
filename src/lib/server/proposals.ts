@@ -12,6 +12,7 @@ import {
 import { validateCompany, validateRecord } from "./automation";
 import { db } from "./db";
 import { FEEDBACK_STATUS } from "./feedback";
+import { hasReadyLogo } from "./directory";
 import { fetchCompanyLogo } from "./logo-fetch";
 
 function parseJson<T>(raw: unknown, fallback: T): T {
@@ -198,7 +199,8 @@ export async function saveIncomingProposals(raw: unknown[], runId: string | null
         const wideLogoUrl = str(op.wideLogoUrl, 500);
         const okLogoUrl = logoUrl && /^https?:\/\//i.test(logoUrl) ? logoUrl : null;
         const okWideUrl = wideLogoUrl && /^https?:\/\//i.test(wideLogoUrl) ? wideLogoUrl : null;
-        const logo = await fetchCompanyLogo(co.homepage, okLogoUrl, okWideUrl);
+        // 공공기관 명부의 기관은 공식 로고가 이미 저장소에 있어 새로 찾지 않아요
+        const logo = hasReadyLogo(co.id) ? null : await fetchCompanyLogo(co.homepage, okLogoUrl, okWideUrl);
         if (logo) option.logo = logo;
         if (okLogoUrl) option.logoUrl = okLogoUrl;
         if (okWideUrl) option.wideLogoUrl = okWideUrl;
