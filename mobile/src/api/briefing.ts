@@ -6,6 +6,14 @@ export type AppText = (string | { gloss: string })[];
 /** art = 그날 그린 그림 (그림 이야기 아침판) — 칸을 꽉 채워 그려요 */
 export type AppPic = { url: string; aspect: number; credit?: string; person: boolean; art?: boolean };
 
+/** 그림 위 표시 (사이트 StoryLetter Badge) — 국기는 서버가 그린 SVG */
+export type AppBadge =
+  | { kind: 'flag'; label: string; svg: string; aspect: number }
+  | { kind: 'ticker'; label: string; value: string; up: boolean }
+  | { kind: 'logo'; label: string; url: string; mark: boolean }
+  | { kind: 'logos'; label: string; urls: string[] }
+  | { kind: 'note'; label: string };
+
 export type AppSlide =
   | {
       kind: 'cover';
@@ -14,9 +22,10 @@ export type AppSlide =
       pic: AppPic | null;
       photo: { url: string; credit: string } | null;
       org: { name: string; logo?: string } | null;
+      badges?: AppBadge[];
     }
-  | { kind: 'background' | 'text'; title: string; text: AppText; pic: AppPic | null; compact: boolean }
-  | { kind: 'stat'; value: string; label: string; note: AppText; pic: AppPic | null; compact: boolean }
+  | { kind: 'background' | 'text'; title: string; text: AppText; pic: AppPic | null; compact: boolean; badges?: AppBadge[] }
+  | { kind: 'stat'; value: string; label: string; note: AppText; pic: AppPic | null; compact: boolean; badges?: AppBadge[] }
   | {
       kind: 'bars';
       title: string;
@@ -31,8 +40,8 @@ export type AppSlide =
       rows: { label: string; from: string; to: string; fromPct: number; toPct: number; dir: -1 | 0 | 1 }[];
     }
   | { kind: 'flow'; title: string; steps: string[] }
-  | { kind: 'term'; term: string; text: AppText; pic: AppPic | null; compact: boolean }
-  | { kind: 'quote'; text: string; name: string; note: AppText; pic: AppPic | null }
+  | { kind: 'term'; term: string; text: AppText; pic: AppPic | null; compact: boolean; badges?: AppBadge[] }
+  | { kind: 'quote'; text: string; name: string; note: AppText; pic: AppPic | null; badges?: AppBadge[] }
   | { kind: 'versus'; title: string; left: { name: string; text: AppText }; right: { name: string; text: AppText } }
   | { kind: 'summary'; first: boolean; text: AppText; pic: AppPic }
   | { kind: 'point'; text: AppText; pic: AppPic | null };
@@ -50,7 +59,12 @@ export type AppStory = {
   short: string;
   slides: AppSlide[];
   readMore: { url: string; label: string };
+  /** 그림 이야기 — 다음 기사로 넘어가는 다리 글 */
+  bridge?: { label: string; text: string } | null;
 };
+
+/** 맺음 '오늘 흐름, 한 번 더' 한 줄 — 기사 id·한 줄·기사 그림 */
+export type RecapLine = { id: number; line: string; art: string | null };
 
 export type Edition = 'morning' | 'noon';
 
@@ -72,7 +86,7 @@ export type IssueInfo = {
 
 export type NearIssue = { date: string; edition: Edition; label: string; title: string } | null;
 
-export type BriefingResponse = { issue: IssueInfo; stories: AppStory[]; prev: NearIssue; next: NearIssue };
+export type BriefingResponse = { issue: IssueInfo; stories: AppStory[]; recap?: RecapLine[]; prev: NearIssue; next: NearIssue };
 
 export type IssueListItem = IssueInfo & {
   count: number;

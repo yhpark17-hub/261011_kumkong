@@ -1,3 +1,5 @@
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
@@ -14,7 +16,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { briefingPath, type AppStory, type BriefingResponse, type Edition, type NearIssue } from '@/api/briefing';
+import { briefingPath, type AppStory, type BriefingResponse, type Edition, type NearIssue, type RecapLine } from '@/api/briefing';
 import { useApi } from '@/api/use-api';
 import { Deck } from '@/components/briefing/deck';
 import { openIssue } from '@/components/briefing/issue-card';
@@ -119,9 +121,11 @@ export default function BriefingScreen() {
                     setTops((t) => (t[s.id] === y ? t : { ...t, [s.id]: y }));
                   }}>
                   <Deck story={s} width={width} onSeen={markSeen} />
+                  {s.bridge ? <Bridge label={s.bridge.label} text={s.bridge.text} /> : null}
                 </View>
               ))
             )}
+            {stories.length > 0 && data.recap?.length ? <Recap lines={data.recap} onPress={jump} /> : null}
           </View>
 
           <View style={[styles.page, styles.around, { width }]}>
@@ -177,6 +181,51 @@ function Timetable({
   );
 }
 
+/** 기사와 기사 사이 — 앞 이야기가 다음 이야기로 이어지는 한두 문장 (사이트 StoryLetter Bridge) */
+function Bridge({ label, text }: { label: string; text: string }) {
+  return (
+    <View style={styles.bridge}>
+      <View style={styles.bridgeLine} />
+      <View style={styles.bridgePill}>
+        <Text style={styles.bridgeLabel} lineBreakStrategyIOS="hangul-word">
+          {keepAll(label)}
+        </Text>
+      </View>
+      <Text style={styles.bridgeText} lineBreakStrategyIOS="hangul-word">
+        {keepAll(text)}
+      </Text>
+      <View style={styles.bridgeLine} />
+      <Text style={styles.bridgeArrow}>↓</Text>
+    </View>
+  );
+}
+
+/** 맺음 — 오늘 흐름, 한 번 더 (기사 그림 동그라미 + 한 줄씩, 누르면 그 기사로) */
+function Recap({ lines, onPress }: { lines: RecapLine[]; onPress: (id: number) => void }) {
+  return (
+    <LinearGradient colors={['#e7ebfd', '#f6effc']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.recap}>
+      <Text style={styles.recapTitle}>오늘 흐름, 한 번 더</Text>
+      <View style={styles.recapList}>
+        {lines.map((l, i) => (
+          <Pressable key={l.id} onPress={() => onPress(l.id)} style={styles.recapRow} accessibilityRole="button">
+            <View style={styles.recapArt}>
+              {l.art ? <Image source={l.art} style={styles.recapImg} contentFit="cover" /> : <View style={[styles.recapImg, styles.recapBlank]} />}
+              <View style={styles.recapNo}>
+                <Text style={styles.recapNoText}>{i + 1}</Text>
+              </View>
+            </View>
+            <View style={styles.recapBox}>
+              <Text style={styles.recapLine} lineBreakStrategyIOS="hangul-word">
+                {keepAll(l.line)}
+              </Text>
+            </View>
+          </Pressable>
+        ))}
+      </View>
+    </LinearGradient>
+  );
+}
+
 function Near({ label, issue }: { label: string; issue: NearIssue }) {
   if (!issue) return <View style={styles.flex} />;
   const open = () => openIssue(issue);
@@ -215,6 +264,47 @@ const styles = StyleSheet.create({
   chipSection: { fontFamily: Fonts.semibold, fontSize: 11, lineHeight: 14 },
   chipLabel: { fontFamily: Fonts.semibold, fontSize: 13, lineHeight: 18 },
   stories: { paddingTop: Spacing.five, gap: 44 },
+  bridge: { alignItems: 'center', paddingHorizontal: Spacing.three, marginTop: 28 },
+  bridgeLine: { width: 2, height: 24, borderRadius: 1, backgroundColor: '#a3baf6' },
+  bridgePill: { marginTop: 6, borderRadius: 999, backgroundColor: '#2b3a7a', paddingHorizontal: 16, paddingVertical: 8 },
+  bridgeLabel: { fontFamily: Fonts.bold, fontSize: 15, lineHeight: 19, color: '#ffffff', textAlign: 'center' },
+  bridgeText: { marginTop: 12, marginBottom: 12, maxWidth: 480, fontFamily: Fonts.regular, fontSize: 15, lineHeight: 26, color: '#4a5280', textAlign: 'center' },
+  bridgeArrow: { marginTop: -4, fontFamily: Fonts.bold, fontSize: 16, lineHeight: 18, color: '#a3baf6' },
+  recap: { borderRadius: 24, paddingHorizontal: Spacing.four, paddingVertical: Spacing.five },
+  recapTitle: { fontFamily: Fonts.bold, fontSize: 21, lineHeight: 27, color: '#27325f' },
+  recapList: { marginTop: Spacing.three, gap: 12 },
+  recapRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  recapArt: { width: 48, height: 48 },
+  recapImg: { width: 48, height: 48, borderRadius: 24, borderWidth: 3, borderColor: '#ffffff' },
+  recapBlank: { backgroundColor: '#ffffff' },
+  recapNo: {
+    position: 'absolute',
+    right: -4,
+    bottom: -4,
+    minWidth: 20,
+    height: 20,
+    borderRadius: 10,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#f7a14a',
+    borderWidth: 2,
+    borderColor: '#ffffff',
+  },
+  recapNoText: { fontFamily: Fonts.bold, fontSize: 11, lineHeight: 13, color: '#27325f' },
+  recapBox: {
+    flex: 1,
+    borderRadius: 16,
+    backgroundColor: '#ffffff',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    shadowColor: '#2b3a7a',
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
+  },
+  recapLine: { fontFamily: Fonts.semibold, fontSize: 14.5, lineHeight: 20, color: '#27325f' },
   webButton: { height: 52, borderRadius: 14, backgroundColor: P.primary, alignItems: 'center', justifyContent: 'center' },
   webButtonText: { fontFamily: Fonts.semibold, fontSize: 15, color: P.onPrimary },
   around: { marginTop: Spacing.six, flexDirection: 'row', gap: Spacing.three },

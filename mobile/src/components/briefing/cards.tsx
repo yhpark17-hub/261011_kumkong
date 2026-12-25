@@ -1,10 +1,10 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View, type TextStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
-import type { AppPic, AppSlide, AppText, DeckTheme } from '@/api/briefing';
+import type { AppBadge, AppPic, AppSlide, AppText, DeckTheme } from '@/api/briefing';
 import { Colors, Fonts } from '@/constants/theme';
 import { keepAll } from '@/lib/keep-all';
 
@@ -85,13 +85,91 @@ const panelRatio = (compact: boolean) => (compact ? 5 / 2.3 : 5 / 3);
 /** 그날 그린 그림이거나 그림이 없는 장(그림 이야기 아침판) — 이름표를 그림 위가 아니라 글 위에 붙여요 (사이트 StoryLetter와 같게) */
 const kickerInText = (pic: AppPic | null) => !pic || pic.art === true;
 
-/** 그림 칸 — 예전 그림은 분야 색 바탕 위에 이름표와 함께, 그날 그림은 칸을 꽉 채워서, 그림이 없는 장은 칸 없이 */
-function PicPanel({ pic, theme, kicker, ratio }: { pic: AppPic | null; theme: DeckTheme; kicker: string; ratio: number }) {
+/** 그림 위 표시 하나 (사이트 StoryLetter Badge) — 국기·지수 시세·기관 로고·짧은 메모 */
+function Badge({ b }: { b: AppBadge }) {
+  switch (b.kind) {
+    case 'flag':
+      return (
+        <View style={[styles.badge, styles.badgeLight]}>
+          <View style={styles.flag}>
+            <SvgXml xml={b.svg} width={15 * b.aspect} height={15} />
+          </View>
+          <Text style={styles.badgeText}>{b.label}</Text>
+        </View>
+      );
+    case 'ticker':
+      // 우리 시세판처럼 오름은 빨강·내림은 파랑
+      return (
+        <View style={[styles.badge, styles.badgeDark]}>
+          <Text style={[styles.badgeText, styles.badgeOnDark]}>{b.label}</Text>
+          <Text style={[styles.badgeText, { color: b.up ? '#ff9db0' : '#9db8ff' }]}>
+            {b.up ? '▲' : '▼'} {b.value}
+          </Text>
+        </View>
+      );
+    case 'logo':
+      return (
+        <View style={[styles.badge, styles.badgeLight]}>
+          {b.mark ? <Image source={b.url} style={styles.markLogo} contentFit="contain" /> : <WordLogo url={b.url} />}
+          {b.label ? <Text style={styles.badgeText}>{b.label}</Text> : null}
+        </View>
+      );
+    case 'logos':
+      return (
+        <View style={[styles.badge, styles.badgeLight]}>
+          <View style={styles.logoStack}>
+            {b.urls.map((u, i) => (
+              <Image key={u} source={u} style={[styles.stackLogo, i > 0 && styles.stackOverlap]} contentFit="contain" />
+            ))}
+          </View>
+          <Text style={styles.badgeText}>{b.label}</Text>
+        </View>
+      );
+    case 'note':
+      return (
+        <View style={[styles.badge, styles.badgeLight]}>
+          <View style={styles.noteDot} />
+          <Text style={styles.badgeText}>{b.label}</Text>
+        </View>
+      );
+  }
+}
+
+/** 글자 로고 — 원래 비율대로 낮고 길게 (최대 96) */
+function WordLogo({ url }: { url: string }) {
+  const [aspect, setAspect] = useState(3);
+  return (
+    <Image
+      source={url}
+      style={{ height: 14, width: Math.min(96, 14 * aspect) }}
+      contentFit="contain"
+      onLoad={(e) => {
+        if (e.source.width && e.source.height) setAspect(e.source.width / e.source.height);
+      }}
+    />
+  );
+}
+
+/** 그림 아래 오른편에 붙는 표시 줄 */
+function Badges({ badges }: { badges?: AppBadge[] }) {
+  if (!badges?.length) return null;
+  return (
+    <View style={styles.badges} pointerEvents="none">
+      {badges.map((b, i) => (
+        <Badge key={i} b={b} />
+      ))}
+    </View>
+  );
+}
+
+/** 그림 칸 — 예전 그림은 분야 색 바탕 위에 이름표와 함께, 그날 그림은 칸을 꽉 채워서(표시와 함께), 그림이 없는 장은 칸 없이 */
+function PicPanel({ pic, theme, kicker, ratio, badges }: { pic: AppPic | null; theme: DeckTheme; kicker: string; ratio: number; badges?: AppBadge[] }) {
   if (!pic) return null;
   if (pic.art)
     return (
       <View style={[styles.panel, styles.artPanel, { aspectRatio: ratio }]}>
         <Pic pic={pic} />
+        <Badges badges={badges} />
       </View>
     );
   return (
@@ -136,7 +214,7 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
     case 'text':
       return (
         <Shell>
-          <PicPanel pic={s.pic} theme={theme} kicker={s.kind === 'background' ? '알고 가기' : '쉽게 말하면'} ratio={artRatio(s.pic, s.compact)} />
+          <PicPanel pic={s.pic} theme={theme} kicker={s.kind === 'background' ? '알고 가기' : '쉽게 말하면'} ratio={artRatio(s.pic, s.compact)} badges={s.badges} />
           <Caption>
             <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
               {s.kind === 'background' ? '알고 가기' : '쉽게 말하면'}
@@ -149,7 +227,7 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
     case 'stat':
       return (
         <Shell>
-          <PicPanel pic={s.pic} theme={theme} kicker="숫자로 보기" ratio={artRatio(s.pic, s.compact)} />
+          <PicPanel pic={s.pic} theme={theme} kicker="숫자로 보기" ratio={artRatio(s.pic, s.compact)} badges={s.badges} />
           <Caption>
             <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
               숫자로 보기
@@ -220,7 +298,7 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
     case 'term':
       return (
         <Shell>
-          <PicPanel pic={s.pic} theme={theme} kicker="용어 풀이" ratio={artRatio(s.pic, s.compact)} />
+          <PicPanel pic={s.pic} theme={theme} kicker="용어 풀이" ratio={artRatio(s.pic, s.compact)} badges={s.badges} />
           <Caption>
             <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
               용어 풀이
@@ -237,7 +315,7 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
       if (kickerInText(s.pic))
         return (
           <Shell>
-            <PicPanel pic={s.pic} theme={theme} kicker="한마디" ratio={5 / 3} />
+            <PicPanel pic={s.pic} theme={theme} kicker="한마디" ratio={5 / 3} badges={s.badges} />
             <Caption>
               <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
                 한마디
@@ -346,6 +424,7 @@ function Cover({ s, theme, sectionLabel }: { s: Extract<AppSlide, { kind: 'cover
         <View style={styles.sectionPill}>
           <Text style={styles.sectionPillText}>{sectionLabel}</Text>
         </View>
+        <Badges badges={s.badges} />
         {s.org && (
           <View style={styles.orgPill}>
             {s.org.logo ? <Image source={s.org.logo} style={styles.orgLogo} contentFit="contain" /> : null}
@@ -460,6 +539,32 @@ const styles = StyleSheet.create({
   },
   inlineKicker: { position: 'relative', top: 0, left: 0, alignSelf: 'flex-start' },
   textKicker: { marginBottom: 10 },
+  badges: { position: 'absolute', right: 10, bottom: 10, left: 10, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 6 },
+  badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderRadius: 999,
+    borderWidth: 2,
+    borderColor: '#ffffff',
+    paddingVertical: 3,
+    paddingHorizontal: 9,
+    shadowColor: '#2b3a7a',
+    shadowOpacity: 0.35,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  },
+  badgeLight: { backgroundColor: '#ffffff' },
+  badgeDark: { backgroundColor: '#27325f' },
+  badgeText: { fontFamily: Fonts.bold, fontSize: 12, lineHeight: 16, color: '#27325f' },
+  badgeOnDark: { color: '#ffffff', letterSpacing: 0.5 },
+  flag: { borderRadius: 2, overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(0,0,0,0.12)' },
+  markLogo: { width: 20, height: 20 },
+  logoStack: { flexDirection: 'row' },
+  stackLogo: { width: 22, height: 22, borderRadius: 11, backgroundColor: '#ffffff', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(43,58,122,0.15)' },
+  stackOverlap: { marginLeft: -6 },
+  noteDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#f7a14a' },
   artPanel: { backgroundColor: '#e7ebfd' },
   quoteName: { marginTop: 6, fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 20, color: P.inkMute },
   kickerText: { fontFamily: Fonts.bold, fontSize: 12, lineHeight: 16 },
