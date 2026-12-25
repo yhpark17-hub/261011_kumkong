@@ -235,6 +235,21 @@ export function message(to: string, title: string, body: string, path: string): 
   return { to, title, body: body.length > 160 ? `${body.slice(0, 157)}…` : body, data: { path }, sound: "default", channelId: "alerts", priority: "high" };
 }
 
+/**
+ * 여러 건을 한 알림에 — 한 줄에 하나씩, 앞에서 SHOW_LINES 건만, 나머지는 "외 N건".
+ * (아이폰 잠금 화면은 본문을 네 줄쯤 보여 줘요. 줄을 ' · '로 잇기만 하면 말줄임으로 잘려 지저분해요)
+ */
+const SHOW_LINES = 3;
+function lines(items: string[]): string {
+  if (items.length <= SHOW_LINES + 1) return items.join("\n");
+  return [...items.slice(0, SHOW_LINES), `외 ${items.length - SHOW_LINES}건`].join("\n");
+}
+
+/** 이름만 늘어놓을 때 — 넷까지는 다, 더 많으면 앞의 셋 + "외 N곳" */
+function names(items: string[]): string {
+  return items.length <= SHOW_LINES + 1 ? items.join(" · ") : `${items.slice(0, SHOW_LINES).join(" · ")} 외 ${items.length - SHOW_LINES}곳`;
+}
+
 const WHEN: Record<AlertKind, string> = { d1: "내일", d0: "오늘" };
 /** 서류 마감은 이름에 '마감'이 있으니 시각만 "17:00까지" */
 const timeText = (e: DueEvent) => (e.time ? (e.type === "doc" ? `${e.time}까지` : e.time) : "");
@@ -246,7 +261,7 @@ export function composeSchedule(token: string, kind: AlertKind, events: DueEvent
   }
   // 여러 건이면 한 번에 — 마감 먼저
   const sorted = [...events].sort((a, b) => EVENT_META[a.type].order - EVENT_META[b.type].order);
-  const body = sorted.map((e) => [e.shortName, e.label, timeText(e)].filter(Boolean).join(" ")).join(" · ");
+  const body = lines(sorted.map((e) => [`${e.shortName} ${e.label}`, timeText(e)].filter(Boolean).join(" · ")));
   return message(token, `${WHEN[kind]} 채용 일정 ${events.length}건`, body, "/calendar");
 }
 
@@ -256,7 +271,10 @@ export function composePostings(token: string, posts: OpenPosting[]): PushMessag
     const [p] = posts;
     return message(token, `새 공고 · ${p.name}`, [p.title, until(p) && `서류 마감 ${until(p)}`].filter(Boolean).join(" · "), `/company/${p.companyId}`);
   }
-  return message(token, `새 공고 ${posts.length}건`, posts.map((p) => (until(p) ? `${p.shortName} ~${until(p)}` : p.shortName)).join(" · "), "/");
+  // 마감이 가까운 공고부터, 줄마다 "기관 · 12.28 (월) 마감" (시각은 한 건일 때만)
+  const sorted = [...posts].sort((a, b) => (a.docDate ?? "9999").localeCompare(b.docDate ?? "9999"));
+  const body = lines(sorted.map((p) => (p.docDate ? `${p.shortName} · ${formatShort(p.docDate)} 마감` : p.shortName)));
+  return message(token, `새 공고 ${posts.length}건`, body, "/");
 }
 
 /** 오늘 치른 필기 하나 — 후기를 남겨 달라고 알려요 */
@@ -274,7 +292,7 @@ export function composeReviewAsk(token: string, exams: ExamToday[]): PushMessage
     const [e] = exams;
     return message(token, `오늘 ${e.name} 필기 보셨나요?`, `${e.label} 후기를 남겨 주세요. 난이도와 출제 유형을 모아 함께 보여 드려요`, `/reviews/${e.examId}`);
   }
-  return message(token, `오늘 필기 ${exams.length}곳 — 보셨다면 후기를 남겨 주세요`, exams.map((e) => e.shortName).join(" · "), "/reviews");
+  return message(token, `오늘 필기 ${exams.length}곳 — 보셨다면 후기를 남겨 주세요`, names(exams.map((e) => e.shortName)), "/reviews");
 }
 
 /* ------------------------------------------------------------------ */
