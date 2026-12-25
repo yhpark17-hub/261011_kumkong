@@ -18,25 +18,26 @@ const Y = "https://";
  * - recruiter: *.recruiter.co.kr — 사이트맵의 공고 번호
  * - egic / kscfc: 화면이 목록을 따로 불러오는 곳
  * weak: 채용이 없을 때 빈 화면만 보여 주는 곳 — 읽기는 하되, 새 공고를 놓칠 수 있어 루틴도 매일 함께 봐요
- * @type {{ id: string, url: string, kind: "page" | "recruiter" | "egic" | "kscfc", weak?: boolean }[]}
+ * blocked: 클라우드 서버의 접속을 받지 않는 곳(2026-12-25 확인: 연결 시간 초과·끊김, kscfc 는 인증서 문제). 서버는 읽지 않고 루틴이 매일 직접 봐요 — 우회하지 않아요
+ * @type {{ id: string, url: string, kind: "page" | "recruiter" | "egic" | "kscfc", weak?: boolean, blocked?: boolean }[]}
  */
-export const BOARDS = [
+const ALL = [
   // 공제회·공제조합
   { id: "efc", kind: "egic", url: `${Y}www.egic.co.kr/web/wcp/WCPRE01M01.html` },
-  { id: "kscfc", kind: "kscfc", url: `${Y}www.kfinco.co.kr/corp/recruit/list` },
+  { id: "kscfc", kind: "kscfc", blocked: true, url: `${Y}www.kfinco.co.kr/corp/recruit/list` },
   { id: "kmbc", kind: "page", weak: true, url: `${Y}seolbi.career.greetinghr.com` },
-  { id: "poba", kind: "page", weak: true, url: `${Y}poba.saramin.co.kr` },
-  { id: "haewoon", kind: "page", weak: true, url: `${Y}theksa.saramin.co.kr` },
+  { id: "poba", kind: "page", blocked: true, url: `${Y}poba.saramin.co.kr` },
+  { id: "haewoon", kind: "page", blocked: true, url: `${Y}theksa.saramin.co.kr` },
   // 협동조합·협회·유관기관
   { id: "cu", kind: "page", url: `${Y}www.cu.co.kr/cu/na/ntt/selectNttList.do?mi=100072&bbsId=1012` },
   { id: "cu", kind: "page", url: `${Y}www.cu.co.kr/cu/na/ntt/selectNttList.do?mi=100074&bbsId=1070` },
   { id: "kfcc", kind: "page", url: `${Y}www.kfcc.co.kr/recruit/rec0095.do` },
-  { id: "nfcf", kind: "page", url: `${Y}www.nfcf.or.kr/forest/user.tdf?a=user.board.BoardApp&c=2001&board_id=GPB_RECRUIT&mc=KOR_RCT_NTC` },
-  { id: "crefia", kind: "page", url: `${Y}www.crefia.or.kr/portal/news/recruit/recruitGuide.xx` },
-  { id: "fsb", kind: "page", weak: true, url: `${Y}fsb.saramin.co.kr` },
-  { id: "krx", kind: "page", weak: true, url: `${Y}krx.saramin.co.kr` },
-  { id: "ksd", kind: "page", url: `${Y}ksd.saramin.co.kr` },
-  { id: "koscom", kind: "page", url: `${Y}koscom.applyin.co.kr` },
+  { id: "nfcf", kind: "page", blocked: true, url: `${Y}www.nfcf.or.kr/forest/user.tdf?a=user.board.BoardApp&c=2001&board_id=GPB_RECRUIT&mc=KOR_RCT_NTC` },
+  { id: "crefia", kind: "page", blocked: true, url: `${Y}www.crefia.or.kr/portal/news/recruit/recruitGuide.xx` },
+  { id: "fsb", kind: "page", blocked: true, url: `${Y}fsb.saramin.co.kr` },
+  { id: "krx", kind: "page", blocked: true, url: `${Y}krx.saramin.co.kr` },
+  { id: "ksd", kind: "page", blocked: true, url: `${Y}ksd.saramin.co.kr` },
+  { id: "koscom", kind: "page", blocked: true, url: `${Y}koscom.applyin.co.kr` },
   // 중앙은행·감독기구
   { id: "bok", kind: "page", url: `${Y}apply.bok.or.kr` },
   { id: "fss", kind: "page", url: `${Y}www.fss.or.kr/emp/main/main.do?menuNo=800000` },
@@ -49,18 +50,21 @@ export const BOARDS = [
   { id: "shcap", kind: "recruiter", url: `${Y}shcap.recruiter.co.kr` },
   { id: "sgi", kind: "recruiter", url: `${Y}sgic.recruiter.co.kr` },
   { id: "koreanre", kind: "recruiter", url: `${Y}koreanre.recruiter.co.kr` },
-  { id: "kjbank", kind: "page", url: `${Y}kjbank.saramin.co.kr` },
-  { id: "nhcap", kind: "page", url: `${Y}nhcapital.saramin.co.kr` },
-  { id: "ksfc", kind: "page", url: `${Y}ksfc.saramin.co.kr` },
-  { id: "kdbcap", kind: "page", url: `${Y}www.kdbc.co.kr/recruitPublic` },
+  { id: "kjbank", kind: "page", blocked: true, url: `${Y}kjbank.saramin.co.kr` },
+  { id: "nhcap", kind: "page", blocked: true, url: `${Y}nhcapital.saramin.co.kr` },
+  { id: "ksfc", kind: "page", blocked: true, url: `${Y}ksfc.saramin.co.kr` },
+  { id: "kdbcap", kind: "page", blocked: true, url: `${Y}www.kdbc.co.kr/recruitPublic` },
   { id: "kbcap", kind: "page", url: `${Y}jrs.jobkorea.co.kr/kbcapital` },
   // 지방공기업·출연기관
   { id: "ish", kind: "page", url: `${Y}www.i-sh.co.kr/main/lay2/program/S1T542C544/www/brd/m_259/list.do?multi_itm_seq=128` },
   { id: "seoulenergy", kind: "page", url: `${Y}www.i-se.co.kr/intro82` },
   { id: "swr", kind: "page", url: `${Y}www.swr.or.kr/cpage/board/job.do?menu_cd=C0003&srch_input1=00002` },
   { id: "gijang", kind: "page", url: `${Y}www.gijangcmc.or.kr/cmc/06_notice/notice_03.asp?id=che` },
-  { id: "klid", kind: "page", url: `${Y}www.klid.or.kr/open/bbs.do?PID=hreAnc` },
+  { id: "klid", kind: "page", blocked: true, url: `${Y}www.klid.or.kr/open/bbs.do?PID=hreAnc` },
 ];
+
+/** 서버가 매시간 읽는 게시판 */
+export const BOARDS = ALL.filter((b) => !b.blocked);
 
 const WATCHED = new Set(BOARDS.filter((b) => !b.weak).map((b) => b.id));
 /** 게시판 감시만으로 새 공고를 알 수 있는 기관 */

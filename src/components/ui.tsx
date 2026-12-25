@@ -1,4 +1,3 @@
-import Image from "next/image";
 import MARK from "@/lib/logo-mark.json";
 import { BLIND_META, CATEGORY_META, EVENT_META, avatarTone } from "@/lib/meta";
 import type { Blind, Category, Company, EventType } from "@/lib/types";
@@ -81,8 +80,9 @@ export function CompanyAvatar({
         )}
         aria-hidden
       >
-        {/* 이미 128px 로 줄여 둔 작은 파일이라 이미지 변환을 거치지 않아요 — 변환을 처음 할 때 1초쯤 빈 칸으로 보였어요 */}
-        <Image src={company.logo} alt="" width={px} height={px} unoptimized className="h-full w-full object-contain" />
+        {/* 작은 파일을 고정된 주소로 그대로 써요. next/image 는 배포할 때마다 주소(?dpl=)를 바꿔서, 브라우저에 담아 둔 로고를 매번 새로 받느라 빈 칸이 보였어요 */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={company.logo} alt="" width={px} height={px} loading={size === "lg" ? "eager" : "lazy"} decoding="async" className="h-full w-full object-contain" />
       </span>
     );
   }
