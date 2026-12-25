@@ -43,6 +43,13 @@ const RUN = "board:last-run";
 
 export const boardLastRun = () => readKv<BoardRun>(RUN);
 
+/** "fetch failed" 만으로는 알 수 없어서 속 원인(차단·인증서·시간 초과)까지 */
+function reason(e: unknown): string {
+  if (!(e instanceof Error)) return String(e).slice(0, 120);
+  const cause = e.cause as { code?: string; message?: string } | undefined;
+  return [e.message, cause?.code ?? cause?.message].filter(Boolean).join(" · ").slice(0, 120);
+}
+
 const nameOf = (id: string) => COMPANIES.find((c) => c.id === id)?.name ?? id;
 
 /** 아직 아무도 안 본 단서 — 루틴이 그 기관을 점검했거나 2주가 지나면 빠져요 */
@@ -55,10 +62,11 @@ export async function boardLeads(): Promise<BoardLead[]> {
 /** 잡알리오에 나오지 않는 기관 */
 const offAlio = (c: Company) => c.alioListed === false || (c.alioListed == null && c.category !== "finance" && c.category !== "public");
 
-/** 서버가 대신 봐 줄 수 없는 기관 — 루틴이 매일 채용 게시판을 직접 봐야 해요. 오래전에 본 곳부터 */
+/** 서버가 대신 봐 줄 수 없는 기관(마지막에 읽지 못한 게시판 포함) — 루틴이 매일 채용 게시판을 직접 봐야 해요. 오래전에 본 곳부터 */
 export async function manualBoards(): Promise<{ companyId: string; name: string; url: string | null; lastChecked: string | null }[]> {
-  const history = await checkHistory();
-  return COMPANIES.filter((c) => offAlio(c) && !isWatched(c.id))
+  const [history, last] = await Promise.all([checkHistory(), boardLastRun()]);
+  const failed = new Set(last?.failed.map((f) => f.companyId));
+  return COMPANIES.filter((c) => offAlio(c) && (!isWatched(c.id) || failed.has(c.id)))
     .map((c) => ({ companyId: c.id, name: c.name, url: c.recruitUrl ?? c.homepage ?? null, lastChecked: history[c.id] ?? null }))
     .sort((a, b) => (a.lastChecked ?? "").localeCompare(b.lastChecked ?? "") || a.name.localeCompare(b.name, "ko"));
 }
@@ -85,7 +93,7 @@ async function scan(run: BoardRun, dry: boolean) {
     try {
       return { b, known, first: !(b.url in seen), items: await readBoard(b, (k: string) => known.has(k)) };
     } catch (e) {
-      run.failed.push({ companyId: b.id, url: b.url, error: (e instanceof Error ? e.message : String(e)).slice(0, 120) });
+      run.failed.push({ companyId: b.id, url: b.url, error: reason(e) });
       return null;
     }
   });
