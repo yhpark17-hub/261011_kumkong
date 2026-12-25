@@ -55,7 +55,7 @@ export function Rich({ text, style }: { text: AppText; style: TextStyle | TextSt
           keepAll(p)
         ) : (
           <Text key={i} style={{ fontSize: size * 0.88, fontFamily: Fonts.medium, color: P.inkMute }}>
-            ({p.gloss})
+            ({keepAll(p.gloss)})
           </Text>
         ),
       )}
@@ -366,7 +366,9 @@ export function Slide({ s, theme, sectionLabel, fit, width }: { s: AppSlide; the
       return (
         <PicCard pic={s.pic} theme={theme} kicker="용어 풀이" ratio={artRatio(s.pic, s.compact)} width={width} badges={s.badges}>
           <View style={[styles.termPill, { backgroundColor: s.pic ? theme.panel : '#ffffff' }]}>
-            <Text style={[zoom(styles.termText, fit), { color: theme.deep }]}>{s.term}</Text>
+            <Text style={[zoom(styles.termText, fit), { color: theme.deep }]} lineBreakStrategyIOS="hangul-word">
+              {keepAll(s.term)}
+            </Text>
           </View>
           <Rich text={s.text} style={[zoom(styles.body, fit), styles.gapTop]} />
         </PicCard>
@@ -377,7 +379,9 @@ export function Slide({ s, theme, sectionLabel, fit, width }: { s: AppSlide; the
         return (
           <PicCard pic={s.pic} theme={theme} kicker="한마디" ratio={5 / 3} width={width} badges={s.badges}>
             <Head fit={fit}>{`“${s.text}”`}</Head>
-            <Text style={zoom(styles.quoteName, fit)}>{s.name}</Text>
+            <Text style={zoom(styles.quoteName, fit)} lineBreakStrategyIOS="hangul-word">
+              {keepAll(s.name)}
+            </Text>
             {s.note.length > 0 && <Rich text={s.note} style={zoom(styles.body, fit)} />}
           </PicCard>
         );

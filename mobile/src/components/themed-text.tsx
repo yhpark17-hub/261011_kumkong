@@ -1,3 +1,4 @@
+import { Children, type ReactNode } from 'react';
 import { StyleSheet, Text, type TextProps } from 'react-native';
 
 import { Fonts, ThemeColor } from '@/constants/theme';
@@ -11,14 +12,21 @@ export type ThemedTextProps = TextProps & {
 
 const MUTED = new Set(['small', 'caption']);
 
+/** 글과 숫자로만 된 내용({n}건 같은)은 이어 붙여서, 요소가 섞인 내용은 글 조각마다 */
+function keepWords(children: ReactNode): ReactNode {
+  const parts = Children.toArray(children);
+  if (parts.every((p) => typeof p === 'string' || typeof p === 'number')) return keepAll(parts.join(''));
+  return Children.map(children, (p) => (typeof p === 'string' ? keepAll(p) : p));
+}
+
 export function ThemedText({ style, type = 'default', themeColor, children, ...rest }: ThemedTextProps) {
   const theme = useTheme();
   const color = theme[themeColor ?? (MUTED.has(type) ? 'inkMute' : 'ink')];
 
-  // 한글은 낱말 단위로 줄바꿈 (사이트 word-break: keep-all)
+  // 낱말 단위로 줄바꿈 (사이트 word-break: keep-all)
   return (
     <Text style={[{ color }, styles[type], style]} lineBreakStrategyIOS="hangul-word" {...rest}>
-      {typeof children === 'string' ? keepAll(children) : children}
+      {keepWords(children)}
     </Text>
   );
 }

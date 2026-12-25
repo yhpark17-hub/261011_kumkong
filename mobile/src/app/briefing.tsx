@@ -92,7 +92,11 @@ export default function BriefingScreen() {
             <Text style={styles.issueTitle} lineBreakStrategyIOS="hangul-word">
               {keepAll(data.issue.title)}
             </Text>
-            {data.issue.edition === 'noon' && data.issue.lede ? <Text style={styles.lede}>{keepAll(data.issue.lede)}</Text> : null}
+            {data.issue.edition === 'noon' && data.issue.lede ? (
+              <Text style={styles.lede} lineBreakStrategyIOS="hangul-word">
+                {keepAll(data.issue.lede)}
+              </Text>
+            ) : null}
           </View>
 
           {stories.length > 0 && (
@@ -234,8 +238,8 @@ function Near({ label, issue }: { label: string; issue: NearIssue }) {
       <Text style={styles.nearLabel}>
         {label} · {formatShort(issue.date)}
       </Text>
-      <Text numberOfLines={2} style={styles.nearTitle}>
-        {issue.title}
+      <Text numberOfLines={2} style={styles.nearTitle} lineBreakStrategyIOS="hangul-word">
+        {keepAll(issue.title)}
       </Text>
     </Pressable>
   );
