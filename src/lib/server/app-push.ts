@@ -6,15 +6,15 @@ import { CATEGORY_ORDER, EVENT_META } from "../meta";
 import { eventLabel } from "../schedule";
 import type { Category, EventType, ScheduleEvent } from "../types";
 import { issuesOn } from "./briefing";
-import { STATUS, db } from "./db";
+import { db } from "./db";
 import { listArticles } from "./magazine";
-import { getExam } from "./reviews";
+import { listExams } from "./reviews";
 
 /**
  * 금콩 앱 알림 (Vercel 크론, vercel.json) — 기기마다 고른 것만, 고른 기관만 보내요.
  * - d1·d0: 전형 일정 전날 오전 9시·당일 오전 8시
  * - new: 새 공고 · 그날 브리핑 · 매거진 새 글 (오전 7시부터 두 시간마다 — 새로 올라온 것만)
- * - reviews: 하루 동안 올라온 필기 후기 묶음 (저녁 8시)
+ * - reviews: 필기 당일 오후 3시 — "오늘 필기 보셨나요? 후기를 남겨 주세요"
  * 계정 없이 기기 푸시 토큰 + 관심 기관 목록 + 알림 설정만 받아요. 보내기는 Expo 푸시 서비스(iOS APNs·Android FCM을 대신 보내 줌).
  */
 
@@ -259,23 +259,22 @@ export function composePostings(token: string, posts: OpenPosting[]): PushMessag
   return message(token, `새 공고 ${posts.length}건`, posts.map((p) => (until(p) ? `${p.shortName} ~${until(p)}` : p.shortName)).join(" · "), "/");
 }
 
-export interface NewReviews {
+/** 오늘 치른 필기 하나 — 후기를 남겨 달라고 알려요 */
+export interface ExamToday {
   key: string;
   examId: string;
   companyId: string;
   name: string;
   shortName: string;
   label: string;
-  n: number;
 }
 
-export function composeReviews(token: string, exams: NewReviews[]): PushMessage {
+export function composeReviewAsk(token: string, exams: ExamToday[]): PushMessage {
   if (exams.length === 1) {
     const [e] = exams;
-    return message(token, `${e.name} 필기 후기 ${e.n}건이 새로 올라왔어요`, `${e.label} · 후기를 남기면 과목별 난이도까지 볼 수 있어요`, `/reviews/${e.examId}`);
+    return message(token, `오늘 ${e.name} 필기 보셨나요?`, `${e.label} 후기를 남겨 주세요. 난이도와 출제 유형을 모아 함께 보여 드려요`, `/reviews/${e.examId}`);
   }
-  const total = exams.reduce((s, e) => s + e.n, 0);
-  return message(token, `필기 후기 ${total}건이 새로 올라왔어요`, exams.map((e) => `${e.shortName} ${e.n}건`).join(" · "), "/reviews");
+  return message(token, `오늘 필기 ${exams.length}곳 — 보셨다면 후기를 남겨 주세요`, exams.map((e) => e.shortName).join(" · "), "/reviews");
 }
 
 /* ------------------------------------------------------------------ */
@@ -449,29 +448,29 @@ async function runNew(today: string, dry: boolean): Promise<AlertRun> {
   return run;
 }
 
-/** 필기 후기 — 지난 하루 동안 새로 올라온 후기를 시험별로 모아 한 번에 */
+/**
+ * 필기 후기 — 오늘 필기가 있는 기관을 고른 기기에 오후 3시쯤 "후기를 남겨 주세요".
+ * 공고로 확인된 시험만 (예상 일정은 날짜가 틀릴 수 있어요). 같은 기관 같은 날 회차가 둘이어도 한 번만.
+ */
 async function runReviews(today: string, dry: boolean): Promise<AlertRun> {
   const run = newRun("reviews");
-  const client = await db();
-  const res = await client.execute({
-    sql: "SELECT exam_id, COUNT(*) AS n FROM exam_reviews WHERE status = ? AND created_at >= ? GROUP BY exam_id ORDER BY n DESC",
-    args: [STATUS.visible, Date.now() - 86_400_000],
-  });
-  const exams = res.rows.flatMap((r): NewReviews[] => {
-    const e = getExam(String(r.exam_id));
-    return e ? [{ key: `reviews:${today}:${e.id}`, examId: e.id, companyId: e.companyId, name: e.companyName, shortName: e.shortName, label: e.label, n: Number(r.n) }] : [];
+  const seen = new Set<string>();
+  const exams = listExams().flatMap((e): ExamToday[] => {
+    if (e.date !== today || e.expected || seen.has(e.id)) return [];
+    seen.add(e.id);
+    return [{ key: `review-ask:${e.id}`, examId: e.id, companyId: e.companyId, name: e.companyName, shortName: e.shortName, label: e.label }];
   });
   run.due = exams.length;
   if (!exams.length) return run;
 
-  const plans: Plan<NewReviews>[] = [];
+  const plans: Plan<ExamToday>[] = [];
   for (const d of await loadDevices()) {
     const p = d.prefs.reviews;
     const items = p.on ? exams.filter((e) => wants(p.who, d.favorites, e.companyId)) : [];
     if (items.length) plans.push({ token: d.token, items });
   }
   if (dry) run.devices = plans.length;
-  else await deliver(run, plans, composeReviews);
+  else await deliver(run, plans, composeReviewAsk);
   return run;
 }
 

@@ -11,6 +11,6 @@
     { "path": "/api/app/v1/cron/alerts/new", "schedule": "0 8 * * *" },
     { "path": "/api/app/v1/cron/alerts/new", "schedule": "0 10 * * *" },
     { "path": "/api/app/v1/cron/alerts/new", "schedule": "0 12 * * *" },
-    { "path": "/api/app/v1/cron/alerts/reviews", "schedule": "0 11 * * *" }
+    { "path": "/api/app/v1/cron/alerts/reviews", "schedule": "0 6 * * *" }
   ]
 }

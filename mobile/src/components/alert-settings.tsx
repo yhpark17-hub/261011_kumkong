@@ -115,7 +115,7 @@ export function AlertSettings() {
 
           <Topic
             title="필기 후기"
-            desc="하루 동안 올라온 후기를 모아 저녁 8시대에 한 번"
+            desc="필기 당일 오후 3시대에 후기를 남겨 달라고 한 번"
             value={reviews.on}
             onChange={(v) => update({ reviews: { ...reviews, on: v } })}>
             <WhoPicker who={reviews.who} onChange={(who) => update({ reviews: { ...reviews, who } })} />
