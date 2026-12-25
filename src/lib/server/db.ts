@@ -382,8 +382,6 @@ async function migrate(c: Client) {
   }
   await upgradeIssues(c);
   await talkRooms(c);
-  // 2026-12-25 광고 막기를 확인하다가 실제 톡방에 올라간 시험용 한 줄을 삭제 상태로 (다음 배포에서 이 줄을 지움)
-  await c.execute({ sql: "UPDATE exam_talk SET status = 2 WHERE id = 28 AND company_id = 'kepco' AND body = ?", args: ["강남 룸살롱 예약문의"] });
   await seedMagazine(c);
 }
 
