@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { CalendarDays, CalendarRange, ChevronLeft, ChevronRight, List, Plus, RotateCcw, Search, Star } from "lucide-react";
 import { formatDayHeading, type WeekStart, type YearMonth } from "@/lib/date";
-import { CATEGORY_META, CATEGORY_ORDER, EVENT_FILTER_ORDER, EVENT_META, MAJOR_META } from "@/lib/meta";
-import type { Category, EventType, MajorType } from "@/lib/types";
+import { CATEGORY_META, CATEGORY_ORDER, EVENT_META, EVENT_VIEWS, MAJOR_META } from "@/lib/meta";
+import type { Category, MajorType } from "@/lib/types";
 import { PRIMARY_CATEGORIES } from "../CategoryChips";
 import { cn } from "../ui";
-import { ALL_TYPES, DEFAULT_FILTERS, isDefaultFilters, type Filters } from "./filters";
+import { ALL_TYPES, DEFAULT_FILTERS, activeView, isDefaultFilters, type Filters } from "./filters";
 
 /** 달력(월간) · 일간(날짜 띠 + 그날 목록) · 목록 */
 export type View = "month" | "day" | "list";
@@ -139,6 +139,57 @@ export function CalendarHeader({
   );
 }
 
+/**
+ * 일정 고르기 — 전체 · 서류 · 필기 · 면접 · 발표 · 접수 가운데 하나. 누르면 달력에 그 일정만 남아요.
+ * 버튼 색이 달력의 일정 색이라 범례도 겸해요. 휴대폰에서는 두 글자로 줄여 여섯 개가 한눈에 들어와요.
+ */
+function TypeTabs({ filters, onChange }: { filters: Filters; onChange: (f: Filters) => void }) {
+  const current = activeView(filters);
+  const tab = "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border type-button-sm whitespace-nowrap transition-colors max-md:px-0 md:px-4";
+  const idle = "border-hairline-input bg-canvas text-ink-secondary hover:bg-canvas-soft";
+  return (
+    <div role="group" aria-label="일정 고르기">
+      <p className="type-caption text-ink-mute" aria-live="polite">
+        {current ? (
+          <>
+            <b className={cn("font-bold", EVENT_META[current.types[0]].text)}>{current.label}</b> 일정만 보고 있어요
+          </>
+        ) : (
+          "보고 싶은 일정을 누르면 그 일정만 보여요"
+        )}
+      </p>
+      <div className="mt-2 grid grid-cols-6 gap-1.5 md:flex md:flex-wrap md:gap-2">
+        <button type="button" aria-pressed={!current} onClick={() => onChange({ ...filters, types: ALL_TYPES })} className={cn(tab, current ? idle : "border-primary bg-primary text-on-primary")}>
+          전체
+        </button>
+        {EVENT_VIEWS.map((v) => {
+          const on = current?.key === v.key;
+          return (
+            <button
+              key={v.key}
+              type="button"
+              aria-pressed={on}
+              aria-label={`${v.label}만 보기`}
+              onClick={() => onChange({ ...filters, types: on ? ALL_TYPES : v.types })}
+              className={cn(tab, on ? cn(EVENT_META[v.types[0]].border, EVENT_META[v.types[0]].dot, "text-canvas") : idle)}
+            >
+              {!on && (
+                <span className="flex gap-0.5">
+                  {v.types.map((t) => (
+                    <span key={t} className={cn("h-2 w-2 rounded-full max-md:h-1.5 max-md:w-1.5", EVENT_META[t].dot)} />
+                  ))}
+                </span>
+              )}
+              <span className="md:hidden">{v.short}</span>
+              <span className="max-md:hidden">{v.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function FilterBar({
   filters,
   onChange,
@@ -162,16 +213,10 @@ export function FilterBar({
         : [...filters.categories, c],
     });
 
-  const toggleType = (t: EventType) => {
-    const has = filters.types.includes(t);
-    // 모두 켜진 상태에서 하나를 누르면 그 유형만 보기 (빠른 필터)
-    if (filters.types.length === ALL_TYPES.length) return set({ types: [t] });
-    const next = has ? filters.types.filter((x) => x !== t) : [...filters.types, t];
-    set({ types: next.length ? next : ALL_TYPES });
-  };
-
   return (
     <div className="space-y-3">
+      <TypeTabs filters={filters} onChange={onChange} />
+
       {/* 검색 + 조건 */}
       <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
         <label className="relative min-w-[200px] flex-1 md:max-w-xs">
@@ -248,7 +293,7 @@ export function FilterBar({
           aria-pressed={filters.categories.length === 0}
           className={cn("btn btn-sm shrink-0", filters.categories.length === 0 ? "btn-on-dark" : "btn-toggle")}
         >
-          전체
+          모든 기관
         </button>
         {visibleCategories.map((c) => (
           <button
@@ -282,34 +327,21 @@ export function FilterBar({
         )}
       </div>
 
-      {/* 일정 유형 (범례 겸 필터) — pill tag */}
-      <div className="no-scrollbar fade-x -mx-4 flex items-center gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:fade-x-none">
-        {EVENT_FILTER_ORDER.map((t) => {
-          const m = EVENT_META[t];
-          const on = filters.types.includes(t);
-          return (
-            <button
-              key={t}
-              type="button"
-              onClick={() => toggleType(t)}
-              aria-pressed={on}
-              className={cn(
-                "inline-flex min-h-8 shrink-0 items-center gap-2 rounded-full px-3 py-1 type-caption transition-opacity",
-                on ? cn(m.soft, m.text) : "bg-transparent text-ink-mute line-through opacity-60",
-              )}
-            >
-              <span className={cn("h-2 w-2 rounded-full", on ? m.dot : "bg-ink-mute")} />
-              {m.label}
-            </button>
-          );
-        })}
-        <span className="ml-2 inline-flex shrink-0 items-center gap-2 type-micro text-ink-mute">
-          <span className="h-3 w-6 rounded-xs border border-dashed border-ink-mute" />
-          점선 = 예상 일정
+      {/* 달력 읽는 법 */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 type-micro text-ink-mute">
+        {(["interview1", "interview2"] as const).map((t) => (
+          <span key={t} className="inline-flex items-center gap-1.5">
+            <span className={cn("h-2 w-2 rounded-full", EVENT_META[t].dot)} />
+            {EVENT_META[t].label}
+          </span>
+        ))}
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-3 w-5 rounded-xs border border-dashed border-ink-mute" />
+          예상 일정
         </span>
-        <span className="inline-flex shrink-0 items-center gap-2 type-micro text-ink-mute">
-          <span className="h-3 w-6 rounded-xs border border-hairline bg-past" />
-          회색 칸 = 지난 날
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-3 w-5 rounded-xs border border-hairline bg-past" />
+          지난 날
         </span>
       </div>
     </div>

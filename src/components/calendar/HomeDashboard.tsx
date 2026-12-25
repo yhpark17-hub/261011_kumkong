@@ -9,7 +9,7 @@ import { AD_SLOTS } from "@/lib/site";
 import type { Catalog } from "@/lib/types";
 import { AdSlot } from "../ads/AdSlot";
 import { AgendaList, DayModal } from "./AgendaList";
-import { DEFAULT_FILTERS, applyFilters, groupByDay, type Filters } from "./filters";
+import { DEFAULT_FILTERS, activeView, applyFilters, groupByDay, type Filters } from "./filters";
 import { MonthGrid } from "./MonthGrid";
 import { Sidebar } from "./Sidebar";
 import { DayView } from "./DayView";
@@ -107,6 +107,7 @@ export function HomeDashboard({ catalog, afterStatus }: { catalog: Catalog; afte
                   setYmOverride(ymOf(d));
                 }}
                 onOpenCompany={setOpenCompany}
+                only={activeView(filters)?.label}
                 weekStart={weekStart}
               />
             )

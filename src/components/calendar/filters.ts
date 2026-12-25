@@ -1,3 +1,4 @@
+import { EVENT_VIEWS, type EventView } from "@/lib/meta";
 import type { CalendarEvent, Category, EventType, MajorType } from "@/lib/types";
 
 export interface Filters {
@@ -23,6 +24,9 @@ export const DEFAULT_FILTERS: Filters = {
   blindOnly: false,
   hire: "all",
 };
+
+/** 지금 골라 보는 일정 (null = 전체) */
+export const activeView = (f: Filters): EventView | null => EVENT_VIEWS.find((v) => v.types.length === f.types.length && v.types.every((t) => f.types.includes(t))) ?? null;
 
 export function isDefaultFilters(f: Filters): boolean {
   return (

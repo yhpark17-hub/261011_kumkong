@@ -16,6 +16,7 @@ export function DayView({
   byDay,
   onSelect,
   onOpenCompany,
+  only,
   weekStart = 0,
 }: {
   day: string;
@@ -23,6 +24,8 @@ export function DayView({
   byDay: Map<string, CalendarEvent[]>;
   onSelect: (day: string) => void;
   onOpenCompany: (companyId: string) => void;
+  /** 한 종류만 골라 보는 중이면 그 이름 (예: 서류 마감) */
+  only?: string;
   weekStart?: WeekStart;
 }) {
   const start = weekStartOf(day, weekStart);
@@ -80,7 +83,7 @@ export function DayView({
         {events.length ? (
           events.map((ev) => <EventRow key={ev.id} ev={ev} onOpen={onOpenCompany} />)
         ) : (
-          <p className="px-3 pt-1 pb-4 type-body-md text-ink-mute">이 날은 일정이 없어요. 위 날짜 띠에서 점이 있는 날을 골라 보세요.</p>
+          <p className="px-3 pt-1 pb-4 type-body-md text-ink-mute">이 날은 {only && `${only} `}일정이 없어요. 위 날짜 띠에서 점이 있는 날을 골라 보세요.</p>
         )}
       </div>
     </div>

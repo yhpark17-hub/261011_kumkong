@@ -81,7 +81,7 @@ export const EVENT_SEQUENCE: EventType[] = [
   "final",
 ];
 
-/** 필터 바에 노출하는 순서 */
+/** 한 날에 유형 점을 찍는 순서 */
 export const EVENT_FILTER_ORDER: EventType[] = [
   "doc",
   "written",
@@ -89,6 +89,22 @@ export const EVENT_FILTER_ORDER: EventType[] = [
   "interview2",
   "final",
   "posting",
+];
+
+/** 캘린더 '일정 고르기' 버튼 — 하나를 고르면 그 일정만 보여요. 면접은 1차·2차를 함께 (웹·앱 공통) */
+export interface EventView {
+  key: string;
+  label: string;
+  /** 휴대폰에서 여섯 개가 한 줄에 들어가는 두 글자 이름 */
+  short: string;
+  types: EventType[];
+}
+export const EVENT_VIEWS: EventView[] = [
+  { key: "doc", label: "서류 마감", short: "서류", types: ["doc"] },
+  { key: "written", label: "필기시험", short: "필기", types: ["written"] },
+  { key: "interview", label: "면접", short: "면접", types: ["interview1", "interview2"] },
+  { key: "final", label: "최종 발표", short: "발표", types: ["final"] },
+  { key: "posting", label: "접수 시작", short: "접수", types: ["posting"] },
 ];
 
 export const CATEGORY_META: Record<Category, { label: string; desc: string }> = {
