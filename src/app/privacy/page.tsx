@@ -34,7 +34,11 @@ const SECTIONS = [
     body: "서비스 개선을 위해 자체 방문 통계를 수집합니다. 열람한 페이지 주소, 열람 시각, 화면 크기에 따른 기기 구분(휴대폰·태블릿·PC), 페이지가 화면에 보인 시간, 처음 들어온 외부 사이트의 도메인만 기록하며, 방문자 구분에는 브라우저에 저장한 무작위 ID(localStorage·sessionStorage)를 씁니다. IP 주소나 개인을 알아볼 수 있는 정보는 수집하지 않고, 기록은 400일 뒤 삭제합니다. 브라우저 사이트 데이터를 지우면 방문자 ID도 함께 지워집니다.",
   },
   {
-    title: "7. 문의",
+    title: "7. 금콩 앱(iOS·Android)",
+    body: "금콩 앱도 회원가입 없이 쓰며 이름·전화번호·이메일을 받지 않습니다. 관심 기관 목록, 알림 설정, 차단한 작성자 목록, 커뮤니티 이용 규칙 동의 여부는 휴대폰 안(앱 저장 공간)에 저장됩니다. 알림을 켜면 알림을 보내는 데 필요한 정보만 서버에 저장합니다. 이 기기로 알림을 보내기 위한 푸시 토큰(기기마다 무작위로 발급되는 값), 운영체제 구분(iOS·Android), 관심 기관 목록, 고른 알림 종류, 등록·변경 시각이며, 같은 곳에서 등록 요청이 몰리지 않도록 접속 IP의 해시값(복원할 수 없는 값)과 마지막 요청 시각을 함께 씁니다. 같은 알림을 두 번 보내지 않으려고 보낸 알림 기록(푸시 토큰과 알림 항목)을 31일 동안 보관합니다. 알림은 Expo(650 Industries)의 푸시 서비스를 거쳐 Apple(APNs)·Google(FCM)이 전달하며, 이때 푸시 토큰과 알림 문구가 이들 서비스로 전달됩니다. 앱에서 알림을 끄면 서버에 저장된 기기 정보와 보낸 알림 기록을 바로 삭제합니다. 앱을 지운 기기는 다음에 알림을 보낼 때 전달되지 않는 기기로 확인되면 삭제합니다. 앱 안에서 여는 콩밭·필기 후기·매거진 화면은 웹사이트와 같아서 2·4·6번 내용이 그대로 적용되며, 앱에서는 광고를 표시하지 않습니다. 글에 사진을 첨부할 때 카메라나 사진 보관함 접근을 물을 수 있으며, 이용자가 고른 사진만 올라갑니다.",
+  },
+  {
+    title: "8. 문의",
     body: `개인정보 관련 문의는 ${SITE.contactEmail}로 보내 주세요.`,
   },
 ];
@@ -48,10 +52,10 @@ export default function PrivacyPage() {
         {SECTIONS.map((s) => (
           <section key={s.title}>
             <h2 className="type-heading-sm text-ink">{s.title}</h2>
-            <p className="mt-2 type-body-md text-ink-secondary">{s.body}</p>
+            <p className="mt-2 ko-justify type-body-md text-ink-secondary">{s.body}</p>
           </section>
         ))}
-        <p className="type-caption text-ink-mute">시행일: 2026년 10월 14일 (이전: 2026년 10월 11일)</p>
+        <p className="type-caption text-ink-mute">시행일: 2026년 12월 25일 (이전: 2026년 10월 14일, 2026년 10월 11일)</p>
       </Card>
     </div>
   );
