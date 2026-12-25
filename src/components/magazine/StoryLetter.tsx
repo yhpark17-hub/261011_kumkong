@@ -566,7 +566,7 @@ function Middle({ c, art, badges, g }: { c: NewsCard; art: string; badges: Story
           </div>
           <div className="grid flex-1 grid-cols-2 gap-2 px-4 pt-3 pb-5">
             {[c.left, c.right].map((side, i) => (
-              <div key={i} className="flex flex-col justify-center rounded-2xl px-3 py-4" style={{ background: i === 0 ? "#eef1fd" : "#fdebd6" }}>
+              <div key={i} className="flex flex-col rounded-2xl px-3 py-5" style={{ background: i === 0 ? "#eef1fd" : "#fdebd6" }}>
                 <p className={cn(jua.className, "text-[calc(18px*var(--fit,1))] leading-tight [word-break:keep-all]")} style={{ color: i === 0 ? C.navy : "#9a4d0d" }}>
                   {side.name}
                 </p>

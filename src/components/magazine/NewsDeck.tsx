@@ -405,7 +405,7 @@ function Middle({ c, theme, id, a, pic }: { c: NewsCard; theme: Theme; id: strin
           <div className="grid flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-1.5 px-4 pt-3 pb-4">
             {[c.left, null, c.right].map((side, i) =>
               side ? (
-                <div key={i} className="flex flex-col justify-center rounded-2xl px-3 py-4" style={{ background: i === 0 ? "#eef2f7" : theme.panel }}>
+                <div key={i} className="flex flex-col rounded-2xl px-3 py-5" style={{ background: i === 0 ? "#eef2f7" : theme.panel }}>
                   <p className="text-[calc(19px*var(--fit,1))] leading-tight font-extrabold [word-break:keep-all]" style={{ color: i === 0 ? "#273951" : theme.deep }}>
                     {side.name}
                   </p>

@@ -58,6 +58,8 @@ export type AppStory = {
   title: string;
   short: string;
   slides: AppSlide[];
+  /** 장마다 글씨 배율 — 글이 짧은 장은 글씨를 키워 빈칸을 줄여요 (사이트 lib/card-fit) */
+  fit?: number[];
   readMore: { url: string; label: string };
   /** 그림 이야기 — 다음 기사로 넘어가는 다리 글 */
   bridge?: { label: string; text: string } | null;

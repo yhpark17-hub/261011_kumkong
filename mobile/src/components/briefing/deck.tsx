@@ -77,7 +77,7 @@ export function Deck({ story, width, onSeen }: { story: AppStory; width: number;
         contentContainerStyle={styles.track}>
         {story.slides.map((s, i) => (
           <View key={i} style={{ width: cardW, minHeight: Math.round(cardW * 1.25) }} accessibilityLabel={`${i + 1} / ${total}`}>
-            <Slide s={s} theme={story.theme} sectionLabel={story.sectionLabel} />
+            <Slide s={s} theme={story.theme} sectionLabel={story.sectionLabel} fit={story.fit?.[i] ?? 1} width={cardW} />
           </View>
         ))}
       </ScrollView>

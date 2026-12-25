@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState, type ReactNode } from 'react';
-import { StyleSheet, Text, View, type TextStyle } from 'react-native';
+import { StyleSheet, Text, View, type TextStyle, type ViewStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import type { AppBadge, AppPic, AppSlide, AppText, DeckTheme } from '@/api/briefing';
@@ -11,9 +11,27 @@ import { keepAll } from '@/lib/keep-all';
 /**
  * 카드뉴스 한 장 — 사이트 NewsDeck.tsx의 카드 모양을 옮김.
  * 브리핑은 다크 모드에서도 밝은 종이처럼 (사이트 .theme-light와 같음).
+ * 한 묶음은 가장 긴 장에 높이를 맞춰요 — 짧은 장은 서버가 준 배율(fit)만큼 글씨를 키우고,
+ * 그래도 남는 높이는 그림 칸이 조금 늘어나고 글이 세로 가운데로 가며 채워요.
  */
 const P = Colors.light;
 const MUTED_BAR = '#c3ccd9';
+
+/** 글씨를 배율만큼 */
+const zoom = (st: TextStyle, fit: number): TextStyle =>
+  fit === 1 ? st : { ...st, fontSize: (st.fontSize ?? 15) * fit, ...(st.lineHeight ? { lineHeight: st.lineHeight * fit } : null) };
+
+/** 그림이 가장 크게 늘어나는 높이 ÷ 카드 폭 — 더 늘리면 그림 양옆이 잘려요 */
+const COVER_CAP = 0.78;
+const ART_CAP = 0.74;
+
+/** 그림 칸 높이 — 원래 비율(가로 ÷ 세로)에서 시작해 남는 높이를 글 칸과 나눠 가져요 */
+const grow = (width: number, ratio: number, cap = ART_CAP): ViewStyle => ({ height: width / ratio, flexGrow: 1, flexShrink: 0, maxHeight: Math.max(width / ratio, width * cap) });
+/** 도표 칸 — 도표는 커져도 잘리지 않으니 더 많이 */
+const growChart = (width: number): ViewStyle => ({ height: (width * 3.7) / 5, flexGrow: 3, flexShrink: 0 });
+
+/** 글자 너비 어림 (글자 크기의 몇 배) — 큰 숫자를 한 줄에 담을 때 */
+const emWidth = (text: string) => [...text].reduce((w, ch) => w + (/[\s.,·]/.test(ch) ? 0.28 : /[ -~]/.test(ch) ? 0.62 : 0.9), 0);
 
 /** 글 + (괄호 풀이) — 풀이는 조금 작고 흐리게 */
 export function Rich({ text, style }: { text: AppText; style: TextStyle | TextStyle[] }) {
@@ -63,16 +81,16 @@ function Kicker({ children, color, style }: { children: string; color: string; s
 function Panel({
   theme,
   kicker,
-  ratio = 5 / 3,
+  size,
   children,
 }: {
   theme: DeckTheme;
   kicker?: string;
-  ratio?: number;
+  size: ViewStyle;
   children?: ReactNode;
 }) {
   return (
-    <LinearGradient colors={[theme.panel, '#ffffff']} locations={[0, 1.35]} style={[styles.panel, { aspectRatio: ratio }]}>
+    <LinearGradient colors={[theme.panel, '#ffffff']} locations={[0, 1.35]} style={[styles.panel, size]}>
       {kicker && <Kicker color={theme.accent}>{kicker}</Kicker>}
       {children}
     </LinearGradient>
@@ -163,29 +181,74 @@ function Badges({ badges }: { badges?: AppBadge[] }) {
 }
 
 /** 그림 칸 — 예전 그림은 분야 색 바탕 위에 이름표와 함께, 그날 그림은 칸을 꽉 채워서(표시와 함께), 그림이 없는 장은 칸 없이 */
-function PicPanel({ pic, theme, kicker, ratio, badges }: { pic: AppPic | null; theme: DeckTheme; kicker: string; ratio: number; badges?: AppBadge[] }) {
-  if (!pic) return null;
+function PicPanel({ pic, theme, kicker, size, badges }: { pic: AppPic; theme: DeckTheme; kicker: string; size: ViewStyle; badges?: AppBadge[] }) {
   if (pic.art)
     return (
-      <View style={[styles.panel, styles.artPanel, { aspectRatio: ratio }]}>
+      <View style={[styles.panel, styles.artPanel, size]}>
         <Pic pic={pic} />
         <Badges badges={badges} />
       </View>
     );
   return (
-    <Panel theme={theme} kicker={kicker} ratio={ratio}>
+    <Panel theme={theme} kicker={kicker} size={size}>
       <Pic pic={pic} />
     </Panel>
   );
 }
 
 /** 글 위 이름표 (그림 칸에 이름표가 없을 때만) */
-function TextKicker({ pic, color, bg, children }: { pic: AppPic | null; color: string; bg: string; children: string }) {
+function TextKicker({ pic, color, bg, children }: { pic: AppPic; color: string; bg: string; children: string }) {
   return kickerInText(pic) ? (
     <Kicker color={color} style={[styles.inlineKicker, styles.textKicker, { backgroundColor: bg }]}>
       {children}
     </Kicker>
   ) : null;
+}
+
+/** 글 카드 — 위에 그림, 아래 글. 그림이 없는 장은 흐름 카드처럼 옅은 바탕에 글을 크게 가운데로 */
+function PicCard({
+  pic,
+  theme,
+  kicker,
+  ratio,
+  width,
+  badges,
+  children,
+}: {
+  pic: AppPic | null;
+  theme: DeckTheme;
+  kicker: string;
+  ratio: number;
+  width: number;
+  badges?: AppBadge[];
+  children: ReactNode;
+}) {
+  if (!pic) return <PlainCard colors={[theme.panel, '#ffffff']} color={theme.accent} kicker={kicker}>{children}</PlainCard>;
+  return (
+    <Shell>
+      <PicPanel pic={pic} theme={theme} kicker={kicker} size={grow(width, ratio)} badges={badges} />
+      <Caption>
+        <TextKicker pic={pic} color={theme.accent} bg={theme.panel}>
+          {kicker}
+        </TextKicker>
+        {children}
+      </Caption>
+    </Shell>
+  );
+}
+
+/** 그림 없는 글 카드 */
+function PlainCard({ colors, color, kicker, children }: { colors: [string, string]; color: string; kicker: string; children: ReactNode }) {
+  return (
+    <LinearGradient colors={colors} locations={[0, 1.2]} style={styles.shell}>
+      <View style={styles.flowHead}>
+        <Kicker color={color} style={styles.inlineKicker}>
+          {kicker}
+        </Kicker>
+      </View>
+      <View style={[styles.caption, styles.plainCaption]}>{children}</View>
+    </LinearGradient>
+  );
 }
 
 /** 그날 그림 칸 높이 — 사이트 PicCard처럼 글이 길면 낮게 */
@@ -199,70 +262,62 @@ function Caption({ children }: { children: ReactNode }) {
   return <View style={styles.caption}>{children}</View>;
 }
 
-const Head = ({ children }: { children: string }) =>
+const Head = ({ children, fit }: { children: string; fit: number }) =>
   children ? (
-    <Text style={styles.head} lineBreakStrategyIOS="hangul-word">
+    <Text style={zoom(styles.head, fit)} lineBreakStrategyIOS="hangul-word">
       {keepAll(children)}
     </Text>
   ) : null;
 
-export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckTheme; sectionLabel: string }) {
+/** fit = 글씨 배율, width = 카드 폭 */
+export function Slide({ s, theme, sectionLabel, fit, width }: { s: AppSlide; theme: DeckTheme; sectionLabel: string; fit: number; width: number }) {
   switch (s.kind) {
     case 'cover':
-      return <Cover s={s} theme={theme} sectionLabel={sectionLabel} />;
+      return <Cover s={s} theme={theme} sectionLabel={sectionLabel} fit={fit} width={width} />;
     case 'background':
     case 'text':
       return (
-        <Shell>
-          <PicPanel pic={s.pic} theme={theme} kicker={s.kind === 'background' ? '알고 가기' : '쉽게 말하면'} ratio={artRatio(s.pic, s.compact)} badges={s.badges} />
-          <Caption>
-            <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
-              {s.kind === 'background' ? '알고 가기' : '쉽게 말하면'}
-            </TextKicker>
-            <Head>{s.title}</Head>
-            <Rich text={s.text} style={styles.body} />
-          </Caption>
-        </Shell>
+        <PicCard pic={s.pic} theme={theme} kicker={s.kind === 'background' ? '알고 가기' : '쉽게 말하면'} ratio={artRatio(s.pic, s.compact)} width={width} badges={s.badges}>
+          <Head fit={fit}>{s.title}</Head>
+          <Rich text={s.text} style={zoom(styles.body, fit)} />
+        </PicCard>
       );
     case 'stat':
       return (
-        <Shell>
-          <PicPanel pic={s.pic} theme={theme} kicker="숫자로 보기" ratio={artRatio(s.pic, s.compact)} badges={s.badges} />
-          <Caption>
-            <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
-              숫자로 보기
-            </TextKicker>
-            <Text style={[styles.statValue, { color: theme.accent }]} adjustsFontSizeToFit numberOfLines={1}>
-              {s.value}
-            </Text>
-            <Text style={styles.statLabel} lineBreakStrategyIOS="hangul-word">
-              {keepAll(s.label)}
-            </Text>
-            {s.note.length > 0 && <Rich text={s.note} style={styles.note} />}
-          </Caption>
-        </Shell>
+        <PicCard pic={s.pic} theme={theme} kicker="숫자로 보기" ratio={artRatio(s.pic, s.compact)} width={width} badges={s.badges}>
+          <Text
+            style={[zoom(styles.statValue, Math.min(fit, Math.max(0.7, (width - 40) / emWidth(s.value) / 40))), { color: theme.accent }]}
+            adjustsFontSizeToFit
+            numberOfLines={1}>
+            {s.value}
+          </Text>
+          <Text style={zoom(styles.statLabel, fit)} lineBreakStrategyIOS="hangul-word">
+            {keepAll(s.label)}
+          </Text>
+          {s.note.length > 0 && <Rich text={s.note} style={zoom(styles.note, fit)} />}
+        </PicCard>
       );
     case 'bars':
       return (
         <Shell>
-          <Panel theme={theme} kicker="비교해 보기" ratio={5 / 3.7}>
+          <Panel theme={theme} kicker="비교해 보기" size={growChart(width)}>
             <Bars s={s} theme={theme} />
           </Panel>
           <Caption>
-            <Head>{s.title}</Head>
-            {s.note.length > 0 && <Rich text={s.note} style={styles.body} />}
+            <Head fit={fit}>{s.title}</Head>
+            {s.note.length > 0 && <Rich text={s.note} style={zoom(styles.body, fit)} />}
           </Caption>
         </Shell>
       );
     case 'change':
       return (
         <Shell>
-          <Panel theme={theme} kicker="무엇이 바뀌었나" ratio={5 / 3.7}>
+          <Panel theme={theme} kicker="무엇이 바뀌었나" size={growChart(width)}>
             <Change s={s} theme={theme} />
           </Panel>
           <Caption>
-            <Head>{s.title}</Head>
-            {s.note.length > 0 && <Rich text={s.note} style={styles.body} />}
+            <Head fit={fit}>{s.title}</Head>
+            {s.note.length > 0 && <Rich text={s.note} style={zoom(styles.body, fit)} />}
           </Caption>
         </Shell>
       );
@@ -273,7 +328,7 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
             <Kicker color={theme.accent} style={styles.inlineKicker}>
               흐름으로 보기
             </Kicker>
-            <Head>{s.title}</Head>
+            <Head fit={fit}>{s.title}</Head>
           </View>
           <View style={styles.flowList}>
             <View style={[styles.flowLine, { backgroundColor: `${theme.accent}40` }]} />
@@ -285,7 +340,7 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
                     <Text style={styles.flowNoText}>{i + 1}</Text>
                   </View>
                   <View style={[styles.flowStep, last ? { backgroundColor: theme.deep } : styles.flowStepPlain]}>
-                    <Text style={[styles.flowStepText, last && { color: P.onPrimary }]} lineBreakStrategyIOS="hangul-word">
+                    <Text style={[zoom(styles.flowStepText, fit), last && { color: P.onPrimary }]} lineBreakStrategyIOS="hangul-word">
                       {keepAll(step)}
                     </Text>
                   </View>
@@ -297,38 +352,26 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
       );
     case 'term':
       return (
-        <Shell>
-          <PicPanel pic={s.pic} theme={theme} kicker="용어 풀이" ratio={artRatio(s.pic, s.compact)} badges={s.badges} />
-          <Caption>
-            <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
-              용어 풀이
-            </TextKicker>
-            <View style={[styles.termPill, { backgroundColor: theme.panel }]}>
-              <Text style={[styles.termText, { color: theme.deep }]}>{s.term}</Text>
-            </View>
-            <Rich text={s.text} style={[styles.body, styles.gapTop]} />
-          </Caption>
-        </Shell>
+        <PicCard pic={s.pic} theme={theme} kicker="용어 풀이" ratio={artRatio(s.pic, s.compact)} width={width} badges={s.badges}>
+          <View style={[styles.termPill, { backgroundColor: s.pic ? theme.panel : '#ffffff' }]}>
+            <Text style={[zoom(styles.termText, fit), { color: theme.deep }]}>{s.term}</Text>
+          </View>
+          <Rich text={s.text} style={[zoom(styles.body, fit), styles.gapTop]} />
+        </PicCard>
       );
     case 'quote':
       // 그림 이야기 — 그날 그림 아래 한마디 (사이트 StoryLetter와 같게)
       if (kickerInText(s.pic))
         return (
-          <Shell>
-            <PicPanel pic={s.pic} theme={theme} kicker="한마디" ratio={5 / 3} badges={s.badges} />
-            <Caption>
-              <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
-                한마디
-              </TextKicker>
-              <Head>{`“${s.text}”`}</Head>
-              <Text style={styles.quoteName}>{s.name}</Text>
-              {s.note.length > 0 && <Rich text={s.note} style={styles.body} />}
-            </Caption>
-          </Shell>
+          <PicCard pic={s.pic} theme={theme} kicker="한마디" ratio={5 / 3} width={width} badges={s.badges}>
+            <Head fit={fit}>{`“${s.text}”`}</Head>
+            <Text style={zoom(styles.quoteName, fit)}>{s.name}</Text>
+            {s.note.length > 0 && <Rich text={s.note} style={zoom(styles.body, fit)} />}
+          </PicCard>
         );
       return (
         <Shell>
-          <Panel theme={theme} kicker="한마디" ratio={5 / 3.7}>
+          <Panel theme={theme} kicker="한마디" size={growChart(width)}>
             <View style={styles.quotePic}>
               {s.pic && <Pic pic={s.pic} height="100%" />}
             </View>
@@ -339,8 +382,8 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
             </View>
           </Panel>
           <Caption>
-            <Head>{s.name}</Head>
-            {s.note.length > 0 && <Rich text={s.note} style={styles.body} />}
+            <Head fit={fit}>{s.name}</Head>
+            {s.note.length > 0 && <Rich text={s.note} style={zoom(styles.body, fit)} />}
           </Caption>
         </Shell>
       );
@@ -351,68 +394,82 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
             <Kicker color={theme.accent} style={[styles.inlineKicker, { backgroundColor: theme.panel }]}>
               둘을 비교
             </Kicker>
-            <Head>{s.title}</Head>
+            <Head fit={fit}>{s.title}</Head>
           </View>
           <View style={styles.versus}>
-            <Side side={s.left} bg="#eef2f7" color="#273951" />
+            <Side side={s.left} bg="#eef2f7" color="#273951" fit={fit} />
             <View style={styles.vs}>
               <Text style={styles.vsText}>VS</Text>
             </View>
-            <Side side={s.right} bg={theme.panel} color={theme.deep} />
+            <Side side={s.right} bg={theme.panel} color={theme.deep} fit={fit} />
           </View>
         </Shell>
       );
     case 'summary':
       return (
         <Shell>
-          <Panel theme={theme} kicker={s.first ? '무슨 일이에요?' : '조금 더 자세히'}>
+          <Panel theme={theme} kicker={s.first ? '무슨 일이에요?' : '조금 더 자세히'} size={grow(width, 5 / 3)}>
             <Pic pic={s.pic} />
           </Panel>
           <Caption>
-            <Rich text={s.text} style={styles.long} />
+            <Rich text={s.text} style={zoom(styles.long, fit)} />
           </Caption>
         </Shell>
       );
-    case 'point':
+    case 'point': {
+      const text = (
+        <>
+          <Text style={zoom(styles.pointLabel, fit)}>필기·면접 포인트</Text>
+          <Rich text={s.text} style={[zoom(styles.long, fit), styles.gapTopSm]} />
+        </>
+      );
+      if (!s.pic)
+        return (
+          <PlainCard colors={['#fff1d6', '#ffffff']} color={P.lemon} kicker="왜 중요할까">
+            {text}
+          </PlainCard>
+        );
       return (
         <Shell>
-          {s.pic?.art ? (
-            <View style={[styles.panel, styles.artPanel, { aspectRatio: 5 / 2.6 }]}>
+          {s.pic.art ? (
+            <View style={[styles.panel, styles.artPanel, grow(width, 5 / 2.6)]}>
               <Pic pic={s.pic} />
             </View>
-          ) : s.pic ? (
-            <LinearGradient colors={['#ffe9bf', '#fff7e8']} style={[styles.panel, { aspectRatio: 5 / 2.5 }]}>
+          ) : (
+            <LinearGradient colors={['#ffe9bf', '#fff7e8']} style={[styles.panel, grow(width, 5 / 2.5)]}>
               <Kicker color={P.lemon}>왜 중요할까</Kicker>
               <Pic pic={s.pic} height="96%" />
             </LinearGradient>
-          ) : null}
+          )}
           <Caption>
             <TextKicker pic={s.pic} color={P.lemon} bg="#fff1d6">
               왜 중요할까
             </TextKicker>
-            <Text style={styles.pointLabel}>필기·면접 포인트</Text>
-            <Rich text={s.text} style={[styles.long, styles.gapTopSm]} />
+            {text}
           </Caption>
         </Shell>
       );
+    }
   }
 }
 
-function Side({ side, bg, color }: { side: { name: string; text: AppText }; bg: string; color: string }) {
+function Side({ side, bg, color, fit }: { side: { name: string; text: AppText }; bg: string; color: string; fit: number }) {
   return (
     <View style={[styles.side, { backgroundColor: bg }]}>
-      <Text style={[styles.sideName, { color }]} lineBreakStrategyIOS="hangul-word">
+      <Text style={[zoom(styles.sideName, fit), { color }]} lineBreakStrategyIOS="hangul-word">
         {keepAll(side.name)}
       </Text>
-      <Rich text={side.text} style={styles.sideText} />
+      <Rich text={side.text} style={zoom(styles.sideText, fit)} />
     </View>
   );
 }
 
-function Cover({ s, theme, sectionLabel }: { s: Extract<AppSlide, { kind: 'cover' }>; theme: DeckTheme; sectionLabel: string }) {
+function Cover({ s, theme, sectionLabel, fit, width }: { s: Extract<AppSlide, { kind: 'cover' }>; theme: DeckTheme; sectionLabel: string; fit: number; width: number }) {
+  // 그날 그린 표지 그림은 사이트 StoryLetter 표지와 같은 비율
+  const drawn = s.pic?.art === true;
   return (
     <LinearGradient colors={[theme.deep, theme.accent]} start={{ x: 0.3, y: 0 }} end={{ x: 0.9, y: 1.4 }} style={styles.shell}>
-      <View style={[styles.coverArt, s.pic?.art && styles.coverDrawn]}>
+      <View style={[styles.panel, drawn && styles.artPanel, drawn ? grow(width, 5 / 3.3, COVER_CAP) : grow(width, 5 / 3)]}>
         {s.photo ? (
           <>
             <Image source={s.photo.url} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
@@ -433,7 +490,9 @@ function Cover({ s, theme, sectionLabel }: { s: Extract<AppSlide, { kind: 'cover
         )}
       </View>
       <View style={styles.coverCaption}>
-        <Rich text={s.text} style={styles.coverText} />
+        <View style={styles.coverBody}>
+          <Rich text={s.text} style={zoom(styles.coverText, fit)} />
+        </View>
         <Text style={styles.coverHint}>카드 {s.total}장 · 옆으로 넘겨 보세요 ›</Text>
       </View>
     </LinearGradient>
@@ -568,7 +627,8 @@ const styles = StyleSheet.create({
   artPanel: { backgroundColor: '#e7ebfd' },
   quoteName: { marginTop: 6, fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 20, color: P.inkMute },
   kickerText: { fontFamily: Fonts.bold, fontSize: 12, lineHeight: 16 },
-  caption: { flex: 1, paddingHorizontal: 20, paddingTop: 16, paddingBottom: 20 },
+  caption: { flexGrow: 1, flexShrink: 0, justifyContent: 'center', paddingHorizontal: 20, paddingTop: 16, paddingBottom: 20 },
+  plainCaption: { paddingTop: 10, paddingBottom: 28 },
   head: { fontFamily: Fonts.bold, fontSize: 20, lineHeight: 26, letterSpacing: -0.4, color: P.ink },
   body: { marginTop: 8, fontFamily: Fonts.regular, fontSize: 15, lineHeight: 25, color: P.inkSecondary },
   long: { fontFamily: Fonts.regular, fontSize: 15, lineHeight: 25.5, color: P.ink },
@@ -615,7 +675,7 @@ const styles = StyleSheet.create({
   },
   bubbleText: { fontFamily: Fonts.bold, fontSize: 17, lineHeight: 22, color: P.ink },
   versus: { flex: 1, flexDirection: 'row', alignItems: 'stretch', gap: 6, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16 },
-  side: { flex: 1, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 16 },
+  side: { flex: 1, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 20 },
   sideName: { fontFamily: Fonts.bold, fontSize: 19, lineHeight: 23 },
   sideText: { marginTop: 10, fontFamily: Fonts.regular, fontSize: 14, lineHeight: 22, color: P.inkSecondary },
   vs: {
@@ -628,9 +688,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   vsText: { fontFamily: Fonts.bold, fontSize: 11, color: P.onPrimary },
-  coverArt: { width: '100%', aspectRatio: 5 / 3, overflow: 'hidden' },
-  /** 그날 그린 표지 그림 — 사이트 StoryLetter 표지와 같은 비율 */
-  coverDrawn: { aspectRatio: 5 / 3.3, backgroundColor: '#e7ebfd' },
   orgPill: {
     position: 'absolute',
     top: 12,
@@ -656,9 +713,10 @@ const styles = StyleSheet.create({
   sectionPillText: { fontFamily: Fonts.bold, fontSize: 12, lineHeight: 16, color: P.onPrimary },
   orgLogo: { width: 20, height: 20, borderRadius: 10 },
   orgName: { fontFamily: Fonts.bold, fontSize: 12, color: P.brandDark },
-  coverCaption: { flex: 1, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 20 },
+  coverCaption: { flexGrow: 1, flexShrink: 0, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 18 },
+  coverBody: { flexGrow: 1, flexShrink: 0, justifyContent: 'center' },
   coverText: { fontFamily: Fonts.bold, fontSize: 19, lineHeight: 27, letterSpacing: -0.4, color: P.onPrimary },
-  coverHint: { marginTop: 'auto', paddingTop: 12, fontFamily: Fonts.semibold, fontSize: 12, color: 'rgba(255,255,255,0.75)' },
+  coverHint: { paddingTop: 12, fontFamily: Fonts.semibold, fontSize: 12, color: 'rgba(255,255,255,0.75)' },
   chart: {
     position: 'absolute',
     left: 12,

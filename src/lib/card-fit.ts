@@ -112,7 +112,7 @@ function cardShape(c: NewsCard, art: boolean, classic: boolean, prose: string[])
         { text: name, size: 18, leading: 1.25, inset: 145 },
         { text, size: 14, leading: 1.63, inset: 145 },
       ];
-      return { art: 0, fixed: 111, blocks: [title(c.title)], columns: [column(c.left.name, prose[0]), column(c.right.name, prose[1])], max: 1.32 };
+      return { art: 0, fixed: 119, blocks: [title(c.title)], columns: [column(c.left.name, prose[0]), column(c.right.name, prose[1])], max: 1.32 };
     }
   }
 }
