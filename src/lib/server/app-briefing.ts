@@ -10,7 +10,9 @@ import {
   newsHref,
   shareImageUrl,
   type BriefingIssue,
+  type FlagCode,
   type NewsItem,
+  type StoryBadge,
   type StoryItem,
 } from "../news-meta";
 import { absUrl, contentVersion } from "./app-api";
@@ -24,6 +26,14 @@ import { photoPortrait } from "./thumb-portraits";
 
 export type AppText = GlossPart[];
 
+/** 그림 위 표시 (웹 StoryLetter Badge) — 국기는 서버가 규격대로 그린 SVG, 로고는 절대 주소 */
+export type AppBadge =
+  | { kind: "flag"; label: string; svg: string; aspect: number }
+  | { kind: "ticker"; label: string; value: string; up: boolean }
+  | { kind: "logo"; label: string; url: string; mark: boolean }
+  | { kind: "logos"; label: string; urls: string[] }
+  | { kind: "note"; label: string };
+
 export interface AppPic {
   url: string;
   /** 가로 ÷ 세로 */
@@ -36,14 +46,22 @@ export interface AppPic {
 }
 
 export type AppSlide =
-  | { kind: "cover"; text: AppText; total: number; pic: AppPic | null; photo: { url: string; credit: string } | null; org: { name: string; logo?: string } | null }
-  | { kind: "background" | "text"; title: string; text: AppText; pic: AppPic | null; compact: boolean }
-  | { kind: "stat"; value: string; label: string; note: AppText; pic: AppPic | null; compact: boolean }
+  | {
+      kind: "cover";
+      text: AppText;
+      total: number;
+      pic: AppPic | null;
+      photo: { url: string; credit: string } | null;
+      org: { name: string; logo?: string } | null;
+      badges?: AppBadge[];
+    }
+  | { kind: "background" | "text"; title: string; text: AppText; pic: AppPic | null; compact: boolean; badges?: AppBadge[] }
+  | { kind: "stat"; value: string; label: string; note: AppText; pic: AppPic | null; compact: boolean; badges?: AppBadge[] }
   | { kind: "bars"; title: string; note: AppText; money: boolean; bars: { label: string; value: string; strong: boolean; top: number; coins?: string }[] }
   | { kind: "change"; title: string; note: AppText; rows: { label: string; from: string; to: string; fromPct: number; toPct: number; dir: -1 | 0 | 1 }[] }
   | { kind: "flow"; title: string; steps: string[] }
-  | { kind: "term"; term: string; text: AppText; pic: AppPic | null; compact: boolean }
-  | { kind: "quote"; text: string; name: string; note: AppText; pic: AppPic | null }
+  | { kind: "term"; term: string; text: AppText; pic: AppPic | null; compact: boolean; badges?: AppBadge[] }
+  | { kind: "quote"; text: string; name: string; note: AppText; pic: AppPic | null; badges?: AppBadge[] }
   | { kind: "versus"; title: string; left: { name: string; text: AppText }; right: { name: string; text: AppText } }
   | { kind: "summary"; first: boolean; text: AppText; pic: AppPic }
   | { kind: "point"; text: AppText; pic: AppPic | null };
@@ -60,6 +78,8 @@ export interface AppStory {
   short: string;
   slides: AppSlide[];
   readMore: { url: string; label: string };
+  /** 그림 이야기 — 다음 기사로 넘어가는 다리 글 (마지막 기사는 없음) */
+  bridge?: { label: string; text: string } | null;
 }
 
 /** 그림 이름 → 앱이 받을 PNG 주소 (그림이 바뀌면 v도 바뀌어 새로 받아요) */
@@ -90,6 +110,63 @@ export interface StoryArt {
   item: StoryItem;
   pointArt: string;
   nullable: boolean;
+  /** 마지막 기사 (다리 글을 안 붙여요) */
+  last: boolean;
+}
+
+/* 국기 — 웹 StoryLetter Flag와 같은 규격 (비율·별 자리). 앱은 이 SVG를 그대로 그려요 */
+
+/** 오각별 꼭짓점 — 중심·바깥 반지름·한 꼭짓점이 향하는 각(도, 0 = 위) */
+function star(cx: number, cy: number, r: number, deg = 0): string {
+  return Array.from({ length: 10 }, (_, i) => {
+    const a = ((deg + i * 36) * Math.PI) / 180;
+    const rr = i % 2 ? r * 0.382 : r;
+    return `${(cx + rr * Math.sin(a)).toFixed(3)},${(cy - rr * Math.cos(a)).toFixed(3)}`;
+  }).join(" ");
+}
+
+function flagSvg(code: FlagCode): { svg: string; aspect: number } {
+  const svg = (w: number, h: number, body: string) => ({ svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`, aspect: w / h });
+  const poly = (points: string, fill: string) => `<polygon points="${points}" fill="${fill}"/>`;
+  switch (code) {
+    case "us": {
+      const stars: string[] = [];
+      for (let r = 0; r < 9; r++) for (let c = 0; c < (r % 2 ? 5 : 6); c++) stars.push(poly(star(0.063 * (r % 2 ? 2 * c + 2 : 2 * c + 1), 0.054 * (r + 1), 0.0308), "#ffffff"));
+      const stripes = [1, 3, 5, 7, 9, 11].map((i) => `<rect y="${i / 13}" width="1.9" height="${1 / 13}" fill="#ffffff"/>`).join("");
+      return svg(1.9, 1, `<rect width="1.9" height="1" fill="#b22234"/>${stripes}<rect width="0.76" height="${7 / 13}" fill="#3c3b6e"/>${stars.join("")}`);
+    }
+    case "jp":
+      return svg(3, 2, `<rect width="3" height="2" fill="#ffffff"/><circle cx="1.5" cy="1" r="0.6" fill="#bc002d"/>`);
+    case "cn": {
+      const small = [[10, 2], [12, 4], [12, 7], [10, 9]].map(([x, y]) => poly(star(x, y, 1, (Math.atan2(5 - x, -(5 - y)) * 180) / Math.PI), "#ffff00")).join("");
+      return svg(30, 20, `<rect width="30" height="20" fill="#ee1c25"/>${poly(star(5, 5, 3), "#ffff00")}${small}`);
+    }
+    case "eu": {
+      const ring = Array.from({ length: 12 }, (_, i) => {
+        const a = (i * Math.PI) / 6;
+        return poly(star(1.5 + (2 / 3) * Math.sin(a), 1 - (2 / 3) * Math.cos(a), 1 / 9), "#ffcc00");
+      }).join("");
+      return svg(3, 2, `<rect width="3" height="2" fill="#003399"/>${ring}`);
+    }
+  }
+}
+
+/** 그림 위 표시 → 앱 모양 (웹 Badge와 같은 뜻: 시세는 빨강 오름·파랑 내림, 심볼 로고(-mark)는 동그라미) */
+export function appBadges(badges: StoryBadge[]): AppBadge[] {
+  return badges.map((b): AppBadge => {
+    switch (b.kind) {
+      case "flag":
+        return { kind: "flag", label: b.label, ...flagSvg(b.code) };
+      case "ticker":
+        return { kind: "ticker", label: b.label, value: b.value.replace(/^[-+▲▼\s]+/, ""), up: b.dir === "up" };
+      case "logo":
+        return { kind: "logo", label: b.label, url: absUrl(b.src)!, mark: b.src.endsWith("-mark.png") };
+      case "logos":
+        return { kind: "logos", label: b.label, urls: b.srcs.map((s) => absUrl(s)!) };
+      case "note":
+        return { kind: "note", label: b.label };
+    }
+  });
 }
 
 /** 글이 길면 그림 칸을 낮춰요 (웹과 같은 기준) */
@@ -216,7 +293,7 @@ export function appStory(n: NewsItem, no: number, story?: StoryArt): AppStory {
 }
 
 /** 그림 이야기 아침판 기사 한 건 (웹 StoryLetter Chapter) — 표지 그림 → 사이 장(그림은 있는 장만) → 왜 중요할까 */
-function storySlides(n: NewsItem, no: number, { item, pointArt, nullable }: StoryArt): AppStory {
+function storySlides(n: NewsItem, no: number, { item, pointArt, nullable, last }: StoryArt): AppStory {
   const theme = SECTION_THEME[n.section];
   const gloss = deckGlosser(n);
   const pics = deckPics(n);
@@ -230,11 +307,18 @@ function storySlides(n: NewsItem, no: number, { item, pointArt, nullable }: Stor
       pic: item.art ? artPic(item.art) : null,
       photo: null,
       org: null,
+      badges: appBadges(item.badges ?? []),
     },
   ];
-  n.cards.forEach((c, i) => slides.push(middleSlide(c, gloss(proseStrings(c)), pics.card(c), theme.accent, or(item.cards[i] ?? "", () => appPic(pics.card(c), theme.accent)))));
+  n.cards.forEach((c, i) => {
+    const art = item.cards[i] ?? "";
+    const slide = middleSlide(c, gloss(proseStrings(c)), pics.card(c), theme.accent, or(art, () => appPic(pics.card(c), theme.accent)));
+    // 웹 PicCard처럼 표시는 그림이 있는 장에만
+    const badges = art ? appBadges(item.cardBadges?.[i] ?? []) : [];
+    slides.push(badges.length && "pic" in slide ? ({ ...slide, badges } as AppSlide) : slide);
+  });
   if (n.point) slides.push({ kind: "point", text: gloss([n.point]).r(n.point), pic: or(pointArt, () => appPic("kong-note", theme.accent)) });
-  return storyShell(n, no, slides);
+  return { ...storyShell(n, no, slides), bridge: last ? null : item.bridge };
 }
 
 function storyShell(n: NewsItem, no: number, slides: AppSlide[]): AppStory {

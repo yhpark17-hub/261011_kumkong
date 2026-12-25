@@ -1,5 +1,5 @@
 import { briefingMinutes, isDateKey, isIssueEdition, issueLabel, type BriefingIssue } from "@/lib/news-meta";
-import { appJson } from "@/lib/server/app-api";
+import { absUrl, appJson } from "@/lib/server/app-api";
 import { appIssue, appStory } from "@/lib/server/app-briefing";
 import { adjacentIssues, arrangeLetter, getIssue, issueItems, latestIssue } from "@/lib/server/briefing";
 import { dbConfigured } from "@/lib/server/db";
@@ -28,14 +28,19 @@ export async function GET(req: Request) {
   const content = arrangeLetter(items);
   const story = issue.edition === "morning" ? issue.extras.story : null;
   const storyItems = new Map(story?.items.map((it) => [it.id, it]) ?? []);
-  const art = (id: number) => {
+  const art = (id: number, last: boolean) => {
     const item = storyItems.get(id);
-    return story && item ? { item, pointArt: story.pointArt, nullable: sp.get("art") === "1" } : undefined;
+    return story && item ? { item, pointArt: story.pointArt, nullable: sp.get("art") === "1", last } : undefined;
   };
+  // 맺음 '오늘 흐름, 한 번 더' — 기사 순서대로 한 줄씩, 기사 그림 동그라미와 함께 (웹 Recap)
+  const recap = story
+    ? content.all.slice(0, story.recap.length).map((n, i) => ({ id: n.id, line: story.recap[i], art: absUrl(storyItems.get(n.id)?.art) ?? null }))
+    : [];
   return appJson(
     {
       issue: appIssue(issue, briefingMinutes(issue, items)),
-      stories: issue.edition === "morning" ? content.all.map((n, i) => appStory(n, i + 1, art(n.id))) : [],
+      stories: issue.edition === "morning" ? content.all.map((n, i) => appStory(n, i + 1, art(n.id, i === content.all.length - 1))) : [],
+      recap,
       prev: near(around.prev),
       next: near(around.next),
     },
