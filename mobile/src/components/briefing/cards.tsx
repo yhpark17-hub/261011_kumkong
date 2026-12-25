@@ -34,6 +34,8 @@ export function Rich({ text, style }: { text: AppText; style: TextStyle | TextSt
 }
 
 function Pic({ pic, height = '92%' }: { pic: AppPic; height?: `${number}%` }) {
+  if (pic.art)
+    return <Image source={pic.url} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} accessibilityIgnoresInvertColors />;
   return (
     <>
       <Image
@@ -80,6 +82,37 @@ function Panel({
 /** 글이 길면 그림 칸을 낮춰요 (사이트와 같은 기준은 서버가 compact로 알려 줌) */
 const panelRatio = (compact: boolean) => (compact ? 5 / 2.3 : 5 / 3);
 
+/** 그날 그린 그림이거나 그림이 없는 장(그림 이야기 아침판) — 이름표를 그림 위가 아니라 글 위에 붙여요 (사이트 StoryLetter와 같게) */
+const kickerInText = (pic: AppPic | null) => !pic || pic.art === true;
+
+/** 그림 칸 — 예전 그림은 분야 색 바탕 위에 이름표와 함께, 그날 그림은 칸을 꽉 채워서, 그림이 없는 장은 칸 없이 */
+function PicPanel({ pic, theme, kicker, ratio }: { pic: AppPic | null; theme: DeckTheme; kicker: string; ratio: number }) {
+  if (!pic) return null;
+  if (pic.art)
+    return (
+      <View style={[styles.panel, styles.artPanel, { aspectRatio: ratio }]}>
+        <Pic pic={pic} />
+      </View>
+    );
+  return (
+    <Panel theme={theme} kicker={kicker} ratio={ratio}>
+      <Pic pic={pic} />
+    </Panel>
+  );
+}
+
+/** 글 위 이름표 (그림 칸에 이름표가 없을 때만) */
+function TextKicker({ pic, color, bg, children }: { pic: AppPic | null; color: string; bg: string; children: string }) {
+  return kickerInText(pic) ? (
+    <Kicker color={color} style={[styles.inlineKicker, styles.textKicker, { backgroundColor: bg }]}>
+      {children}
+    </Kicker>
+  ) : null;
+}
+
+/** 그날 그림 칸 높이 — 사이트 PicCard처럼 글이 길면 낮게 */
+const artRatio = (pic: AppPic | null, compact: boolean) => (pic?.art ? (compact ? 5 / 2.5 : 5 / 3) : panelRatio(compact));
+
 function Shell({ children, style }: { children: ReactNode; style?: object }) {
   return <View style={[styles.shell, style]}>{children}</View>;
 }
@@ -103,10 +136,11 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
     case 'text':
       return (
         <Shell>
-          <Panel theme={theme} kicker={s.kind === 'background' ? '알고 가기' : '쉽게 말하면'} ratio={panelRatio(s.compact)}>
-            <Pic pic={s.pic} />
-          </Panel>
+          <PicPanel pic={s.pic} theme={theme} kicker={s.kind === 'background' ? '알고 가기' : '쉽게 말하면'} ratio={artRatio(s.pic, s.compact)} />
           <Caption>
+            <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
+              {s.kind === 'background' ? '알고 가기' : '쉽게 말하면'}
+            </TextKicker>
             <Head>{s.title}</Head>
             <Rich text={s.text} style={styles.body} />
           </Caption>
@@ -115,10 +149,11 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
     case 'stat':
       return (
         <Shell>
-          <Panel theme={theme} kicker="숫자로 보기" ratio={panelRatio(s.compact)}>
-            <Pic pic={s.pic} />
-          </Panel>
+          <PicPanel pic={s.pic} theme={theme} kicker="숫자로 보기" ratio={artRatio(s.pic, s.compact)} />
           <Caption>
+            <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
+              숫자로 보기
+            </TextKicker>
             <Text style={[styles.statValue, { color: theme.accent }]} adjustsFontSizeToFit numberOfLines={1}>
               {s.value}
             </Text>
@@ -185,10 +220,11 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
     case 'term':
       return (
         <Shell>
-          <Panel theme={theme} kicker="용어 풀이" ratio={panelRatio(s.compact)}>
-            <Pic pic={s.pic} />
-          </Panel>
+          <PicPanel pic={s.pic} theme={theme} kicker="용어 풀이" ratio={artRatio(s.pic, s.compact)} />
           <Caption>
+            <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
+              용어 풀이
+            </TextKicker>
             <View style={[styles.termPill, { backgroundColor: theme.panel }]}>
               <Text style={[styles.termText, { color: theme.deep }]}>{s.term}</Text>
             </View>
@@ -197,11 +233,26 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
         </Shell>
       );
     case 'quote':
+      // 그림 이야기 — 그날 그림 아래 한마디 (사이트 StoryLetter와 같게)
+      if (kickerInText(s.pic))
+        return (
+          <Shell>
+            <PicPanel pic={s.pic} theme={theme} kicker="한마디" ratio={5 / 3} />
+            <Caption>
+              <TextKicker pic={s.pic} color={theme.accent} bg={theme.panel}>
+                한마디
+              </TextKicker>
+              <Head>{`“${s.text}”`}</Head>
+              <Text style={styles.quoteName}>{s.name}</Text>
+              {s.note.length > 0 && <Rich text={s.note} style={styles.body} />}
+            </Caption>
+          </Shell>
+        );
       return (
         <Shell>
           <Panel theme={theme} kicker="한마디" ratio={5 / 3.7}>
             <View style={styles.quotePic}>
-              <Pic pic={s.pic} height="100%" />
+              {s.pic && <Pic pic={s.pic} height="100%" />}
             </View>
             <View style={styles.bubble}>
               <Text style={styles.bubbleText} lineBreakStrategyIOS="hangul-word">
@@ -247,11 +298,20 @@ export function Slide({ s, theme, sectionLabel }: { s: AppSlide; theme: DeckThem
     case 'point':
       return (
         <Shell>
-          <LinearGradient colors={['#ffe9bf', '#fff7e8']} style={[styles.panel, { aspectRatio: 5 / 2.5 }]}>
-            <Kicker color={P.lemon}>왜 중요할까</Kicker>
-            <Pic pic={s.pic} height="96%" />
-          </LinearGradient>
+          {s.pic?.art ? (
+            <View style={[styles.panel, styles.artPanel, { aspectRatio: 5 / 2.6 }]}>
+              <Pic pic={s.pic} />
+            </View>
+          ) : s.pic ? (
+            <LinearGradient colors={['#ffe9bf', '#fff7e8']} style={[styles.panel, { aspectRatio: 5 / 2.5 }]}>
+              <Kicker color={P.lemon}>왜 중요할까</Kicker>
+              <Pic pic={s.pic} height="96%" />
+            </LinearGradient>
+          ) : null}
           <Caption>
+            <TextKicker pic={s.pic} color={P.lemon} bg="#fff1d6">
+              왜 중요할까
+            </TextKicker>
             <Text style={styles.pointLabel}>필기·면접 포인트</Text>
             <Rich text={s.text} style={[styles.long, styles.gapTopSm]} />
           </Caption>
@@ -274,7 +334,7 @@ function Side({ side, bg, color }: { side: { name: string; text: AppText }; bg: 
 function Cover({ s, theme, sectionLabel }: { s: Extract<AppSlide, { kind: 'cover' }>; theme: DeckTheme; sectionLabel: string }) {
   return (
     <LinearGradient colors={[theme.deep, theme.accent]} start={{ x: 0.3, y: 0 }} end={{ x: 0.9, y: 1.4 }} style={styles.shell}>
-      <View style={[styles.coverArt]}>
+      <View style={[styles.coverArt, s.pic?.art && styles.coverDrawn]}>
         {s.photo ? (
           <>
             <Image source={s.photo.url} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
@@ -399,6 +459,9 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   inlineKicker: { position: 'relative', top: 0, left: 0, alignSelf: 'flex-start' },
+  textKicker: { marginBottom: 10 },
+  artPanel: { backgroundColor: '#e7ebfd' },
+  quoteName: { marginTop: 6, fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 20, color: P.inkMute },
   kickerText: { fontFamily: Fonts.bold, fontSize: 12, lineHeight: 16 },
   caption: { flex: 1, paddingHorizontal: 20, paddingTop: 16, paddingBottom: 20 },
   head: { fontFamily: Fonts.bold, fontSize: 20, lineHeight: 26, letterSpacing: -0.4, color: P.ink },
@@ -461,6 +524,8 @@ const styles = StyleSheet.create({
   },
   vsText: { fontFamily: Fonts.bold, fontSize: 11, color: P.onPrimary },
   coverArt: { width: '100%', aspectRatio: 5 / 3, overflow: 'hidden' },
+  /** 그날 그린 표지 그림 — 사이트 StoryLetter 표지와 같은 비율 */
+  coverDrawn: { aspectRatio: 5 / 3.3, backgroundColor: '#e7ebfd' },
   orgPill: {
     position: 'absolute',
     top: 12,

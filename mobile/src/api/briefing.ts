@@ -3,7 +3,8 @@
 /** 글 조각 — 글 그대로이거나 전문 용어 뒤에 붙는 (풀이) */
 export type AppText = (string | { gloss: string })[];
 
-export type AppPic = { url: string; aspect: number; credit?: string; person: boolean };
+/** art = 그날 그린 그림 (그림 이야기 아침판) — 칸을 꽉 채워 그려요 */
+export type AppPic = { url: string; aspect: number; credit?: string; person: boolean; art?: boolean };
 
 export type AppSlide =
   | {
@@ -14,8 +15,8 @@ export type AppSlide =
       photo: { url: string; credit: string } | null;
       org: { name: string; logo?: string } | null;
     }
-  | { kind: 'background' | 'text'; title: string; text: AppText; pic: AppPic; compact: boolean }
-  | { kind: 'stat'; value: string; label: string; note: AppText; pic: AppPic; compact: boolean }
+  | { kind: 'background' | 'text'; title: string; text: AppText; pic: AppPic | null; compact: boolean }
+  | { kind: 'stat'; value: string; label: string; note: AppText; pic: AppPic | null; compact: boolean }
   | {
       kind: 'bars';
       title: string;
@@ -30,11 +31,11 @@ export type AppSlide =
       rows: { label: string; from: string; to: string; fromPct: number; toPct: number; dir: -1 | 0 | 1 }[];
     }
   | { kind: 'flow'; title: string; steps: string[] }
-  | { kind: 'term'; term: string; text: AppText; pic: AppPic; compact: boolean }
-  | { kind: 'quote'; text: string; name: string; note: AppText; pic: AppPic }
+  | { kind: 'term'; term: string; text: AppText; pic: AppPic | null; compact: boolean }
+  | { kind: 'quote'; text: string; name: string; note: AppText; pic: AppPic | null }
   | { kind: 'versus'; title: string; left: { name: string; text: AppText }; right: { name: string; text: AppText } }
   | { kind: 'summary'; first: boolean; text: AppText; pic: AppPic }
-  | { kind: 'point'; text: AppText; pic: AppPic };
+  | { kind: 'point'; text: AppText; pic: AppPic | null };
 
 export type DeckTheme = { accent: string; panel: string; deep: string };
 
@@ -80,8 +81,9 @@ export type IssueListItem = IssueInfo & {
 
 export type BriefingListResponse = { page: number; total: number; pageSize: number; items: IssueListItem[] };
 
+/** art=1 — 그림 이야기 아침판에서 그림이 없는 장을 그림 없이 받아요 (사이트와 같게) */
 export const briefingPath = (p: { date?: string; edition?: Edition } = {}) => {
-  const sp = new URLSearchParams({ edition: p.edition ?? 'morning' });
+  const sp = new URLSearchParams({ edition: p.edition ?? 'morning', art: '1' });
   if (p.date) sp.set('date', p.date);
   return `/briefing?${sp}`;
 };
