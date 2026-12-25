@@ -10,7 +10,7 @@ export const maxDuration = 120;
 export const preferredRegion = "icn1";
 
 /**
- * 새 공고 자동 감지 크론 — vercel.json (한국 시간 오전 8시~밤 9시, 한 시간마다)
+ * 새 공고 자동 감지 크론 — vercel.json (한국 시간 오전 8시~저녁 6시, 한 시간마다)
  * 크론은 'Authorization: Bearer CRON_SECRET', 루틴은 AUTOMATION_TOKEN 으로 불러요. ?dry=1 = 올릴 것만 보고 저장하지 않아요
  */
 export async function GET(req: Request) {

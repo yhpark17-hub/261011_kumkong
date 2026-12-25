@@ -109,7 +109,7 @@ async function Proposals({ sp }: { sp: SP }) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 flex-1 space-y-2">
             <p className="type-caption text-ink-mute">
-              {scanOff ? "꺼져 있어요" : "오전 8시부터 밤 9시까지 매시간 확인해요"}
+              {scanOff ? "꺼져 있어요" : "오전 8시부터 저녁 6시까지 매시간 확인해요"}
               {scan && (
                 <span className="tabular">
                   {" "}

@@ -311,6 +311,7 @@
     "hq": "서울",
     "description": "엔지니어링·에너지 산업 사업자에게 보증·융자 등 금융서비스를 제공하는 산업통상자원부 산하 공제조합",
     "homepage": "https://www.egic.co.kr",
+    "recruitUrl": "https://www.egic.co.kr/web/wcp/WCPRE01M01.html",
     "alioListed": false,
     "blind": "unknown",
     "written": {
@@ -321,7 +322,7 @@
       "major": {
         "type": "unknown"
       },
-      "note": "필기 여부·과목 공개 자료 없음"
+      "note": "서류심사 뒤에 인적성검사를 봐요(2026년 12월 공고 기준). 과목은 공고문에 없어요."
     },
     "stats": []
   },

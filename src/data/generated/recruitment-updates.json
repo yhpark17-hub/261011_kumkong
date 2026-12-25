@@ -292,31 +292,31 @@
   },
   {
     "companyId": "efc",
-    "title": "2026년 직원(법무, 일반사무) 채용",
-    "period": "2026 하반기",
+    "title": "채용전환형 인턴 모집(일반사무)",
+    "period": "2027 상반기",
     "status": "confirmed",
+    "headcount": 3,
     "tracks": [
-      "법무(경력, 2년 계약직·정규직 전환 가능) 1명",
-      "일반사무(채용전환형 인턴 3개월 이내) 2명"
+      "일반사무(채용전환형 인턴)"
     ],
     "events": [
       {
         "type": "posting",
-        "date": "2026-07-30",
-        "time": "14:00"
+        "date": "2026-12-24",
+        "time": "12:00"
       },
       {
         "type": "doc",
-        "date": "2026-08-17",
+        "date": "2027-01-13",
         "time": "16:00"
       }
     ],
     "essayQuestions": [],
-    "postingUrl": "https://www.egic.co.kr/web/wcp/WCPRE01M05.html?blobNo=301021",
-    "sourceUrl": "https://www.egic.co.kr/web/wcp/WCPRE01M05.html?blobNo=301021",
+    "postingUrl": "https://www.egic.co.kr/web/wcp/WCPRE01M05.html?blobNo=471898",
+    "sourceUrl": "https://www.egic.co.kr/web/wcp/WCPRE01M05.html?blobNo=471898",
     "confidence": "high",
-    "updatedAt": "2026-10-20",
-    "note": "정규 신입 공채가 아닌 법무(경력·계약직) + 일반사무(채용전환형 인턴) 채용. 2단계 온라인 인적성검사(직무능력 언어·수리 + 성격검사, 경력 제외) — 날짜는 공고에 없음. 이후 공고는 변호사(경력, 9/7~9/21)뿐이고 2026-10-20 기준 하반기 정규 신입 공채 없음."
+    "updatedAt": "2026-12-25",
+    "note": "3개월 이내의 인턴 기간을 거친 뒤 근무성적 평가로 정규직 전환이 정해져요. 서류심사 다음에 인적성검사, 면접, 건강검진 순서인데 날짜는 공고문에 없어요. 지원하려면 학사학위(2027년 2월 취득 예정 포함)가 있고, 채용이 확정되면 바로(2027년 2월) 근무할 수 있어야 해요. 병역 등 나머지 자격은 공고문에서 확인해 주세요."
   },
   {
     "companyId": "ewp",
