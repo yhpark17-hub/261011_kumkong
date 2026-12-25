@@ -9,7 +9,8 @@ import { githubConfig } from "./github";
 /**
  * 자동 점검(클라우드 에이전트) 연결
  * - 에이전트는 Authorization: Bearer <AUTOMATION_TOKEN> 으로 /api/automation/* 를 호출합니다.
- * - 토큰은 제보 열람(연락처 제외)·제안 등록·초안 등록만 할 수 있고, 사이트 반영은 운영자 승인이 있어야 합니다.
+ * - 토큰은 제보 열람(연락처 제외)·제안 등록·초안 등록만 할 수 있습니다. 새 공고·일정·새 기관 제안은 형식 검사를 통과하면 바로 반영되고(proposal-apply.ts),
+ *   그 밖의 제보 처리는 운영자가 고릅니다.
  */
 
 export function automationConfigured(): boolean {
@@ -47,6 +48,8 @@ export interface RunInfo {
   summary: string;
   checked: number | null;
   proposed: number | null;
+  /** 승인 없이 바로 사이트에 반영된 제안 수 (2026-12-25 이전 기록에는 없음) */
+  applied?: number | null;
   drafts: number | null;
 }
 

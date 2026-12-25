@@ -111,6 +111,10 @@ export interface IncomingResult {
   id?: number;
   status: "created" | "updated" | "skipped" | "invalid";
   reason?: string;
+  /** 바로 사이트에 반영됐는지 (proposal-apply.ts) */
+  applied?: boolean;
+  /** 바로 반영하지 않고 남겨 둔 이유 */
+  held?: string;
 }
 
 const str = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
@@ -233,7 +237,7 @@ export async function saveIncomingProposals(raw: unknown[], runId: string | null
       if (prev) {
         if (Number(prev.status) === PROPOSAL_STATUS.pending) {
           await client.execute({
-            sql: `UPDATE proposals SET title = ?, analysis = ?, company_id = ?, feedback_id = ?, options = ?, recommended = ?, sources = ?, confidence = ?, run_id = ?, created_at = ? WHERE id = ?`,
+            sql: `UPDATE proposals SET title = ?, analysis = ?, company_id = ?, feedback_id = ?, options = ?, recommended = ?, sources = ?, confidence = ?, run_id = ?, created_at = ?, result = NULL WHERE id = ?`,
             args: [title, analysis, companyId, feedbackId, JSON.stringify(options), recommended, JSON.stringify(sources), confidence, runId, Date.now(), Number(prev.id)],
           });
           out.push({ index: i, id: Number(prev.id), status: "updated" });
@@ -264,7 +268,7 @@ export async function automationInbox() {
             ORDER BY f.id LIMIT 100`,
       args: [FEEDBACK_STATUS.open],
     }),
-    // 승인됐지만 저장소에 아직 반영 못 한 일정 수정 (GITHUB_TOKEN 이 없을 때)
+    // 반영하기로 했지만 저장소에 아직 못 넣은 일정 수정 (커밋 실패·GITHUB_TOKEN 없음)
     client.execute("SELECT * FROM proposals WHERE status = 1 ORDER BY id"),
     client.execute({
       sql: "SELECT dedupe_key, status, decided_at FROM proposals WHERE dedupe_key IS NOT NULL AND (status IN (0, 1) OR decided_at > ?)",

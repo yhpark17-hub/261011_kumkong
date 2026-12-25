@@ -1,10 +1,10 @@
 import type { Company, Recruitment } from "./types";
 
 /**
- * 자동 점검 제안 (클라우드 에이전트가 판단 → 운영자가 승인)
- * - schedule : 채용 일정 데이터 수정 (승인하면 recruitment-updates.json 에 반영 → 재배포)
+ * 자동 점검 제안 (클라우드 에이전트가 판단). 일정·새 기관은 올라오는 즉시 반영하고, 근거가 약한 것과 제보 처리만 운영자가 골라요 (server/proposal-apply.ts)
+ * - schedule : 채용 일정 데이터 수정 (recruitment-updates.json 에 반영 → 재배포)
  * - feedback : 사용자 제보·공고 제보·의견 처리 방법
- * - company  : 아직 사이트에 없는 기관 추가 (기관 정보 + 첫 채용 일정 — 승인하면 companies.json·recruitment-updates.json 에 반영)
+ * - company  : 아직 사이트에 없는 기관 추가 (기관 정보 + 첫 채용 일정 — companies.json·recruitment-updates.json 에 반영)
  */
 
 export type ProposalKind = "schedule" | "feedback" | "company";
@@ -26,9 +26,9 @@ export interface ProposalOption {
   record?: Recruitment;
   /** add_company 일 때 새로 더할 기관 (src/data/generated/companies.json 의 한 항목) */
   company?: Company;
-  /** add_company 일 때 미리 찾아 둔 로고 — 승인하면 public/logos/{id}.png · public/logos/wide/{id}.png 로 커밋 */
+  /** add_company 일 때 미리 찾아 둔 로고 — 반영할 때 public/logos/{id}.png · public/logos/wide/{id}.png 로 커밋 */
   logo?: ProposalLogo;
-  /** add_company 일 때 루틴이 찾은 공식 CI 이미지 주소 — 서버가 못 받았으면 승인 때 scripts/logo-sources.json 에 남겨 PC 에서 채워요 */
+  /** add_company 일 때 루틴이 찾은 공식 CI 이미지 주소 — 서버가 못 받았으면 반영할 때 scripts/logo-sources.json 에 남겨 PC 에서 채워요 */
   logoUrl?: string;
   wideLogoUrl?: string;
 }
@@ -52,7 +52,7 @@ export const PROPOSAL_STATUS = { pending: 0, approved: 1, applied: 2, rejected: 
 
 export const PROPOSAL_STATUS_META: Record<number, { label: string; tone: string }> = {
   0: { label: "검토 대기", tone: "bg-ev-written-soft text-primary-text" },
-  1: { label: "승인 · 반영 대기", tone: "bg-canvas-cream text-lemon" },
+  1: { label: "반영 대기", tone: "bg-canvas-cream text-lemon" },
   2: { label: "반영 완료", tone: "bg-ev-final-soft text-ev-final" },
   3: { label: "거절", tone: "bg-canvas-soft text-ink-secondary" },
   4: { label: "반영 실패", tone: "bg-ev-doc-soft text-ev-doc" },

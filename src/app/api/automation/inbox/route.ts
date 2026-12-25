@@ -11,7 +11,7 @@ import { automationInbox } from "@/lib/server/proposals";
 /**
  * 자동 점검 에이전트의 할 일 목록
  * - feedback: 아직 제안이 없는 새 제보 (연락처·IP 제외)
- * - approvedToApply: 운영자가 승인했지만 저장소에 아직 반영 안 된 일정 수정 (GITHUB_TOKEN 이 없을 때)
+ * - approvedToApply: 반영하기로 했지만 저장소에 아직 못 넣은 일정 수정 (커밋이 실패했을 때)
  * - knownKeys: 이미 올렸거나 최근 처리한 제안 키 (중복 제안 방지)
  * - recentlyChecked: 최근 7일 안에 점검한 기관 (기관 id → 마지막 점검 시각)
  * - dataIssues: 지금 사이트에 배포된 일정 데이터의 빈 곳

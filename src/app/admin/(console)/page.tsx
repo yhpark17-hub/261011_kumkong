@@ -101,7 +101,7 @@ async function Dashboard() {
           label="AI 검토 제안"
           value={nf.format(proposals.pending)}
           tone={proposals.pending ? "alert" : "default"}
-          sub={proposals.failed ? `반영 실패 ${proposals.failed}건` : proposals.approved ? `반영 대기 ${proposals.approved}건` : "승인 대기"}
+          sub={proposals.failed ? `반영 실패 ${proposals.failed}건` : proposals.approved ? `반영 대기 ${proposals.approved}건` : "확인 대기"}
           href="/admin/proposals"
         />
         <StatTile

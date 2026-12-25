@@ -217,7 +217,7 @@ CREATE TABLE IF NOT EXISTS briefing_art (
   created_at INTEGER NOT NULL
 );
 
--- 자동 점검(클라우드 에이전트)이 올린 제안 — 운영자가 승인·거절해야 사이트에 반영
+-- 자동 점검(클라우드 에이전트)이 올린 제안 — 새 공고·일정은 바로 반영, 나머지는 운영자가 승인·거절
 -- status: 0 = 검토 대기, 1 = 승인(반영 대기), 2 = 반영 완료, 3 = 거절, 4 = 반영 실패
 CREATE TABLE IF NOT EXISTS proposals (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

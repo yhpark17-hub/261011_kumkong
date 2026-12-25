@@ -8,6 +8,7 @@ import { setAlioScanOff } from "@/lib/server/alio-scan";
 import { db } from "@/lib/server/db";
 import { FEEDBACK_STATUS } from "@/lib/server/feedback";
 import { addCompanyWithRecord, githubConfig, upsertRecruitmentRecords } from "@/lib/server/github";
+import { finishProposal } from "@/lib/server/proposal-apply";
 import { getProposal } from "@/lib/server/proposals";
 import { isAdmin } from "@/lib/server/security";
 
@@ -25,7 +26,7 @@ export async function toggleAlioScan(fd: FormData): Promise<void> {
 }
 
 /**
- * 운영자 결정
+ * 운영자 결정 — 새 공고·일정은 proposal-apply.ts 가 바로 반영하니, 여기는 남겨 둔 것(근거 약함·로고 없음·제보 처리)만 와요
  * - decision=approve + choice: 고른 선택지를 실행 (일정 반영 / 제보 처리)
  * - decision=reject: 아무것도 바꾸지 않고 '거절'로 기록 (같은 제안은 45일간 다시 올라오지 않음)
  * - decision=retry: 반영 실패한 것 다시 시도
@@ -54,19 +55,7 @@ export async function decideProposal(fd: FormData): Promise<void> {
   const option = p.options.find((o) => o.key === choiceKey);
   if (!option) return;
 
-  const finish = async (status: number, result: string | null, extra: { feedback?: number } = {}) => {
-    await client.execute({
-      sql: `UPDATE proposals SET status = ?, choice = ?, admin_note = COALESCE(?, admin_note), result = ?, decided_at = COALESCE(decided_at, ?),
-              applied_at = CASE WHEN ? = 2 THEN ? ELSE applied_at END WHERE id = ?`,
-      args: [status, option.key, note, result, now, status, now, id],
-    });
-    if (extra.feedback != null && p.feedbackId != null) {
-      await client.execute({
-        sql: "UPDATE feedback SET status = ?, handled_at = ? WHERE id = ? AND status = ?",
-        args: [extra.feedback, now, p.feedbackId, FEEDBACK_STATUS.open],
-      });
-    }
-  };
+  const finish = (status: number, result: string | null, extra: { feedback?: number } = {}) => finishProposal(p, option, status, result, { note, ...extra });
 
   switch (option.action) {
     case "update_schedule": {

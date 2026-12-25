@@ -76,7 +76,7 @@ async function Proposals({ sp }: { sp: SP }) {
     <>
       <AdminPageTitle
         title="AI 검토 제안"
-        desc="매일 정해진 시각에 클라우드 에이전트가 일정 데이터를 점검하고, 들어온 제보를 먼저 판단해서 처리 방법을 제안해요. 승인한 것만 사이트에 반영돼요. 잡알리오와 기관 게시판의 새 공고는 승인 없이 바로 올라가요."
+        desc="매일 정해진 시각에 클라우드 에이전트가 일정 데이터를 점검하고, 들어온 제보를 판단해요. 새 공고·일정 수정·새 기관은 승인 없이 바로 올라가고, 확실하지 않은 것과 제보 처리만 여기서 확인을 기다려요."
       />
 
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -88,6 +88,7 @@ async function Proposals({ sp }: { sp: SP }) {
                 <span className="tabular">{formatPostDateTime(run.at)}</span>
                 {run.checked != null && <span>· 기관 {nf.format(run.checked)}곳 확인</span>}
                 {run.proposed != null && <span>· 제안 {nf.format(run.proposed)}건</span>}
+                {run.applied ? <span>· 바로 반영 {nf.format(run.applied)}건</span> : null}
                 {run.drafts != null && run.drafts > 0 && <span>· 초안 {nf.format(run.drafts)}건</span>}
               </p>
               <p className="whitespace-pre-wrap type-body-md text-ink-secondary">{run.summary}</p>
@@ -102,7 +103,7 @@ async function Proposals({ sp }: { sp: SP }) {
             <SetupRow
               ok={setup.github}
               label="GITHUB_TOKEN (선택)"
-              desc={setup.github ? `승인 즉시 ${setup.repo} 에 커밋 → 1~2분 뒤 반영` : "없으면 승인한 일정은 다음 자동 점검 때 반영돼요"}
+              desc={setup.github ? `새 일정이 들어오면 ${setup.repo} 에 바로 커밋 → 1~2분 뒤 반영` : "없으면 새 일정은 다음 자동 점검 때 반영돼요"}
             />
           </ul>
           {mag.drafts > 0 && (
@@ -146,7 +147,7 @@ async function Proposals({ sp }: { sp: SP }) {
             )}
             {newPosts.length > 0 && (
               <div className="pt-2">
-                <p className="type-caption text-ink-mute">바로 올리지 않은 새 글 {nf.format(newPosts.length)}건 — 다음 점검 때 공고문을 읽고 제안해요</p>
+                <p className="type-caption text-ink-mute">바로 올리지 않은 새 글 {nf.format(newPosts.length)}건 — 다음 점검 때 공고문을 읽고 맞으면 바로 올려요</p>
                 <ul className="mt-1 space-y-1 type-body-md text-ink-secondary">
                   {newPosts.slice(0, 12).map((l) => (
                     <li key={l.key}>
@@ -286,6 +287,7 @@ function ProposalCard({
         {pending ? (
           <ConfirmForm action={decideProposal} className="space-y-3">
             <input type="hidden" name="id" value={p.id} />
+            {p.result && <p className="type-caption text-ink-mute">바로 올리지 않은 이유: {p.result}</p>}
             <fieldset className="space-y-2">
               <legend className="mb-1 type-caption text-ink-secondary">처리 방법</legend>
               {p.options.map((o) => (
