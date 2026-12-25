@@ -21,6 +21,18 @@ const MUTED_BAR = '#c3ccd9';
 const zoom = (st: TextStyle, fit: number): TextStyle =>
   fit === 1 ? st : { ...st, fontSize: (st.fontSize ?? 15) * fit, ...(st.lineHeight ? { lineHeight: st.lineHeight * fit } : null) };
 
+/**
+ * 위는 분야 색, 아래로 갈수록 흰색에 가까워지는 바탕 — reach는 흰색이 되는 자리(카드 높이의 몇 배).
+ * LinearGradient의 locations는 0~1만 돼요. 1을 넘기면 아이폰은 바탕을 못 그려 까맣게 나와서, 아래 끝의 색을 미리 섞어 줘요.
+ */
+const fade = (hex: string, reach: number): [string, string] => {
+  const mixed = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16);
+    return Math.round(v + (255 - v) / reach).toString(16).padStart(2, '0');
+  });
+  return [hex, `#${mixed.join('')}`];
+};
+
 /** 그림이 가장 크게 늘어나는 높이 ÷ 카드 폭 — 더 늘리면 그림 양옆이 잘려요 */
 const COVER_CAP = 0.78;
 const ART_CAP = 0.74;
@@ -90,7 +102,7 @@ function Panel({
   children?: ReactNode;
 }) {
   return (
-    <LinearGradient colors={[theme.panel, '#ffffff']} locations={[0, 1.35]} style={[styles.panel, size]}>
+    <LinearGradient colors={fade(theme.panel, 1.35)} style={[styles.panel, size]}>
       {kicker && <Kicker color={theme.accent}>{kicker}</Kicker>}
       {children}
     </LinearGradient>
@@ -223,7 +235,7 @@ function PicCard({
   badges?: AppBadge[];
   children: ReactNode;
 }) {
-  if (!pic) return <PlainCard colors={[theme.panel, '#ffffff']} color={theme.accent} kicker={kicker}>{children}</PlainCard>;
+  if (!pic) return <PlainCard tint={theme.panel} color={theme.accent} kicker={kicker}>{children}</PlainCard>;
   return (
     <Shell>
       <PicPanel pic={pic} theme={theme} kicker={kicker} size={grow(width, ratio)} badges={badges} />
@@ -238,9 +250,9 @@ function PicCard({
 }
 
 /** 그림 없는 글 카드 */
-function PlainCard({ colors, color, kicker, children }: { colors: [string, string]; color: string; kicker: string; children: ReactNode }) {
+function PlainCard({ tint, color, kicker, children }: { tint: string; color: string; kicker: string; children: ReactNode }) {
   return (
-    <LinearGradient colors={colors} locations={[0, 1.2]} style={styles.shell}>
+    <LinearGradient colors={fade(tint, 1.2)} style={styles.shell}>
       <View style={styles.flowHead}>
         <Kicker color={color} style={styles.inlineKicker}>
           {kicker}
@@ -323,7 +335,7 @@ export function Slide({ s, theme, sectionLabel, fit, width }: { s: AppSlide; the
       );
     case 'flow':
       return (
-        <LinearGradient colors={[theme.panel, '#ffffff']} locations={[0, 1.2]} style={styles.shell}>
+        <LinearGradient colors={fade(theme.panel, 1.2)} style={styles.shell}>
           <View style={styles.flowHead}>
             <Kicker color={theme.accent} style={styles.inlineKicker}>
               흐름으로 보기
@@ -425,7 +437,7 @@ export function Slide({ s, theme, sectionLabel, fit, width }: { s: AppSlide; the
       );
       if (!s.pic)
         return (
-          <PlainCard colors={['#fff1d6', '#ffffff']} color={P.lemon} kicker="왜 중요할까">
+          <PlainCard tint="#fff1d6" color={P.lemon} kicker="왜 중요할까">
             {text}
           </PlainCard>
         );
