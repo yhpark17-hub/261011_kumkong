@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ChevronRight, ExternalLink } from "lucide-react";
 import { formatDayHeading } from "@/lib/date";
+import { deckFit, em } from "@/lib/card-fit";
 import { amountOf, type NewsCard } from "@/lib/news-cards";
 import { deckGlosser, deckSize, proseStrings, type Glosser } from "@/lib/news-gloss";
 import { NEWS_SECTION_INFO, newsHref, volLabel, type BriefingIssue, type FlagCode, type IssueStory, type NewsItem, type NewsSection, type StoryBadge, type StoryItem } from "@/lib/news-meta";
@@ -208,8 +209,13 @@ export function StoryHeader({ issue, minutes, count }: { issue: BriefingIssue; m
 /* ------------------------------------------------------------------ */
 
 const SHELL = "flex flex-col overflow-clip rounded-[24px] bg-[#ffffff] shadow-[0_14px_30px_-20px_rgba(43,58,122,0.55)] ring-1 ring-[#2b3a7a]/[0.07]";
-const TITLE = "text-[19px] leading-[1.38] font-bold tracking-[-0.02em] [word-break:keep-all]";
-const BODY = "mt-2 text-[15px] leading-[1.68] [word-break:keep-all]";
+/* 글씨는 장마다 정해 준 배율(--fit)만큼 커져요 — 짧은 장이 비어 보이지 않게 (lib/card-fit) */
+const TITLE = "text-[calc(19px*var(--fit,1))] leading-[1.38] font-bold tracking-[-0.02em] [word-break:keep-all]";
+const BODY = "mt-2 text-[calc(15px*var(--fit,1))] leading-[1.68] [word-break:keep-all]";
+/** 글 칸 — 남는 높이를 그림 칸과 나눠 갖고, 글은 그 가운데에 */
+const TEXT_BOX = "flex flex-[1_0_auto] flex-col justify-center px-5";
+/** 그림 없는 글 카드 바탕 — 흐름 카드와 같은 옅은 하늘색 */
+const TINT = "bg-[linear-gradient(180deg,#eef1fd_0%,#fffdf8_100%)]";
 
 /** 괄호 풀이 — 계산은 lib/news-gloss.ts, 여기서는 풀이 글씨만 작게 */
 function glossed(g: Glosser, s: string): React.ReactNode {
@@ -236,6 +242,23 @@ export function Kicker({ children, tone = "orange" }: { children: React.ReactNod
   );
 }
 
+/**
+ * 카드 위 그림 칸 — base 는 원래 비율, 높이가 남으면 cap 까지만 늘어나요 (너무 늘리면 그림 양옆이 잘려요).
+ * 비율은 보이지 않는 받침이 맡아서, 칸이 늘어나도 폭은 그대로예요.
+ */
+function ArtBox({ src, base, cap, children }: { src: string; base: string; cap: string; children?: React.ReactNode }) {
+  return (
+    <div className={cn("relative flex-[1_0_auto]", cap)}>
+      <span aria-hidden className={cn("block", base)} />
+      <div className="absolute inset-0 overflow-clip bg-[linear-gradient(180deg,#dfe5fd,#f3ecfb)]">
+        {/* eslint-disable-next-line @next/next/no-img-element -- 그날 그린 그림 */}
+        {src && <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
+      </div>
+      {children}
+    </div>
+  );
+}
+
 export function Art({ src, className }: { src: string; className?: string }) {
   return (
     <div className={cn("relative shrink-0 overflow-clip bg-[#e7ebfd]", className)}>
@@ -250,8 +273,7 @@ function Cover({ n, art, badges, total, g }: { n: NewsItem; art: string; badges:
   const tone = SECTION_TONE[n.section];
   return (
     <div className={SHELL}>
-      <div className="relative">
-        {art ? <Art src={art} className="aspect-[5/3.3]" /> : <div className="aspect-[5/3.3] bg-[linear-gradient(180deg,#dfe5fd,#f3ecfb)]" />}
+      <ArtBox src={art} base="aspect-[5/3.3]" cap="max-h-[78cqi]">
         {/* 분야 이름표와 한눈에 보는 표시는 그림 아래 경계에 걸쳐요 (그림 속 국기·글자를 가리지 않게) */}
         <div className="absolute inset-x-3 bottom-0 flex translate-y-1/2 items-center justify-between gap-2">
           <span className="shrink-0 rounded-full px-2.5 py-1 text-[12px] leading-none font-bold shadow-[0_2px_8px_-2px_rgba(43,58,122,0.4)] ring-2 ring-[#ffffff]" style={{ background: tone.soft, color: tone.ink }}>
@@ -265,13 +287,15 @@ function Cover({ n, art, badges, total, g }: { n: NewsItem; art: string; badges:
             </span>
           )}
         </div>
-      </div>
-      <div className="flex flex-1 flex-col px-5 pt-6 pb-4">
-        <Kicker>무슨 일이에요?</Kicker>
-        <p className="mt-2 text-[18px] leading-[1.48] font-bold tracking-[-0.02em] [word-break:keep-all]" style={{ color: C.ink }}>
-          {glossed(g, n.takeaway || n.title)}
-        </p>
-        <p className="mt-auto flex items-center gap-1 pt-3 text-[12.5px] font-semibold" style={{ color: C.mute }}>
+      </ArtBox>
+      <div className="flex flex-[1_0_auto] flex-col px-5 pt-6 pb-4">
+        <div className="flex flex-[1_0_auto] flex-col justify-center">
+          <Kicker>무슨 일이에요?</Kicker>
+          <p className="mt-2 text-[calc(18px*var(--fit,1))] leading-[1.48] font-bold tracking-[-0.02em] [word-break:keep-all]" style={{ color: C.ink }}>
+            {glossed(g, n.takeaway || n.title)}
+          </p>
+        </div>
+        <p className="flex items-center gap-1 pt-3 text-[12.5px] font-semibold" style={{ color: C.mute }}>
           카드 {total}장 · 옆으로 넘겨 보세요
           <ChevronRight className="h-4 w-4 motion-safe:animate-pulse" strokeWidth={2.4} />
         </p>
@@ -280,23 +304,32 @@ function Cover({ n, art, badges, total, g }: { n: NewsItem; art: string; badges:
   );
 }
 
-/** 그림이 있는 글 카드 (알고 가기·쉽게 말하면·용어·숫자) — 글이 길면 그림 칸을 낮춰요 */
-function PicCard({ art, long, badges = [], children }: { art: string; long: boolean; badges?: StoryBadge[]; children: React.ReactNode }) {
+/** 글 카드 (알고 가기·쉽게 말하면·용어·숫자·한마디) — 글이 길면 그림 칸을 낮추고, 그림이 없으면 옅은 바탕에 글을 크게 가운데로 */
+function PicCard({ kicker, art, long, badges = [], children }: { kicker: string; art: string; long: boolean; badges?: StoryBadge[]; children: React.ReactNode }) {
+  if (!art)
+    return (
+      <div className={cn(SHELL, TINT)}>
+        <div className="px-5 pt-5">
+          <Kicker>{kicker}</Kicker>
+        </div>
+        <div className={cn(TEXT_BOX, "pt-1 pb-7")}>{children}</div>
+      </div>
+    );
   return (
     <div className={SHELL}>
-      {art && (
-        <div className="relative">
-          <Art src={art} className={long ? "aspect-[5/2.5]" : "aspect-[5/3]"} />
-          {badges.length > 0 && (
-            <span className="absolute right-3 bottom-0 flex translate-y-1/2 gap-1.5">
-              {badges.map((b, i) => (
-                <Badge key={i} b={b} />
-              ))}
-            </span>
-          )}
-        </div>
-      )}
-      <div className={cn("flex flex-1 flex-col px-5 pb-5", art && badges.length ? "pt-5" : "pt-4")}>{children}</div>
+      <ArtBox src={art} base={long ? "aspect-[5/2.5]" : "aspect-[5/3]"} cap="max-h-[74cqi]">
+        {badges.length > 0 && (
+          <span className="absolute right-3 bottom-0 flex translate-y-1/2 gap-1.5">
+            {badges.map((b, i) => (
+              <Badge key={i} b={b} />
+            ))}
+          </span>
+        )}
+      </ArtBox>
+      <div className={cn(TEXT_BOX, "pb-5", badges.length ? "pt-5" : "pt-4")}>
+        <Kicker>{kicker}</Kicker>
+        {children}
+      </div>
     </div>
   );
 }
@@ -385,8 +418,12 @@ function Change({ c }: { c: Extract<NewsCard, { type: "change" }> }) {
 function ChartCard({ kicker, title, note, g, children }: { kicker: string; title: string; note: string; g: Glosser; children: React.ReactNode }) {
   return (
     <div className={SHELL}>
-      <div className="relative aspect-[5/3.7] shrink-0 overflow-clip bg-[linear-gradient(180deg,#e7ebfd_0%,#f6effc_100%)]">{children}</div>
-      <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
+      {/* 높이가 남으면 도표가 커져요 */}
+      <div className="relative flex-[3_0_auto] overflow-clip bg-[linear-gradient(180deg,#e7ebfd_0%,#f6effc_100%)]">
+        <span aria-hidden className="block aspect-[5/3.7]" />
+        {children}
+      </div>
+      <div className={cn(TEXT_BOX, "pt-4 pb-5")}>
         <Kicker tone="sky">{kicker}</Kicker>
         {title && (
           <h4 className={cn(TITLE, "mt-2")} style={{ color: C.ink }}>
@@ -408,8 +445,7 @@ function Middle({ c, art, badges, g }: { c: NewsCard; art: string; badges: Story
     case "background":
     case "text":
       return (
-        <PicCard art={art} long={c.text.length > 120} badges={badges}>
-          <Kicker>{c.type === "background" ? "알고 가기" : "쉽게 말하면"}</Kicker>
+        <PicCard kicker={c.type === "background" ? "알고 가기" : "쉽게 말하면"} art={art} long={c.text.length > 120} badges={badges}>
           {c.title && (
             <h4 className={cn(TITLE, "mt-2")} style={{ color: C.ink }}>
               {c.title}
@@ -422,9 +458,8 @@ function Middle({ c, art, badges, g }: { c: NewsCard; art: string; badges: Story
       );
     case "term":
       return (
-        <PicCard art={art} long={c.text.length > 120} badges={badges}>
-          <Kicker>용어 풀이</Kicker>
-          <p className="mt-2 text-[20px] leading-snug font-extrabold [word-break:keep-all]" style={{ color: C.navy }}>
+        <PicCard kicker="용어 풀이" art={art} long={c.text.length > 120} badges={badges}>
+          <p className="mt-2 text-[calc(20px*var(--fit,1))] leading-snug font-extrabold [word-break:keep-all]" style={{ color: C.navy }}>
             {c.term}
           </p>
           <p className={BODY} style={{ color: C.body }}>
@@ -434,16 +469,19 @@ function Middle({ c, art, badges, g }: { c: NewsCard; art: string; badges: Story
       );
     case "stat":
       return (
-        <PicCard art={art} long={c.note.length > 80} badges={badges}>
-          <Kicker>숫자로 보기</Kicker>
-          <p className={cn(jua.className, "mt-2.5 w-fit tabular text-[clamp(34px,10vw,44px)] leading-[1.05] [overflow-wrap:anywhere]")} style={{ color: C.navy }}>
+        <PicCard kicker="숫자로 보기" art={art} long={c.note.length > 80} badges={badges}>
+          {/* 큰 숫자도 배율만큼 커지되 카드 폭은 넘지 않게 */}
+          <p
+            className={cn(jua.className, "mt-2.5 w-fit tabular leading-[1.05] [overflow-wrap:anywhere]")}
+            style={{ color: C.navy, fontSize: `max(28px, min(clamp(34px, 10vw, 44px) * var(--fit, 1), ${(84 / Math.max(1, em(c.value))).toFixed(1)}cqi))` }}
+          >
             <span className="bg-[linear-gradient(transparent_62%,#ffd84d_62%)] px-0.5">{c.value}</span>
           </p>
-          <p className="mt-2 text-[16.5px] leading-snug font-bold [word-break:keep-all]" style={{ color: C.ink }}>
+          <p className="mt-2 text-[calc(16.5px*var(--fit,1))] leading-snug font-bold [word-break:keep-all]" style={{ color: C.ink }}>
             {c.label}
           </p>
           {c.note && (
-            <p className="mt-1.5 text-[14.5px] leading-relaxed [word-break:keep-all]" style={{ color: C.body }}>
+            <p className="mt-1.5 text-[calc(14.5px*var(--fit,1))] leading-relaxed [word-break:keep-all]" style={{ color: C.body }}>
               {glossed(g, c.note)}
             </p>
           )}
@@ -465,7 +503,7 @@ function Middle({ c, art, badges, g }: { c: NewsCard; art: string; badges: Story
       // 단계가 모두 날짜로 시작하면 일정표 (마지막 장을 결론처럼 칠하지 않아요)
       const calendar = c.steps.every((st) => /^\d{1,2}일/.test(st));
       return (
-        <div className={cn(SHELL, "bg-[linear-gradient(180deg,#eef1fd_0%,#fffdf8_100%)]")}>
+        <div className={cn(SHELL, TINT)}>
           <div className="px-5 pt-5">
             <Kicker tone="sky">{calendar ? "이번 주 달력" : "흐름으로 보기"}</Kicker>
             {c.title && (
@@ -487,7 +525,7 @@ function Middle({ c, art, badges, g }: { c: NewsCard; art: string; badges: Story
                     {i + 1}
                   </span>
                   <span
-                    className="min-w-0 flex-1 rounded-2xl px-3.5 py-2.5 text-[14.5px] leading-snug font-semibold [word-break:keep-all]"
+                    className="min-w-0 flex-1 rounded-2xl px-3.5 py-2.5 text-[calc(14.5px*var(--fit,1))] leading-snug font-semibold [word-break:keep-all]"
                     style={last ? { background: C.navy, color: "#ffffff" } : { background: "#ffffff", color: C.ink, boxShadow: "0 1px 3px rgba(43,58,122,0.12)" }}
                   >
                     {s}
@@ -501,12 +539,11 @@ function Middle({ c, art, badges, g }: { c: NewsCard; art: string; badges: Story
     }
     case "quote":
       return (
-        <PicCard art={art} long={c.note.length > 80} badges={badges}>
-          <Kicker>한마디</Kicker>
-          <p className="mt-2 text-[18px] leading-snug font-extrabold [word-break:keep-all]" style={{ color: C.ink }}>
+        <PicCard kicker="한마디" art={art} long={c.note.length > 80} badges={badges}>
+          <p className="mt-2 text-[calc(18px*var(--fit,1))] leading-snug font-extrabold [word-break:keep-all]" style={{ color: C.ink }}>
             &ldquo;{c.text}&rdquo;
           </p>
-          <p className="mt-1.5 text-[14px] font-semibold" style={{ color: C.mute }}>
+          <p className="mt-1.5 text-[calc(14px*var(--fit,1))] font-semibold" style={{ color: C.mute }}>
             {c.name}
           </p>
           {c.note && (
@@ -529,11 +566,11 @@ function Middle({ c, art, badges, g }: { c: NewsCard; art: string; badges: Story
           </div>
           <div className="grid flex-1 grid-cols-2 gap-2 px-4 pt-3 pb-5">
             {[c.left, c.right].map((side, i) => (
-              <div key={i} className="flex flex-col rounded-2xl px-3 py-4" style={{ background: i === 0 ? "#eef1fd" : "#fdebd6" }}>
-                <p className={cn(jua.className, "text-[18px] leading-tight [word-break:keep-all]")} style={{ color: i === 0 ? C.navy : "#9a4d0d" }}>
+              <div key={i} className="flex flex-col justify-center rounded-2xl px-3 py-4" style={{ background: i === 0 ? "#eef1fd" : "#fdebd6" }}>
+                <p className={cn(jua.className, "text-[calc(18px*var(--fit,1))] leading-tight [word-break:keep-all]")} style={{ color: i === 0 ? C.navy : "#9a4d0d" }}>
                   {side.name}
                 </p>
-                <p className="mt-2 text-[14px] leading-relaxed [word-break:keep-all]" style={{ color: C.body }}>
+                <p className="mt-2 text-[calc(14px*var(--fit,1))] leading-relaxed [word-break:keep-all]" style={{ color: C.body }}>
                   {glossed(g, side.text)}
                 </p>
               </div>
@@ -548,13 +585,19 @@ function Middle({ c, art, badges, g }: { c: NewsCard; art: string; badges: Story
 function Point({ text, art, g }: { text: string; art: string; g: Glosser }) {
   return (
     <div className={cn(SHELL, "bg-[linear-gradient(180deg,#ffffff_0%,#fff6e8_100%)]")}>
-      {art && <Art src={art} className="aspect-[5/2.6]" />}
-      <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
-        <Kicker>그래서, 왜 중요할까?</Kicker>
-        <p className="mt-2 text-[13px] font-bold" style={{ color: "#9a4d0d" }}>
+      {art ? (
+        <ArtBox src={art} base="aspect-[5/2.6]" cap="max-h-[74cqi]" />
+      ) : (
+        <div className="px-5 pt-5">
+          <Kicker>그래서, 왜 중요할까?</Kicker>
+        </div>
+      )}
+      <div className={cn(TEXT_BOX, art ? "pt-4 pb-5" : "pt-1 pb-7")}>
+        {art && <Kicker>그래서, 왜 중요할까?</Kicker>}
+        <p className="mt-2 text-[calc(13px*var(--fit,1))] font-bold" style={{ color: "#9a4d0d" }}>
           필기·면접 포인트
         </p>
-        <p className="mt-1 text-[15px] leading-[1.7] [word-break:keep-all]" style={{ color: C.ink }}>
+        <p className="mt-1 text-[calc(15px*var(--fit,1))] leading-[1.7] [word-break:keep-all]" style={{ color: C.ink }}>
           {glossed(g, text)}
         </p>
       </div>
@@ -585,11 +628,13 @@ function Chapter({ n, no, item, pointArt }: { n: NewsItem; no: number; item: Sto
   const coverG = gloss([n.takeaway || n.title]);
   const middles = n.cards.map((c, i) => <Middle key={i} c={c} art={item.cards[i] ?? ""} badges={item.cardBadges[i] ?? []} g={gloss(proseStrings(c))} />);
   const pointG = n.point ? gloss([n.point]) : null;
+  const drawn = { cards: n.cards.map((_, i) => Boolean(item.cards[i])), point: Boolean(pointArt) };
   return (
     <section id={`item-${n.id}`} className="scroll-mt-36">
       <CardDeck
         id={n.id}
         look="story"
+        fit={{ phone: deckFit(n, drawn, 281), wide: deckFit(n, drawn, 330) }}
         label={`${pad(no)} ${n.title}`}
         head={
           <div className="px-1">

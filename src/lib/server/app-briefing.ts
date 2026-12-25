@@ -1,4 +1,5 @@
 import "server-only";
+import { deckFit, type DeckArts } from "../card-fit";
 import { amountOf, isMoneyUnit, type NewsCard } from "../news-cards";
 import { deckGlosser, deckSize, proseStrings, summaryChunks, type GlossPart, type Glosser } from "../news-gloss";
 import {
@@ -77,6 +78,8 @@ export interface AppStory {
   /** 시간표 칸 이름 */
   short: string;
   slides: AppSlide[];
+  /** 장마다 글씨 배율 (lib/card-fit, 웹 카드와 같은 계산) — 글이 짧은 장이 비어 보이지 않게 */
+  fit: number[];
   readMore: { url: string; label: string };
   /** 그림 이야기 — 다음 기사로 넘어가는 다리 글 (마지막 기사는 없음) */
   bridge?: { label: string; text: string } | null;
@@ -289,7 +292,7 @@ export function appStory(n: NewsItem, no: number, story?: StoryArt): AppStory {
   }
   if (n.point) slides.push({ kind: "point", text: gloss([n.point]).r(n.point), pic: appPic("kong-note", theme.accent) });
 
-  return storyShell(n, no, slides);
+  return storyShell(n, no, slides, null);
 }
 
 /** 그림 이야기 아침판 기사 한 건 (웹 StoryLetter Chapter) — 표지 그림 → 사이 장(그림은 있는 장만) → 왜 중요할까 */
@@ -318,10 +321,14 @@ function storySlides(n: NewsItem, no: number, { item, pointArt, nullable, last }
     slides.push(badges.length && "pic" in slide ? ({ ...slide, badges } as AppSlide) : slide);
   });
   if (n.point) slides.push({ kind: "point", text: gloss([n.point]).r(n.point), pic: or(pointArt, () => appPic("kong-note", theme.accent)) });
-  return { ...storyShell(n, no, slides), bridge: last ? null : item.bridge };
+  const drawn = { cards: n.cards.map((_, i) => Boolean(item.cards[i])), point: Boolean(pointArt) };
+  return { ...storyShell(n, no, slides, drawn), bridge: last ? null : item.bridge };
 }
 
-function storyShell(n: NewsItem, no: number, slides: AppSlide[]): AppStory {
+/** 앱 카드 폭 (아이폰 390 기준) — 글씨 배율을 이 폭으로 어림해요 */
+const APP_CARD_W = 300;
+
+function storyShell(n: NewsItem, no: number, slides: AppSlide[], arts: DeckArts | null): AppStory {
   return {
     id: n.id,
     no,
@@ -332,6 +339,7 @@ function storyShell(n: NewsItem, no: number, slides: AppSlide[]): AppStory {
     title: n.title,
     short: n.short || n.title,
     slides,
+    fit: deckFit(n, arts, APP_CARD_W),
     readMore: n.sourceUrl
       ? { url: n.sourceUrl, label: `자세히 보기${n.sourceName ? ` · ${n.sourceName}` : ""}` }
       : { url: absUrl(newsHref(n.id))!, label: "자세히 보기" },

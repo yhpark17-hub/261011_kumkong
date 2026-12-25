@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ChevronRight, ExternalLink } from "lucide-react";
+import { deckFit, em } from "@/lib/card-fit";
 import { amountOf, isMoneyUnit, type NewsCard } from "@/lib/news-cards";
 import { deckGlosser, deckSize, proseStrings, summaryChunks, type Glosser } from "@/lib/news-gloss";
 import { NEWS_SECTION_INFO, newsHref, type NewsItem, type NewsSection } from "@/lib/news-meta";
@@ -29,8 +30,9 @@ export const timetableItem = (n: NewsItem): TimetableItem => ({ id: n.id, label:
 /* ------------------------------------------------------------------ */
 
 const SHELL = "flex flex-col overflow-clip rounded-[22px] bg-canvas shadow-[0_14px_30px_-18px_rgba(28,30,84,0.5)] ring-1 ring-brand-dark/5";
-const HEAD = "text-[20px] leading-[1.32] font-bold tracking-[-0.02em] text-ink [word-break:keep-all]";
-const BODY = "mt-2 text-[15px] leading-[1.65] text-ink-secondary [word-break:keep-all]";
+/* 글씨는 장마다 정해 준 배율(--fit)만큼 커져요 — 짧은 장이 비어 보이지 않게 (lib/card-fit) */
+const HEAD = "text-[calc(20px*var(--fit,1))] leading-[1.32] font-bold tracking-[-0.02em] text-ink [word-break:keep-all]";
+const BODY = "mt-2 text-[calc(15px*var(--fit,1))] leading-[1.65] text-ink-secondary [word-break:keep-all]";
 const DOTS = "absolute inset-0 bg-[radial-gradient(rgba(28,30,84,0.07)_1.2px,transparent_1.2px)] bg-[length:16px_16px]";
 
 /** 카드 그림 — 정해진 그림(콩이·부품 장면) 또는 'who:인물' 초상 */
@@ -52,14 +54,15 @@ function PicCredit({ name }: { name: string }) {
   return credit ? <span className="absolute right-2 bottom-1 z-10 rounded bg-canvas/75 px-1 text-[9px] text-ink-mute">{credit}</span> : null;
 }
 
-/** 카드 위쪽 그림 칸 — 분야 색 바탕 + 이름표 */
+/** 카드 위쪽 그림 칸 — 분야 색 바탕 + 이름표. 높이가 남으면 글 칸과 나눠 가지며 늘어나요 (비율은 보이지 않는 받침이 맡아요) */
 function Panel({ theme, kicker, tall = false, compact = false, children }: { theme: Theme; kicker?: string; tall?: boolean; compact?: boolean; children: React.ReactNode }) {
   // 글이 긴 장은 그림 칸을 낮춰 글이 한눈에 들어오게
   return (
     <div
-      className={cn("relative shrink-0 overflow-clip", tall ? "aspect-[5/3.7]" : compact ? "aspect-[5/2.3]" : "aspect-[5/3]")}
+      className={cn("relative overflow-clip", tall ? "flex-[3_0_auto]" : "max-h-[74cqi] flex-[1_0_auto]")}
       style={{ background: `linear-gradient(180deg, ${theme.panel} 0%, #ffffff 135%)` }}
     >
+      <span aria-hidden className={cn("block", tall ? "aspect-[5/3.7]" : compact ? "aspect-[5/2.3]" : "aspect-[5/3]")} />
       <span aria-hidden className={DOTS} />
       {kicker && (
         <span className="absolute top-3 left-3 z-10 rounded-full bg-canvas/90 px-2.5 py-1 text-[12px] font-bold shadow-[0_1px_2px_rgba(0,0,0,0.08)]" style={{ color: theme.accent }}>
@@ -71,7 +74,7 @@ function Panel({ theme, kicker, tall = false, compact = false, children }: { the
   );
 }
 
-const Caption = ({ children }: { children: React.ReactNode }) => <div className="flex flex-1 flex-col px-5 pt-4 pb-5">{children}</div>;
+const Caption = ({ children }: { children: React.ReactNode }) => <div className="flex flex-[1_0_auto] flex-col justify-center px-5 pt-4 pb-5">{children}</div>;
 
 /* ------------------------------------------------------------------ */
 /* 괄호 풀이 — 계산은 lib/news-gloss.ts (앱 API와 같이 씀), 여기서는 풀이 글씨만 작게   */
@@ -207,7 +210,8 @@ function Cover({ n, total, theme, a, pic }: { n: NewsItem; total: number; theme:
   const org = picPerson(pic) ? findOrgs(n.title, 1)[0] : undefined;
   return (
     <div className="flex flex-col overflow-clip rounded-[22px] text-on-primary shadow-[0_14px_30px_-18px_rgba(28,30,84,0.6)]" style={{ background: `linear-gradient(165deg, ${theme.deep} 0%, ${theme.accent} 140%)` }}>
-      <div className="relative aspect-[5/3] shrink-0 overflow-clip">
+      <div className="relative max-h-[74cqi] flex-[1_0_auto] overflow-clip">
+        <span aria-hidden className="block aspect-[5/3]" />
         {n.imageUrl ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element -- 운영자가 올린 사진 (Blob 주소) */}
@@ -237,9 +241,9 @@ function Cover({ n, total, theme, a, pic }: { n: NewsItem; total: number; theme:
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col px-5 pt-3.5 pb-5">
-        <p className="text-[19px] leading-[1.42] font-bold tracking-[-0.02em] [word-break:keep-all]">{a.r(n.takeaway || n.title)}</p>
-        <p className="mt-auto flex items-center gap-1 pt-3 text-[12px] font-semibold text-on-primary/75">
+      <div className="flex flex-[1_0_auto] flex-col px-5 pt-3.5 pb-5">
+        <p className="my-auto text-[calc(19px*var(--fit,1))] leading-[1.42] font-bold tracking-[-0.02em] [word-break:keep-all]">{a.r(n.takeaway || n.title)}</p>
+        <p className="flex items-center gap-1 pt-3 text-[12px] font-semibold text-on-primary/75">
           카드 {total}장 · 옆으로 넘겨 보세요
           <ChevronRight className="h-4 w-4 motion-safe:animate-pulse" strokeWidth={2.4} />
         </p>
@@ -287,11 +291,14 @@ function Middle({ c, theme, id, a, pic }: { c: NewsCard; theme: Theme; id: strin
             <PicCredit name={pic} />
           </Panel>
           <Caption>
-            <p className="tabular text-[clamp(30px,9.5vw,42px)] leading-[1.05] font-extrabold tracking-[-0.03em] [overflow-wrap:anywhere]" style={{ color: theme.accent }}>
+            <p
+              className="tabular leading-[1.05] font-extrabold tracking-[-0.03em] [overflow-wrap:anywhere]"
+              style={{ color: theme.accent, fontSize: `max(28px, min(clamp(30px, 9.5vw, 42px) * var(--fit, 1), ${(84 / Math.max(1, em(c.value))).toFixed(1)}cqi))` }}
+            >
               {c.value}
             </p>
-            <p className="mt-2 text-[17px] leading-snug font-bold text-ink [word-break:keep-all]">{c.label}</p>
-            {c.note && <p className="mt-1.5 text-[14px] leading-relaxed text-ink-secondary [word-break:keep-all]">{a.r(c.note)}</p>}
+            <p className="mt-2 text-[calc(17px*var(--fit,1))] leading-snug font-bold text-ink [word-break:keep-all]">{c.label}</p>
+            {c.note && <p className="mt-1.5 text-[calc(14px*var(--fit,1))] leading-relaxed text-ink-secondary [word-break:keep-all]">{a.r(c.note)}</p>}
           </Caption>
         </div>
       );
@@ -338,7 +345,7 @@ function Middle({ c, theme, id, a, pic }: { c: NewsCard; theme: Theme; id: strin
                     {i + 1}
                   </span>
                   <span
-                    className={cn("min-w-0 flex-1 rounded-xl px-3.5 py-2.5 text-[15px] leading-snug font-semibold [word-break:keep-all]", last ? "text-on-primary" : "bg-canvas text-ink shadow-[0_1px_3px_rgba(28,30,84,0.1)]")}
+                    className={cn("min-w-0 flex-1 rounded-xl px-3.5 py-2.5 text-[calc(15px*var(--fit,1))] leading-snug font-semibold [word-break:keep-all]", last ? "text-on-primary" : "bg-canvas text-ink shadow-[0_1px_3px_rgba(28,30,84,0.1)]")}
                     style={last ? { background: theme.deep } : undefined}
                   >
                     {s}
@@ -358,7 +365,7 @@ function Middle({ c, theme, id, a, pic }: { c: NewsCard; theme: Theme; id: strin
             <PicCredit name={pic} />
           </Panel>
           <Caption>
-            <p className="w-fit rounded-xl px-3 py-1 text-[21px] leading-snug font-extrabold [word-break:keep-all]" style={{ background: theme.panel, color: theme.deep }}>
+            <p className="w-fit rounded-xl px-3 py-1 text-[calc(21px*var(--fit,1))] leading-snug font-extrabold [word-break:keep-all]" style={{ background: theme.panel, color: theme.deep }}>
               {c.term}
             </p>
             <p className={cn(BODY, "mt-3")}>{a.r(c.text)}</p>
@@ -398,11 +405,11 @@ function Middle({ c, theme, id, a, pic }: { c: NewsCard; theme: Theme; id: strin
           <div className="grid flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-1.5 px-4 pt-3 pb-4">
             {[c.left, null, c.right].map((side, i) =>
               side ? (
-                <div key={i} className="flex flex-col rounded-2xl px-3 py-4" style={{ background: i === 0 ? "#eef2f7" : theme.panel }}>
-                  <p className="text-[19px] leading-tight font-extrabold [word-break:keep-all]" style={{ color: i === 0 ? "#273951" : theme.deep }}>
+                <div key={i} className="flex flex-col justify-center rounded-2xl px-3 py-4" style={{ background: i === 0 ? "#eef2f7" : theme.panel }}>
+                  <p className="text-[calc(19px*var(--fit,1))] leading-tight font-extrabold [word-break:keep-all]" style={{ color: i === 0 ? "#273951" : theme.deep }}>
                     {side.name}
                   </p>
-                  <p className="mt-2.5 text-[14px] leading-relaxed text-ink-secondary [word-break:keep-all]">{a.r(side.text)}</p>
+                  <p className="mt-2.5 text-[calc(14px*var(--fit,1))] leading-relaxed text-ink-secondary [word-break:keep-all]">{a.r(side.text)}</p>
                 </div>
               ) : (
                 <span key={i} className="inline-flex h-8 w-8 items-center justify-center self-center rounded-full bg-brand-dark text-[11px] font-extrabold text-on-primary">
@@ -426,7 +433,7 @@ function SummarySlide({ text, first, theme, id, a, pic }: { text: string; first:
         <PicCredit name={pic} />
       </Panel>
       <Caption>
-        <p className="text-[15px] leading-[1.7] text-ink [word-break:keep-all]">{a.r(text)}</p>
+        <p className="text-[calc(15px*var(--fit,1))] leading-[1.7] text-ink [word-break:keep-all]">{a.r(text)}</p>
       </Caption>
     </div>
   );
@@ -435,14 +442,15 @@ function SummarySlide({ text, first, theme, id, a, pic }: { text: string; first:
 function Point({ text, theme, id, a }: { text: string; theme: Theme; id: string; a: Ann }) {
   return (
     <div className={SHELL}>
-      <div className="relative aspect-[5/2.5] shrink-0 overflow-clip bg-linear-to-b from-[#ffe9bf] to-[#fff7e8]">
+      <div className="relative max-h-[74cqi] flex-[1_0_auto] overflow-clip bg-linear-to-b from-[#ffe9bf] to-[#fff7e8]">
+        <span aria-hidden className="block aspect-[5/2.5]" />
         <span aria-hidden className={DOTS} />
         <span className="absolute top-3 left-3 z-10 rounded-full bg-canvas/90 px-2.5 py-1 text-[12px] font-bold text-lemon shadow-[0_1px_2px_rgba(0,0,0,0.08)]">왜 중요할까</span>
         <Pic name="kong-note" theme={theme} id={id} className="absolute inset-x-0 bottom-0 h-[96%] w-full" />
       </div>
       <Caption>
-        <p className="text-[13px] font-bold text-lemon">필기·면접 포인트</p>
-        <p className="mt-1.5 text-[15px] leading-[1.7] text-ink [word-break:keep-all]">{a.r(text)}</p>
+        <p className="text-[calc(13px*var(--fit,1))] font-bold text-lemon">필기·면접 포인트</p>
+        <p className="mt-1.5 text-[calc(15px*var(--fit,1))] leading-[1.7] text-ink [word-break:keep-all]">{a.r(text)}</p>
       </Caption>
     </div>
   );
@@ -505,7 +513,7 @@ export function NewsDeck({ n, no }: { n: NewsItem; no: number }) {
   const pointAnn = n.point ? ann([n.point]) : null;
   return (
     <div id={`item-${n.id}`} className="scroll-mt-32">
-      <CardDeck id={n.id} label={`${pad(no)} ${n.title}`} head={<DeckHead n={n} no={no} />} foot={<ReadMore n={n} />}>
+      <CardDeck id={n.id} label={`${pad(no)} ${n.title}`} fit={{ phone: deckFit(n, null, 281), wide: deckFit(n, null, 330) }} head={<DeckHead n={n} no={no} />} foot={<ReadMore n={n} />}>
         <Cover n={n} total={total} theme={theme} a={coverAnn} pic={coverPic} />
         {middles}
         {n.point && pointAnn && <Point text={n.point} theme={theme} id={id(9)} a={pointAnn} />}

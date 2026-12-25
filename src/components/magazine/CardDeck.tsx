@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Children, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { Check, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { NEWS_SECTION_INFO, type NewsSection } from "@/lib/news-meta";
 import { cn } from "../ui";
@@ -31,6 +31,7 @@ const useSeen = () =>
  * 카드뉴스 한 묶음 — 옆으로 밀거나 화살표·막대를 눌러 한 장씩 넘겨요.
  * 카드는 서버에서 그린 것을 children 으로 받고, 여기서는 넘기기·몇 번째 장인지만 다뤄요.
  * 카드는 카드뉴스처럼 4:5 — 한 묶음 안에서 가장 긴 장에 맞춰 높이가 같아요 (글이 길면 그만큼 늘어나요). 넓은 화면은 여러 장이 나란히 보여요.
+ * 짧은 장이 아래가 비어 보이지 않게, 장마다 글씨 배율(--fit)을 주고 그림 칸이 남는 높이를 나눠 가져요 (lib/card-fit).
  */
 export function CardDeck({
   id,
@@ -38,6 +39,7 @@ export function CardDeck({
   head,
   foot,
   look,
+  fit,
   children,
 }: {
   id: number;
@@ -46,6 +48,8 @@ export function CardDeck({
   foot?: ReactNode;
   /** story = 그림 이야기 아침판 (파스텔 색 넘김 막대·단추) */
   look?: "story";
+  /** 장마다 글씨 배율 (lib/card-fit) — 휴대폰 폭 · 넓은 화면 폭. 카드 안에서는 --fit 으로 받아 써요 */
+  fit?: { phone: number[]; wide: number[] };
   children: ReactNode;
 }) {
   const story = look === "story";
@@ -134,7 +138,14 @@ export function CardDeck({
           카드 안의 글이 아래에서 잘렸어요. 그래서 4:5 는 보이지 않는 받침(span)이 맡고, 카드는 같은 칸에 겹쳐 내용만큼 자라요.
         */}
         {slides.map((s, i) => (
-          <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${total}`} className="grid w-[84%] shrink-0 snap-start sm:w-[330px] md:w-[350px]">
+          <div
+            key={i}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} / ${total}`}
+            style={{ "--fit-phone": fit?.phone[i] ?? 1, "--fit-wide": fit?.wide[i] ?? 1 } as CSSProperties}
+            className="@container grid w-[84%] shrink-0 snap-start [--fit:var(--fit-phone)] sm:w-[330px] sm:[--fit:var(--fit-wide)] md:w-[350px]"
+          >
             <span aria-hidden className="col-start-1 row-start-1 aspect-[4/5]" />
             <div className="col-start-1 row-start-1 flex min-w-0 flex-col *:flex-1">{s}</div>
           </div>
