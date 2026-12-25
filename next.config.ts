@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
     // 업로드한 이미지(Vercel Blob)
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
   },
+  // 기관 로고는 거의 안 바뀌는 작은 파일이라 하루 동안 브라우저에 담아 둬요
+  async headers() {
+    return [{ source: "/logos/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }];
+  },
   turbopack: {
     rules: {
       "*.css": {

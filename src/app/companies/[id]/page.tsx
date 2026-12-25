@@ -120,6 +120,7 @@ function CompanyContent({ id }: { id: string }) {
               alt={`${company.name} 로고`}
               width={240}
               height={60}
+              unoptimized
               className="h-9 w-auto max-w-[220px] object-contain"
             />
           </span>

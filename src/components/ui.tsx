@@ -81,7 +81,8 @@ export function CompanyAvatar({
         )}
         aria-hidden
       >
-        <Image src={company.logo} alt="" width={px} height={px} className="h-full w-full object-contain" />
+        {/* 이미 128px 로 줄여 둔 작은 파일이라 이미지 변환을 거치지 않아요 — 변환을 처음 할 때 1초쯤 빈 칸으로 보였어요 */}
+        <Image src={company.logo} alt="" width={px} height={px} unoptimized className="h-full w-full object-contain" />
       </span>
     );
   }
