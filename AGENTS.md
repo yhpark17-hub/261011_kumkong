@@ -16,6 +16,7 @@ Next.js 16(App Router) + Tailwind v4 · DB는 Turso · `main` 에 푸시하면 V
 클라우드 자동 루틴(점검·브리핑)은 `scripts/automation/ROUTINE.md` 를 따릅니다. 이 문서와 어긋나면 ROUTINE.md 가 우선입니다.
 
 잡알리오의 새 신입 공고는 서버가 매시간 찾아 승인 없이 바로 올립니다(2026-12-25부터). 훑기는 `src/lib/server/alio-scan.ts`, 가려내는 규칙은 `scripts/lib/alio-core.mjs`, 끄고 켜기는 운영자 화면 'AI 검토 제안'(`/admin/proposals`)에 있습니다. 접수 기간까지만 자동이고 필기·면접 날짜는 루틴이 공고문을 읽어 채웁니다.
+잡알리오에 안 나오는 은행·공제회·협회·지방공기업은 같은 시각에 각 기관 채용 게시판의 새 글을 읽습니다(`src/lib/server/board-scan.ts`, 게시판 목록 `scripts/lib/board-core.mjs`). 확인 시간은 한국 시간 오전 8시~저녁 6시입니다(`vercel.json`).
 
 ## 1. 사실 — 날짜·숫자를 지어내지 않습니다
 

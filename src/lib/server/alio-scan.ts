@@ -1,4 +1,5 @@
 import "server-only";
+import { BOARD_NOTE } from "../../../scripts/lib/board-core.mjs";
 import { AUTO_NOTE, judgePosting, listPostings, postingUrl, readPosting, toRecord } from "../../../scripts/lib/alio-core.mjs";
 import { COMPANIES, RECRUITMENTS, getRecruitment } from "../data";
 import { addDays, todayKST } from "../date";
@@ -61,11 +62,11 @@ function newCompany(d: DirectoryEntry, recruitUrl: string | null): Company {
   };
 }
 
-const lastDate = (r: Recruitment) => r.events.map((e) => e.endDate ?? e.date).sort().at(-1) ?? "";
-const docDate = (r: Recruitment) => r.events.filter((e) => e.type === "doc").map((e) => e.endDate ?? e.date).sort().at(-1) ?? "";
+export const lastDate = (r: Recruitment) => r.events.map((e) => e.endDate ?? e.date).sort().at(-1) ?? "";
+export const docDate = (r: Recruitment) => r.events.filter((e) => e.type === "doc").map((e) => e.endDate ?? e.date).sort().at(-1) ?? "";
 
 /** 지난 회차의 자기소개서 문항은 '지난 회차 기준'으로 남겨 둬요 */
-function keepEssays(next: Recruitment, prev: Recruitment | undefined): Recruitment {
+export function keepEssays(next: Recruitment, prev: Recruitment | undefined): Recruitment {
   if (!prev?.essayQuestions.length) return next;
   return { ...next, essayQuestions: prev.essayQuestions, essayRef: prev.essayRef ?? `${prev.period} 기준` };
 }
@@ -77,7 +78,7 @@ const LEADS = "alio:leads";
 const RUN = "alio:last-run";
 const OFF = "alio:off";
 
-async function readKv<T>(key: string): Promise<T | null> {
+export async function readKv<T>(key: string): Promise<T | null> {
   const client = await db();
   const row = (await client.execute({ sql: "SELECT value FROM kv WHERE key = ?", args: [key] })).rows[0];
   if (!row) return null;
@@ -88,7 +89,7 @@ async function readKv<T>(key: string): Promise<T | null> {
   }
 }
 
-async function writeKv(key: string, value: unknown): Promise<void> {
+export async function writeKv(key: string, value: unknown): Promise<void> {
   const client = await db();
   await client.execute({
     sql: "INSERT INTO kv (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
@@ -112,7 +113,7 @@ export async function alioLeads(): Promise<AlioLead[]> {
 
 /** 자동으로 올라가서 아직 필기·면접 날짜가 비어 있는 공고 */
 export function autoAddedRecords(): { companyId: string; title: string; docDate: string; postingUrl: string; sourceUrl: string }[] {
-  return RECRUITMENTS.filter((r) => r.note === AUTO_NOTE)
+  return RECRUITMENTS.filter((r) => r.note === AUTO_NOTE || r.note === BOARD_NOTE)
     .map((r) => ({ companyId: r.companyId, title: r.title, docDate: docDate(r), postingUrl: r.postingUrl ?? "", sourceUrl: r.sourceUrl ?? "" }))
     .sort((a, b) => (a.docDate < b.docDate ? -1 : 1));
 }
@@ -123,7 +124,7 @@ const LOOKBACK_DAYS = 10;
 const MAX_PAGES = 5;
 const MAX_READ = 40;
 
-async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+export async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const out = new Array<R>(items.length);
   let next = 0;
   await Promise.all(

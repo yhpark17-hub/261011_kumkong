@@ -2,11 +2,12 @@ import { connection } from "next/server";
 import { revalidatePath } from "next/cache";
 import { scanAlio } from "@/lib/server/alio-scan";
 import { automationAuthorized } from "@/lib/server/automation";
+import { scanBoards } from "@/lib/server/board-scan";
 import { dbConfigured } from "@/lib/server/db";
 
-/** 목록 1~2쪽 + 새 공고 상세 최대 40건 */
+/** 잡알리오 목록 1~2쪽 + 새 공고 상세 최대 40건, 기관 게시판 30여 곳 */
 export const maxDuration = 120;
-/** 잡알리오는 국내 서버라 서울에서 불러요 */
+/** 잡알리오와 기관 누리집은 국내 서버라 서울에서 불러요 */
 export const preferredRegion = "icn1";
 
 /**
@@ -19,8 +20,12 @@ export async function GET(req: Request) {
   if (!cron && !automationAuthorized(req)) return new Response("Unauthorized", { status: 401 });
   if (!dbConfigured()) return Response.json({ error: "DB 없음" }, { status: 503 });
   await connection();
-  const result = await scanAlio({ dry: new URL(req.url).searchParams.get("dry") === "1" });
+  const dry = new URL(req.url).searchParams.get("dry") === "1";
+  // 둘 다 같은 파일에 커밋할 수 있어서 차례로
+  const result = await scanAlio({ dry });
+  const boards = await scanBoards({ dry });
   console.log("새 공고 감지", JSON.stringify({ ...result, plan: undefined }));
+  console.log("기관 게시판", JSON.stringify({ ...boards, plan: undefined }));
   revalidatePath("/admin/proposals");
-  return Response.json(result);
+  return Response.json({ ...result, boards });
 }

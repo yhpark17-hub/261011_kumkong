@@ -21,7 +21,8 @@ import {
 } from "@/lib/proposals-meta";
 import type { Company, Recruitment, ScheduleEvent } from "@/lib/types";
 import { requireAdmin } from "@/lib/server/admin";
-import { alioLastRun, alioScanOff } from "@/lib/server/alio-scan";
+import { alioLastRun, alioLeads, alioScanOff } from "@/lib/server/alio-scan";
+import { boardLastRun, boardLeads } from "@/lib/server/board-scan";
 import { lastRun, setupStatus } from "@/lib/server/automation";
 import { hasReadyLogo } from "@/lib/server/directory";
 import { todayKST } from "@/lib/date";
@@ -52,22 +53,30 @@ async function Proposals({ sp }: { sp: SP }) {
   await requireAdmin();
   const tab = (TABS.find(([k]) => k === one(sp.tab))?.[0] ?? "pending") as ProposalTab;
   const page = Math.max(1, Number.parseInt(one(sp.page), 10) || 1);
-  const [{ items, total }, counts, run, mag, scan, scanOff] = await Promise.all([
+  const [{ items, total }, counts, run, mag, scan, scanOff, boards, aLeads, bLeads] = await Promise.all([
     listProposals(tab, page),
     proposalCounts(),
     lastRun(),
     newsAdminCounts(todayKST()),
     alioLastRun(),
     alioScanOff(),
+    boardLastRun(),
+    alioLeads(),
+    boardLeads(),
   ]);
   const setup = setupStatus();
+  const added = [...(scan?.added ?? []), ...(boards?.added ?? []).map((a) => ({ ...a, newCompany: false }))];
+  const newPosts = [
+    ...bLeads.map((l) => ({ key: l.url + l.title, org: l.name, title: l.title, url: l.url })),
+    ...aLeads.map((l) => ({ key: l.url, org: l.org, title: l.title, url: l.url })),
+  ];
   const fb = await feedbackBodies(items.map((p) => p.feedbackId).filter((x): x is number => x != null));
 
   return (
     <>
       <AdminPageTitle
         title="AI 검토 제안"
-        desc="매일 정해진 시각에 클라우드 에이전트가 일정 데이터를 점검하고, 들어온 제보를 먼저 판단해서 처리 방법을 제안해요. 승인한 것만 사이트에 반영돼요. 잡알리오 새 공고는 승인 없이 바로 올라가요."
+        desc="매일 정해진 시각에 클라우드 에이전트가 일정 데이터를 점검하고, 들어온 제보를 먼저 판단해서 처리 방법을 제안해요. 승인한 것만 사이트에 반영돼요. 잡알리오와 기관 게시판의 새 공고는 승인 없이 바로 올라가요."
       />
 
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -105,7 +114,7 @@ async function Proposals({ sp }: { sp: SP }) {
         </AdminCard>
       </div>
 
-      <AdminCard title="잡알리오 새 공고 자동 등록">
+      <AdminCard title="새 공고 자동 확인">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 flex-1 space-y-2">
             <p className="type-caption text-ink-mute">
@@ -113,15 +122,16 @@ async function Proposals({ sp }: { sp: SP }) {
               {scan && (
                 <span className="tabular">
                   {" "}
-                  · 마지막 {formatPostDateTime(scan.at)} · 목록 {nf.format(scan.listed)}건 중 새 공고 {nf.format(scan.read)}건 확인
+                  · 마지막 {formatPostDateTime(scan.at)} · 잡알리오 목록 {nf.format(scan.listed)}건
+                  {boards && ` · 기관 게시판 ${nf.format(boards.boards - boards.failed.length)}/${nf.format(boards.boards)}곳`}
                 </span>
               )}
             </p>
-            {scan?.error ? (
-              <p className="type-body-md text-ruby">확인하지 못했어요: {scan.error}</p>
-            ) : scan?.added.length ? (
+            {scan?.error || boards?.error ? (
+              <p className="type-body-md text-ruby">확인하지 못했어요: {scan?.error ?? boards?.error}</p>
+            ) : added.length ? (
               <ul className="space-y-1 type-body-md text-ink-secondary">
-                {scan.added.map((a) => (
+                {added.map((a) => (
                   <li key={a.companyId}>
                     <Link href={`/companies/${a.companyId}`} className="link">
                       {a.name}
@@ -133,6 +143,21 @@ async function Proposals({ sp }: { sp: SP }) {
               </ul>
             ) : (
               <p className="type-body-md text-ink-secondary">{scan ? "마지막 확인 때 새로 올린 공고는 없어요." : "아직 실행된 적이 없어요."}</p>
+            )}
+            {newPosts.length > 0 && (
+              <div className="pt-2">
+                <p className="type-caption text-ink-mute">바로 올리지 않은 새 글 {nf.format(newPosts.length)}건 — 다음 점검 때 공고문을 읽고 제안해요</p>
+                <ul className="mt-1 space-y-1 type-body-md text-ink-secondary">
+                  {newPosts.slice(0, 12).map((l) => (
+                    <li key={l.key}>
+                      {l.org} —{" "}
+                      <a href={l.url} target="_blank" rel="noreferrer" className="link">
+                        {l.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
           <form action={toggleAlioScan}>
