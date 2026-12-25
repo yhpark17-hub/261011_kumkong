@@ -49,7 +49,8 @@ function openExternal(url: string) {
 }
 
 /** 금콩 웹 화면 (콩밭·필기 후기·매거진 글·점심 3문제 등 앱 화면이 아직 없는 곳) */
-export function SiteWebView({ path, style }: { path: string; style?: StyleProp<ViewStyle> }) {
+/** bottomInset = 화면 바닥 쪽 안쪽 여백 (아이폰 탭 막대 밑으로 이어지는 탭 화면에서) */
+export function SiteWebView({ path, style, bottomInset = 0 }: { path: string; style?: StyleProp<ViewStyle>; bottomInset?: number }) {
   const c = useTheme();
   // WebView<P = undefined>의 props가 'WebViewProps & undefined'(= never)가 되는 타입 버그 → P를 object로
   const ref = useRef<WebView<object>>(null);
@@ -138,6 +139,8 @@ export function SiteWebView({ path, style }: { path: string; style?: StyleProp<V
             <ActivityIndicator color={c.primary} />
           </View>
         )}
+        // 탭 막대 밑으로 이어지는 화면 — 끝까지 내리면 마지막 글이 막대 위로 올라오게 (아이폰)
+        contentInset={bottomInset ? { top: 0, left: 0, right: 0, bottom: bottomInset } : undefined}
         style={{ backgroundColor: c.canvas }}
       />
     </View>
