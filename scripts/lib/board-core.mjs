@@ -60,6 +60,8 @@ const ALL = [
   { id: "seoulenergy", kind: "page", url: `${Y}www.i-se.co.kr/intro82` },
   { id: "swr", kind: "page", url: `${Y}www.swr.or.kr/cpage/board/job.do?menu_cd=C0003&srch_input1=00002` },
   { id: "gijang", kind: "page", url: `${Y}www.gijangcmc.or.kr/cmc/06_notice/notice_03.asp?id=che` },
+  { id: "sema", kind: "page", url: `${Y}www.sema.or.kr/sema/bbs/B0000022/list.do?menuNo=200032` },
+  { id: "cepa", kind: "page", url: `${Y}www.cepa.or.kr/notice/notice.do?pm=6&ms=17` },
   { id: "klid", kind: "page", blocked: true, url: `${Y}www.klid.or.kr/open/bbs.do?PID=hreAnc` },
 ];
 

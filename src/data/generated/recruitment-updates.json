@@ -166,6 +166,49 @@
     "note": "공고 제26-10-01호. 서류 발표 10.30(25배수), 필기 발표 11.18(5배수), 온라인 인성검사 11.19~11.20, 1차 면접 발표 12.2(2배수), 2차 면접 발표 12.14, 신체검사 12.15~12.16, 임용 2027.1.4, 연수 1.4~1.29. 필기: 직무능력평가 50문항(NCS 의사소통·수리·문제해결·디지털 + 전공 경영/경제/법 택1, 전산은 IT 전공) 50% + 논술(공통·직무 각 1문항) 50%. 최소 4년 지원 권역 우선 근무. 이번 공고에는 경상권 모집이 없음. 접수 시작 시각은 공고에 없음."
   },
   {
+    "companyId": "cepa",
+    "title": "2026년 제9차 직원(정규직) 공개채용",
+    "period": "2026 하반기",
+    "status": "confirmed",
+    "headcount": 1,
+    "tracks": [
+      "경영성장(일반직 6급) 1명 — 예산·회계 등 재정운영 및 경영지원"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-18"
+      },
+      {
+        "type": "doc",
+        "date": "2026-12-28",
+        "time": "12:00",
+        "note": "서류 합격 발표 1.6.(수)"
+      },
+      {
+        "type": "written",
+        "date": "2027-01-09",
+        "note": "필기 합격 발표 1.12.(화)"
+      },
+      {
+        "type": "interview1",
+        "date": "2027-01-21",
+        "label": "면접"
+      },
+      {
+        "type": "final",
+        "date": "2027-01-25",
+        "note": "면접 합격자 발표. 결격사유 조회와 증빙서류 검토(2.1까지)를 거쳐 임용해요"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://www.cepa.or.kr/board/boardDetail.do?pm=6&ms=17&seq=12498",
+    "sourceUrl": "https://www.cepa.or.kr/board/boardDetail.do?pm=6&ms=17&seq=12498",
+    "confidence": "high",
+    "updatedAt": "2026-12-25",
+    "note": "학력과 경력 제한이 없는 정규직이에요(수습 6개월). 필기에 합격하면 1월 14일에 온라인 인성검사가 있어요. 임용은 2월 15일이고 근무지는 충남 예산이에요. 일정은 기관 사정에 따라 바뀔 수 있어요."
+  },
+  {
     "companyId": "cgbest",
     "title": "2026년 하반기 신입직원(관리직 7급) 채용",
     "period": "2026 하반기",
@@ -3850,34 +3893,30 @@
   },
   {
     "companyId": "sema",
-    "title": "2026년 신입직원 채용공고",
-    "period": "2025 하반기 공고(2026년 입사) — 2026 하반기 공고 미게시",
+    "title": "2027년 신입직원 채용",
+    "period": "2027 상반기",
     "status": "confirmed",
+    "headcount": 6,
     "tracks": [
-      "신입 상경(경영·경제)",
-      "신입 법정(법·행정)",
-      "신입 정보화(IT)",
-      "신입 보훈(제한경쟁)",
-      "경력 정보화(IT기획)·회원사업(연금)·자산운용(기업투자)·투자심사"
+      "신입직(일반직 7급) 6명"
     ],
     "events": [
       {
         "type": "posting",
-        "date": "2025-11-13"
+        "date": "2026-12-23"
       },
       {
         "type": "doc",
-        "date": "2025-11-27",
-        "time": "16:00"
+        "date": "2027-01-07",
+        "time": "13:00"
       }
     ],
     "essayQuestions": [],
-    "postingUrl": "https://sema.career.co.kr/jobs/jobs_view.asp?ID=1002",
-    "confidence": "medium",
-    "updatedAt": "2026-10-13",
-    "note": "신입직(일반직 7급) 5명(보훈 1명 포함) + 경력직(일반계약직 5~6급) 4명, 총 9명. 매년 11월 전후 연 1회 신입 공채(2024.11.5~11.19, 2025.11.13~11.27). 2026-10-13 기준 채용사이트에 진행 중 공고 없음 — 2027년 입사 공채는 미게시. 필기·면접 일정은 원문 미확인.",
-    "headcount": 5,
-    "sourceUrl": "https://www.newswire.co.kr/newsRead.php?no=1023140"
+    "postingUrl": "https://www.sema.or.kr/sema/bbs/B0000022/view.do?nttId=152143&pageIndex=1",
+    "sourceUrl": "https://www.sema.or.kr/sema/bbs/B0000022/view.do?nttId=152143&pageIndex=1",
+    "confidence": "high",
+    "updatedAt": "2026-12-25",
+    "note": "NCS(국가직무능력표준) 기반의 능력 중심 채용이라고 안내했어요. 공제회 공지에는 세부 모집 분야와 필기·면접 날짜가 나와 있지 않아요. 공지의 '자세히 보기'를 누르면 접수 사이트로 이어져요."
   },
   {
     "companyId": "semas",
