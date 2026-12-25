@@ -20,7 +20,8 @@
   "submit": {
     "production": {
       "ios": {
-        "language": "ko"
+        "language": "ko",
+        "ascAppId": "6851938505"
       }
     }
   }
