@@ -313,16 +313,22 @@
     "homepage": "https://www.egic.co.kr",
     "recruitUrl": "https://www.egic.co.kr/web/wcp/WCPRE01M01.html",
     "alioListed": false,
-    "blind": "unknown",
+    "blind": "none",
     "written": {
       "ncs": {
-        "has": null,
-        "subjects": []
+        "has": true,
+        "type": "자체 인적성(온라인)",
+        "subjects": [
+          "언어",
+          "수학",
+          "인성검사"
+        ]
       },
       "major": {
-        "type": "unknown"
+        "type": "none",
+        "subjects": "전공 시험 없이 인적성검사만 봐요"
       },
-      "note": "서류심사 뒤에 인적성검사를 봐요(2026년 12월 공고 기준). 과목은 공고문에 없어요."
+      "note": "NCS가 아닌 자체 시험이에요. 서류심사 뒤에 온라인으로 치르고, 언어·수학·인성검사로 점수를 매겨요. 공고문에는 '인적성검사'라고만 나와 있어요."
     },
     "stats": []
   },
