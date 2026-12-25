@@ -22,6 +22,7 @@ import { getCompany } from "@/lib/data";
 import { getPost, listComments } from "@/lib/server/board";
 import { dbConfigured } from "@/lib/server/db";
 import { isAdmin } from "@/lib/server/security";
+import { issueFormToken } from "@/lib/server/spam";
 import { AD_SLOTS, SITE, pageOpenGraph } from "@/lib/site";
 
 function parseId(raw: string): number | null {
@@ -110,8 +111,10 @@ async function PostView({ rawId }: { rawId: string }) {
     return (
       <Card className="flex flex-col items-center p-12 text-center">
         <EyeOff className="h-8 w-8 text-ink-mute" strokeWidth={1.5} />
-        <p className="mt-4 type-heading-sm text-ink">신고가 누적되어 임시로 숨겨진 글이에요.</p>
-        <p className="mt-2 type-body-md text-ink-mute">운영자가 검토한 뒤 복구하거나 삭제합니다.</p>
+        <p className="mt-4 type-heading-sm text-ink">{post.hold ? "운영자가 확인한 뒤 공개되는 글이에요." : "신고가 누적되어 임시로 숨겨진 글이에요."}</p>
+        <p className="mt-2 type-body-md text-ink-mute">
+          {post.hold ? "광고 글을 막으려고 일부 글은 먼저 확인하고 있어요. 광고가 아니면 곧 공개할게요." : "운영자가 검토한 뒤 복구하거나 삭제합니다."}
+        </p>
         <Link href="/board" className="btn btn-toggle btn-sm mt-6">
           목록으로
         </Link>
@@ -159,7 +162,7 @@ async function PostView({ rawId }: { rawId: string }) {
 
         {hidden && (
           <p className="bg-ev-doc-soft px-6 py-3 type-caption text-ev-doc md:px-8">
-            현재 숨김 상태예요 (신고 {post.reports}건). 운영자에게만 보입니다.
+            {post.hold ? `확인 대기 중이에요 (${post.hold}).` : `현재 숨김 상태예요 (신고 ${post.reports}건).`} 운영자에게만 보입니다.
           </p>
         )}
 
@@ -236,7 +239,7 @@ async function PostView({ rawId }: { rawId: string }) {
         )}
         <div className="mt-6">
           {post.status === 0 ? (
-            <CommentForm postId={post.id} admin={admin} />
+            <CommentForm postId={post.id} admin={admin} token={await issueFormToken()} />
           ) : (
             <p className="type-caption text-ink-mute">숨김 상태인 글에는 댓글을 달 수 없어요.</p>
           )}

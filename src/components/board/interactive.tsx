@@ -15,6 +15,7 @@ import {
 import { postToApp } from "@/lib/app-view";
 import { useAppView } from "../app-view";
 import { cn } from "../ui";
+import { FormSeal } from "./FormSeal";
 
 /** 조회수 기록 (같은 탭에서 새로고침해도 한 번만) */
 export function ViewCounter({ postId }: { postId: number }) {
@@ -135,7 +136,7 @@ export function DeletePostForm({ postId, admin, isAdminPost }: { postId: number;
   );
 }
 
-export function CommentForm({ postId, admin }: { postId: number; admin: boolean }) {
+export function CommentForm({ postId, admin, token }: { postId: number; admin: boolean; token: string }) {
   const [body, setBody] = useState("");
   const [state, action, pending] = useActionState<ActionState, FormData>(async (prev, fd) => {
     const res = await addComment(prev, fd);
@@ -146,6 +147,7 @@ export function CommentForm({ postId, admin }: { postId: number; admin: boolean 
     <form action={action} className="space-y-2">
       <input type="hidden" name="postId" value={postId} />
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      <FormSeal token={token} />
       {!admin && (
         <div className="flex gap-2">
           <input name="nickname" maxLength={12} placeholder="닉네임 (ㅇㅇ)" className="input w-36" />
@@ -163,7 +165,7 @@ export function CommentForm({ postId, admin }: { postId: number; admin: boolean 
         className="input w-full resize-y"
       />
       <div className="flex items-center justify-between gap-2">
-        <span className="type-caption text-ev-doc">{state.error}</span>
+        <span className={cn("type-caption", state.error ? "text-ev-doc" : "text-ink-secondary")}>{state.error ?? state.notice}</span>
         <button type="submit" disabled={pending} className="btn btn-sm btn-primary">
           {pending ? "등록 중…" : "댓글 등록"}
         </button>

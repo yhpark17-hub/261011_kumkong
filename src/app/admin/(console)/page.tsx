@@ -92,7 +92,13 @@ async function Dashboard() {
           sub="글·댓글·후기"
           href="/admin/reports"
         />
-        <StatTile label="24시간 새 글·댓글" value={`${nf.format(counts.posts24)} · ${nf.format(counts.comments24)}`} sub="콩밭" href="/admin/posts" />
+        <StatTile
+          label="24시간 새 글·댓글"
+          value={`${nf.format(counts.posts24)} · ${nf.format(counts.comments24)}`}
+          tone={counts.heldPosts + counts.heldComments ? "alert" : "default"}
+          sub={counts.heldPosts + counts.heldComments ? `광고 의심 확인 대기 ${nf.format(counts.heldPosts + counts.heldComments)}건` : "콩밭"}
+          href={counts.heldPosts ? "/admin/posts?status=hidden" : counts.heldComments ? "/admin/comments?status=hidden" : "/admin/posts"}
+        />
         <StatTile label="24시간 새 필기 후기" value={nf.format(counts.reviews24)} sub={`누적 ${nf.format(counts.reviews)}건`} href="/admin/reviews" />
       </div>
 

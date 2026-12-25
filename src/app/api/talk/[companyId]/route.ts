@@ -4,6 +4,7 @@ import { addDays, todayKST } from "@/lib/date";
 import { dbConfigured } from "@/lib/server/db";
 import { getExam } from "@/lib/server/reviews";
 import { BANNED_MESSAGE, containsBanned, isAdmin, isBanned, rateLimit, requester, voterToken } from "@/lib/server/security";
+import { SPAM_MESSAGE, looksLikeAd } from "@/lib/server/spam";
 import { addTalk, listTalk, moderateTalk } from "@/lib/server/talk";
 import { TALK_LIMITS, TALK_OPEN_BEFORE_DAYS } from "@/lib/talk-meta";
 
@@ -56,6 +57,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/talk/[companyId
   // 운영자로 쓰기는 운영자 로그인일 때만
   const asAdmin = b.asAdmin === true && (await isAdmin());
   if (!asAdmin && (await isBanned(who.hash))) return json({ error: BANNED_MESSAGE }, 403);
+  if (!asAdmin && looksLikeAd(body)) return json({ error: SPAM_MESSAGE }, 400);
   if (!asAdmin && !(await rateLimit("talk", who.hash, 4))) return json({ error: "조금 천천히 보내 주세요. (4초에 한 번)" }, 429);
   const voter = await voterToken(true);
   if (!voter) return json({ error: "브라우저 쿠키를 허용해 주세요." }, 400);

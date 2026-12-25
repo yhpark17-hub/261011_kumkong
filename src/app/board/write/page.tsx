@@ -8,6 +8,7 @@ import { Card } from "@/components/ui";
 import { BOARD_NAME } from "@/lib/board-meta";
 import { COMPANIES, companyOptions } from "@/lib/data";
 import { isAdmin } from "@/lib/server/security";
+import { issueFormToken } from "@/lib/server/spam";
 
 export const metadata: Metadata = {
   title: `글쓰기 - ${BOARD_NAME}`,
@@ -40,6 +41,7 @@ export default function WritePage({ searchParams }: PageProps<"/board/write">) {
                     mode="create"
                     admin={await isAdmin()}
                     companies={companyOptions()}
+                    token={await issueFormToken()}
                     initial={preset ? { id: 0, category: "free", title: "", body: "", companyId: preset } : undefined}
                   />
                 );

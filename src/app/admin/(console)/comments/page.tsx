@@ -88,6 +88,7 @@ async function Comments({ sp }: { sp: SP }) {
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2 type-caption text-ink-mute">
                       <StatusTag status={c.status} />
+                      {c.status === 1 && c.hold && <span className="tag bg-canvas-cream text-lemon">확인 대기: {c.hold}</span>}
                       <Link href={`/board/${c.postId}`} className="min-w-0 truncate hover:underline">
                         원글: {c.postTitle}
                       </Link>

@@ -92,6 +92,7 @@ async function Posts({ sp }: { sp: SP }) {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <StatusTag status={p.status} />
+                        {p.status === 1 && p.hold && <span className="tag bg-canvas-cream text-lemon">확인 대기: {p.hold}</span>}
                         <CategoryTag category={p.category} />
                         {p.isNotice && <span className="tag bg-canvas-cream text-lemon">공지</span>}
                         {company && <span className="type-micro text-ink-mute">{company.shortName}</span>}

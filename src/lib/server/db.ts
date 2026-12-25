@@ -367,6 +367,9 @@ const ADDED_COLUMNS: { table: string; column: string; ddl: string }[] = [
   { table: "exam_talk", column: "is_admin", ddl: "ALTER TABLE exam_talk ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0" },
   // 의견 보내기 첨부(사진·파일) — 2026-10 추가
   { table: "feedback", column: "attachments", ddl: "ALTER TABLE feedback ADD COLUMN attachments TEXT NOT NULL DEFAULT '[]'" },
+  // 광고로 의심돼 숨긴 채 받아 둔 까닭 ('' = 해당 없음) — 2026-12 추가
+  { table: "posts", column: "hold", ddl: "ALTER TABLE posts ADD COLUMN hold TEXT NOT NULL DEFAULT ''" },
+  { table: "comments", column: "hold", ddl: "ALTER TABLE comments ADD COLUMN hold TEXT NOT NULL DEFAULT ''" },
   // 브리핑 썸네일 설정(만화 변장·말풍선·논술 주제·올린 그림·사이트 표지) — 2026-10 추가
   { table: "briefing_issues", column: "thumb", ddl: "ALTER TABLE briefing_issues ADD COLUMN thumb TEXT NOT NULL DEFAULT '{}'" },
 ];

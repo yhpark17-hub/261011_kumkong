@@ -21,8 +21,9 @@ import {
   tooManyLinks,
   verifyPassword,
 } from "@/lib/server/security";
+import { SPAM_MESSAGE, SPENT_MESSAGE, checkFormToken, judgePost, spendFormToken } from "@/lib/server/spam";
 
-export type ActionState = { ok: boolean; error?: string };
+export type ActionState = { ok: boolean; error?: string; notice?: string };
 
 const ADMIN_NICKNAME = "금콩 운영자";
 
@@ -63,21 +64,25 @@ export async function createPost(_prev: ActionState, fd: FormData): Promise<Acti
   if (body.length < 2 || body.length > maxBody) return { ok: false, error: `내용은 2~${maxBody}자로 적어 주세요.` };
   if (companyId && !getCompany(companyId)) return { ok: false, error: "관련 기관을 다시 골라 주세요." };
   if (!admin) {
-    const err = checkAuthor(nickname, password) ?? checkText(`${title}\n${body}`);
+    const err = checkFormToken(fd, 4) ?? checkAuthor(nickname, password) ?? checkText(`${title}\n${body}`);
     if (err) return { ok: false, error: err };
   }
 
   const who = await requester();
   if (!admin && (await isBanned(who.hash))) return { ok: false, error: BANNED_MESSAGE };
+  const spam = admin ? null : await judgePost({ table: "posts", texts: [title, body, nickname], body, ipHash: who.hash });
+  if (spam?.action === "block") return { ok: false, error: SPAM_MESSAGE };
+  const hold = spam?.action === "hold" ? spam.reasons.join(", ") : "";
   if (!admin && !(await rateLimit("post", who.hash, 30))) {
     return { ok: false, error: "글은 30초에 한 번 쓸 수 있어요. 잠시 후 다시 시도해 주세요." };
   }
+  if (!admin && !(await spendFormToken(fd))) return { ok: false, error: SPENT_MESSAGE };
 
   const client = await db();
   const now = Date.now();
   const res = await client.execute({
-    sql: `INSERT INTO posts (category, company_id, title, body, attachments, nickname, pw_hash, ip_hash, ip_prefix, is_admin, is_notice, created_at, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    sql: `INSERT INTO posts (category, company_id, title, body, attachments, nickname, pw_hash, ip_hash, ip_prefix, is_admin, is_notice, status, hold, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     args: [
       category,
       companyId,
@@ -90,6 +95,8 @@ export async function createPost(_prev: ActionState, fd: FormData): Promise<Acti
       who.prefix,
       admin ? 1 : 0,
       notice || category === "notice" ? 1 : 0,
+      hold ? STATUS.hidden : STATUS.visible,
+      hold,
       now,
       now,
     ],
@@ -123,11 +130,21 @@ export async function updatePost(_prev: ActionState, fd: FormData): Promise<Acti
   }
   if (!(await canModify(id, str(fd, "password")))) return { ok: false, error: "비밀번호가 맞지 않아요." };
 
+  // 평범한 글로 올린 뒤 광고로 고치는 것도 막아요
+  const spam = admin ? null : await judgePost({ table: "posts", texts: [title, body], body, ipHash: (await requester()).hash, editingId: id });
+  if (spam?.action === "block") return { ok: false, error: SPAM_MESSAGE };
+
   const client = await db();
   await client.execute({
     sql: "UPDATE posts SET title = ?, body = ?, attachments = ?, category = ?, updated_at = ? WHERE id = ?",
     args: [title, body, JSON.stringify(attachments), category, Date.now(), id],
   });
+  if (spam?.action === "hold") {
+    await client.execute({
+      sql: "UPDATE posts SET status = ?, hold = ? WHERE id = ? AND status = ?",
+      args: [STATUS.hidden, spam.reasons.join(", "), id, STATUS.visible],
+    });
+  }
   revalidatePath("/board");
   redirect(`/board/${id}`);
 }
@@ -163,7 +180,7 @@ export async function addComment(_prev: ActionState, fd: FormData): Promise<Acti
   if (!Number.isInteger(postId)) return { ok: false, error: "잘못된 요청입니다." };
   if (body.length < 1 || body.length > LIMITS.comment) return { ok: false, error: `댓글은 ${LIMITS.comment}자 이내로 적어 주세요.` };
   if (!admin) {
-    const err = checkAuthor(nickname, password) ?? checkText(body);
+    const err = checkFormToken(fd, 2) ?? checkAuthor(nickname, password) ?? checkText(body);
     if (err) return { ok: false, error: err };
   }
 
@@ -173,22 +190,26 @@ export async function addComment(_prev: ActionState, fd: FormData): Promise<Acti
 
   const who = await requester();
   if (!admin && (await isBanned(who.hash))) return { ok: false, error: BANNED_MESSAGE };
+  const spam = admin ? null : await judgePost({ table: "comments", texts: [body, nickname], body, ipHash: who.hash });
+  if (spam?.action === "block") return { ok: false, error: SPAM_MESSAGE };
+  const hold = spam?.action === "hold" ? spam.reasons.join(", ") : "";
   if (!admin && !(await rateLimit("comment", who.hash, 10))) {
     return { ok: false, error: "댓글은 10초에 한 번 쓸 수 있어요." };
   }
+  if (!admin && !(await spendFormToken(fd))) return { ok: false, error: SPENT_MESSAGE };
   await client.batch(
     [
       {
-        sql: `INSERT INTO comments (post_id, body, nickname, pw_hash, ip_hash, ip_prefix, is_admin, created_at)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-        args: [postId, body, nickname, admin ? null : hashPassword(password), who.hash, who.prefix, admin ? 1 : 0, Date.now()],
+        sql: `INSERT INTO comments (post_id, body, nickname, pw_hash, ip_hash, ip_prefix, is_admin, status, hold, created_at)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        args: [postId, body, nickname, admin ? null : hashPassword(password), who.hash, who.prefix, admin ? 1 : 0, hold ? STATUS.hidden : STATUS.visible, hold, Date.now()],
       },
-      { sql: "UPDATE posts SET comment_count = comment_count + 1 WHERE id = ?", args: [postId] },
+      { sql: "UPDATE posts SET comment_count = comment_count + ? WHERE id = ?", args: [hold ? 0 : 1, postId] },
     ],
     "write",
   );
   refresh();
-  return { ok: true };
+  return hold ? { ok: true, notice: "광고 글을 막으려고 운영자가 확인한 뒤 공개돼요." } : { ok: true };
 }
 
 export async function deleteComment(_prev: ActionState, fd: FormData): Promise<ActionState> {

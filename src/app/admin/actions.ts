@@ -70,6 +70,8 @@ async function applyModeration(client: Client, type: Target, op: Op, id: number)
   if (op === "hide" || op === "show" || op === "delete") {
     const status = op === "hide" ? STATUS.hidden : op === "show" ? STATUS.visible : STATUS.deleted;
     await client.execute({ sql: `UPDATE ${table} SET status = ? WHERE id = ?`, args: [status, id] });
+    // 확인 대기였던 글을 공개하면 대기 표시도 지움
+    if (op === "show" && (type === "post" || type === "comment")) await client.execute({ sql: `UPDATE ${table} SET hold = '' WHERE id = ?`, args: [id] });
     if (type === "comment") {
       // 댓글 수 다시 계산
       await client.execute({

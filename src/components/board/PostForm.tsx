@@ -5,6 +5,7 @@ import { createPost, updatePost, type ActionState } from "@/app/board/actions";
 import type { Attachment } from "@/lib/attachments";
 import { BOARD_CATEGORIES, type BoardCategory } from "@/lib/board-meta";
 import { AttachmentPicker } from "./AttachmentPicker";
+import { FormSeal } from "./FormSeal";
 import { cn } from "../ui";
 
 interface CompanyOption {
@@ -17,11 +18,14 @@ export function PostForm({
   mode,
   admin,
   companies,
+  token,
   initial,
 }: {
   mode: "create" | "edit";
   admin: boolean;
   companies: CompanyOption[];
+  /** 글쓰기 표 (새 글을 쓸 때만) */
+  token?: string;
   initial?: {
     id: number;
     category: BoardCategory;
@@ -46,6 +50,7 @@ export function PostForm({
       {mode === "edit" && initial && <input type="hidden" name="id" value={initial.id} />}
       {/* 스팸봇 방지용 숨은 칸 */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      {token && <FormSeal token={token} />}
 
       {admin && (
         <p className="card-cream flex items-center gap-2 p-3 type-caption text-ink-secondary">

@@ -46,6 +46,8 @@ export interface AdminPost {
   commentCount: number;
   reports: number;
   status: number;
+  /** 광고로 의심돼 확인을 기다리는 까닭 ('' = 해당 없음) */
+  hold: string;
   createdAt: number;
 }
 
@@ -66,6 +68,7 @@ function toPost(r: Row): AdminPost {
     commentCount: Number(r.comment_count),
     reports: Number(r.reports),
     status: Number(r.status),
+    hold: String(r.hold ?? ""),
     createdAt: Number(r.created_at),
   };
 }
@@ -104,6 +107,7 @@ export interface AdminComment {
   isAdmin: boolean;
   reports: number;
   status: number;
+  hold: string;
   createdAt: number;
 }
 
@@ -141,6 +145,7 @@ export async function adminComments(opts: { status: StatusFilter; q?: string | n
         isAdmin: Boolean(r.is_admin),
         reports: Number(r.reports),
         status: Number(r.status),
+        hold: String(r.hold ?? ""),
         createdAt: Number(r.created_at),
       }),
     ),
@@ -262,6 +267,8 @@ export async function dashboardCounts() {
         + (SELECT COUNT(*) FROM exam_reviews WHERE reports > 0 AND status != 2) AS reported,
       (SELECT COUNT(*) FROM posts WHERE status = 1) + (SELECT COUNT(*) FROM comments WHERE status = 1)
         + (SELECT COUNT(*) FROM exam_reviews WHERE status = 1) AS hidden,
+      (SELECT COUNT(*) FROM posts WHERE status = 1 AND hold != '') AS held_posts,
+      (SELECT COUNT(*) FROM comments WHERE status = 1 AND hold != '') AS held_comments,
       (SELECT COUNT(*) FROM bans) AS bans`,
     args: [day, day, day],
   });
@@ -276,6 +283,8 @@ export async function dashboardCounts() {
     openFeedback: n("open_feedback"),
     reported: n("reported"),
     hidden: n("hidden"),
+    heldPosts: n("held_posts"),
+    heldComments: n("held_comments"),
     bans: n("bans"),
   };
 }

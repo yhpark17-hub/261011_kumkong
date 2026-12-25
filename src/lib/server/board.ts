@@ -81,12 +81,12 @@ export async function listPosts(opts: {
 export async function getPost(id: number): Promise<PostDetail | null> {
   const client = await db();
   const res = await client.execute({
-    sql: `SELECT ${SUMMARY_COLS}, body, reports, attachments FROM posts WHERE id = ? AND status != ?`,
+    sql: `SELECT ${SUMMARY_COLS}, body, reports, attachments, hold FROM posts WHERE id = ? AND status != ?`,
     args: [id, STATUS.deleted],
   });
   const r = res.rows[0];
   if (!r) return null;
-  return { ...toSummary(r), body: String(r.body), reports: Number(r.reports), attachments: parseAttachments(r.attachments) };
+  return { ...toSummary(r), body: String(r.body), reports: Number(r.reports), attachments: parseAttachments(r.attachments), hold: String(r.hold ?? "") };
 }
 
 export async function getPostSecret(id: number): Promise<{ pwHash: string | null; isAdmin: boolean } | null> {

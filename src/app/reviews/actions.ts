@@ -16,6 +16,7 @@ import {
   tooManyLinks,
   voterToken,
 } from "@/lib/server/security";
+import { SPAM_MESSAGE, looksLikeAd } from "@/lib/server/spam";
 
 export type ReviewActionState = { ok: boolean; error?: string; updated?: boolean };
 
@@ -68,6 +69,7 @@ export async function submitReview(_prev: ReviewActionState, fd: FormData): Prom
   const text = `${oneLiner ?? ""}\n${detail ?? ""}`;
   if (containsBanned(text)) return { ok: false, error: "사용할 수 없는 표현이 들어 있어요." };
   if (tooManyLinks(text)) return { ok: false, error: "링크는 2개까지만 넣을 수 있어요." };
+  if (looksLikeAd(text)) return { ok: false, error: SPAM_MESSAGE };
 
   const who = await requester();
   if (await isBanned(who.hash)) return { ok: false, error: BANNED_MESSAGE };

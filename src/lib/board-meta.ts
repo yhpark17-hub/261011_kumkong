@@ -69,6 +69,8 @@ export interface PostDetail extends PostSummary {
   body: string;
   reports: number;
   attachments: Attachment[];
+  /** 광고로 의심돼 확인을 기다리는 까닭 ('' = 해당 없음) */
+  hold: string;
 }
 
 export interface CommentItem {
