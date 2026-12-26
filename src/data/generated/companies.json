@@ -5315,5 +5315,29 @@
       "note": "2026년 제9차 일반직 6급(경영성장) 공고문 기준이에요."
     },
     "stats": []
+  },
+  {
+    "id": "sbgongdan",
+    "name": "성북구도시관리공단",
+    "shortName": "성북도시공단",
+    "category": "public",
+    "hq": "서울",
+    "description": "서울 성북구가 세운 지방공기업으로, 구의 체육시설 같은 공공시설을 맡아 운영한다.",
+    "homepage": "https://www.gongdan.go.kr",
+    "recruitUrl": "https://www.gongdan.go.kr/portal/bbs/B0000016/list.do?menuNo=400494",
+    "alioListed": false,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [],
+      "note": "2026년 12월 일반8급 공고는 필기전형 없이 서류·면접으로 뽑아요."
+    },
+    "stats": []
   }
 ]

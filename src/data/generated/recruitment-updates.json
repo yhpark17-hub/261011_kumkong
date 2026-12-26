@@ -5886,6 +5886,45 @@
     "note": "채용형 인턴으로 3개월 일한 뒤 평가를 거쳐 정규직(6급)으로 전환돼요. 본사 5명, 서울지사 1명이고 34세 이하만 지원할 수 있어요."
   },
   {
+    "companyId": "sbgongdan",
+    "title": "정규직(일반8급_회원관리업무 외) 4명 공개채용",
+    "period": "2027 상반기",
+    "status": "confirmed",
+    "headcount": 4,
+    "tracks": [
+      "일반직 8급 회원관리업무 외 4명"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-18"
+      },
+      {
+        "type": "doc",
+        "date": "2026-12-28",
+        "time": "18:00",
+        "note": "인크루트 채용홈페이지로만 접수 (방문·이메일 불가)"
+      },
+      {
+        "type": "interview1",
+        "date": "2027-01-20",
+        "time": "14:00",
+        "label": "면접전형"
+      },
+      {
+        "type": "final",
+        "date": "2027-01-27",
+        "note": "16시 이후 발표"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://recruit.incruit.com/sbgongdan",
+    "sourceUrl": "https://www.gongdan.go.kr/portal/bbs/B0000016/view.do?nttId=312306&menuNo=400494",
+    "confidence": "high",
+    "updatedAt": "2026-12-27",
+    "note": "필기시험 없이 서류와 면접으로 뽑아요. 서류 합격자는 2027년 1월 18일 16시 이후 발표하고, 임용은 2월 15일~3월 2일 중 예정이에요. 컴퓨터활용능력·워드프로세서·전산회계 같은 지정 OA·회계 자격증이 하나 이상 있어야 하고, 교대근무를 할 수 있어야 해요. 일정은 공단 사정으로 바뀔 수 있어요."
+  },
+  {
     "companyId": "scbank",
     "title": "SC제일은행 2026 하반기 공개채용",
     "period": "2026 하반기",
