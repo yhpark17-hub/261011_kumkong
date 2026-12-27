@@ -5091,36 +5091,58 @@
   },
   {
     "companyId": "kto",
-    "title": "한국관광공사 2026년 일반직 신입사원 채용 공고",
-    "period": "2026 상반기 (2026 하반기 공고 미게시)",
-    "status": "confirmed",
-    "headcount": 42,
+    "title": "2027년 한국관광공사 일반직 신입사원 채용 (사전 공고)",
+    "period": "2027 상반기",
+    "status": "expected",
+    "headcount": 50,
     "tracks": [
-      "일반",
-      "전문-IT(정보보안)",
-      "전문-회계",
-      "전문-기술(전기/토목/건축/기계)",
-      "장애인"
+      "일반(영어) 44명",
+      "일반(노어) 1명",
+      "일반(독어) 1명",
+      "전문 IT(정보보호/AI) 2명",
+      "장애인 2명"
     ],
     "events": [
       {
         "type": "posting",
-        "date": "2026-03-16",
-        "note": "잡알리오 채용기간 시작일(공고일) — 접수 시작일 원문 미확인"
+        "date": "2027-02-23",
+        "label": "접수 시작(안)"
       },
       {
         "type": "doc",
-        "date": "2026-04-01",
-        "note": "잡알리오 채용기간 종료일"
+        "date": "2027-03-04",
+        "time": "14:00",
+        "label": "접수 마감(안)"
+      },
+      {
+        "type": "written",
+        "date": "2027-03-27",
+        "label": "필기(안)"
+      },
+      {
+        "type": "interview1",
+        "date": "2027-04-26",
+        "endDate": "2027-04-30",
+        "label": "1차 면접·인성검사(안)"
+      },
+      {
+        "type": "interview2",
+        "date": "2027-05-19",
+        "endDate": "2027-05-21",
+        "label": "2차 면접(안)"
+      },
+      {
+        "type": "final",
+        "date": "2027-06-02",
+        "label": "최종 발표(안)"
       }
     ],
     "essayQuestions": [],
-    "essayRef": "자기소개서 작성항목은 HWP 첨부로만 제공되어 원문 미확인",
-    "postingUrl": "https://job.alio.go.kr/recruitview.do?idx=301369",
-    "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=301369",
-    "confidence": "low",
-    "updatedAt": "2026-12-21",
-    "note": "2026 하반기 신입 공고는 없었어요(연 1회 공채 패턴; 2024·2025는 6~7월, 2026은 3월). 12.21 기준 인크루트에 '2027년 한국관광공사 일반직 신입사원 채용 사전 공고'(게시 11.5.)가 올라와 있지만, 공식 채용 홈페이지(kto.recruit-zone.co.kr)와 잡알리오에는 아직 2027 신입 공고가 없어 일정·인원은 확인 중이에요. 2026 회차: 입사예정일 2026.6.17., 잡알리오 전형별 결과 확정일 서류 4.21·필기 5.6·1차면접 5.26·인성 6.1·최종 6.9."
+    "postingUrl": "https://knto.or.kr/recruitInfo?boardMode=V&page=1&listCount=15&bbsNm=%EC%B1%84%EC%9A%A9%EC%A0%95%EB%B3%B4&searchTy=B&bbsCd=recruitInfo&bbsId=448416&deleteYn=N&searchType=B&searchField=all&searchValue=",
+    "sourceUrl": "https://knto.or.kr/recruitInfo?boardMode=V&page=1&listCount=15&bbsNm=%EC%B1%84%EC%9A%A9%EC%A0%95%EB%B3%B4&searchTy=B&bbsCd=recruitInfo&bbsId=448416&deleteYn=N&searchType=B&searchField=all&searchValue=",
+    "confidence": "medium",
+    "updatedAt": "2026-12-28",
+    "note": "2026년 11월 5일 공식 채용 게시판에 올라온 사전 공고의 일정(안)이에요. 실제 채용 공고는 2027년 2월(공고 기간 2.17~3.4 예정)에 나오고, 일정은 바뀔 수 있으니 확정 일정은 실제 공고로 다시 확인해 주세요. 일반직 5급(3개월 수습 뒤 평가를 거쳐 정직원 임용)이고, 서류(적부) → 필기 → 자기소개서·증빙 제출(4.7~4.12) → 1차 면접·인성검사 → 2차 역량면접 순서예요. 필기는 직업공통능력평가 50문항과 직무능력평가(일반·장애인 부문은 경영학·경제학·법학 중 하나, 전문 부문은 정보보호학·인공지능학 중 하나, 모두 관광학 5문항 포함)로 봐요. 서류 발표 3.19, 필기 발표 4.7, 1차 면접 발표 5.12 예정이고 입사는 6.17 예정이에요. 일반 영어 부문은 TOEIC 800점 등 외국어 점수가 필요해요."
   },
   {
     "companyId": "kwater",
