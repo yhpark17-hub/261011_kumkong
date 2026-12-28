@@ -6,8 +6,10 @@ import { Newspaper } from "lucide-react";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { DbSection } from "@/components/db/DbSection";
 import { MorningTodayCard, NoonTodayCard, PastBriefings, PopularNews } from "@/components/magazine/news";
+import { RestNotice } from "@/components/magazine/RestNotice";
 import { MagazineShell } from "@/components/magazine/sections";
 import { WeeklyStrip } from "@/components/magazine/WeeklyRoundup";
+import { briefingRestNotice } from "@/data/briefing-rest";
 import { getWeekly } from "@/data/weekly";
 import { addDays, formatDayHeading, todayKST } from "@/lib/date";
 import { MAGAZINE_NAME, articleHref, isBlogCategory, kstDateKey, magazineHref } from "@/lib/magazine-meta";
@@ -79,6 +81,7 @@ async function BriefingFront({ sp }: { sp: SP }) {
   const weekly = weeklyArticle && weeklyFresh ? getWeekly(articleWeeklyIn(weeklyArticle.body)) : null;
   // 오늘 브리핑이 아직 없으면(이른 아침) 가장 최근 브리핑을 위에
   const heroDate = latest?.date ?? today;
+  const rest = briefingRestNotice(today, latest?.date);
   const [morningIssue, noonIssue] = latest ? await Promise.all([getIssue(heroDate, "morning"), getIssue(heroDate, "noon")]) : [null, null];
   const noon = arrangeLetter(noonIssue ? await issueItems(heroDate, "noon") : []);
 
@@ -92,6 +95,7 @@ async function BriefingFront({ sp }: { sp: SP }) {
 
   return (
     <div className="mt-6 md:mt-8">
+      {rest && <RestNotice date={today} text={rest} className="mb-6 md:mb-8" />}
       <div>
         <p className="text-[13px] leading-5 font-extrabold text-brand-text">{heroDate === today ? "오늘의 데일리 브리핑" : "가장 최근 브리핑"}</p>
         <p className="mt-0.5 font-display font-extrabold tracking-[-0.03em] text-[28px] leading-tight text-ink md:text-[40px]">{formatDayHeading(heroDate)}</p>

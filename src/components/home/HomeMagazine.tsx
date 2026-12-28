@@ -3,8 +3,10 @@ import { connection } from "next/server";
 import { Play } from "lucide-react";
 import { IssueCover } from "@/components/magazine/news";
 import { ArticleCover } from "@/components/magazine/parts";
+import { RestNotice } from "@/components/magazine/RestNotice";
+import { briefingRestNotice } from "@/data/briefing-rest";
 import { getWeekly } from "@/data/weekly";
-import { formatShort } from "@/lib/date";
+import { formatShort, todayKST } from "@/lib/date";
 import { BLOG_CATEGORIES, CATEGORY_INFO, SECTION_INFO, articleHref, formatArticleDate } from "@/lib/magazine-meta";
 import { letterHref, volLabel } from "@/lib/news-meta";
 import { listIssues } from "@/lib/server/briefing";
@@ -40,6 +42,8 @@ export async function HomeMagazine() {
   ]);
   const morning = issues.items.find((s) => s.issue.edition === "morning");
   const noon = issues.items.find((s) => s.issue.edition === "noon");
+  const today = todayKST();
+  const rest = briefingRestNotice(today, issues.items[0]?.issue.date);
   const weekly = weeklyArticle ? getWeekly(articleWeeklyIn(weeklyArticle.body)) : null;
 
   const items: ShelfItem[] = [];
@@ -107,6 +111,7 @@ export async function HomeMagazine() {
           { href: SECTION_INFO.blog.href, label: SECTION_INFO.blog.label },
         ]}
       />
+      {rest && <RestNotice date={today} text={rest} className="mt-3.5 md:mt-5" />}
       {/* 휴대폰: 옆으로 넘기는 카드 · 태블릿 2칸 · 컴퓨터 4칸 */}
       <ul className="no-scrollbar -mx-4 mt-3.5 flex snap-x scroll-px-4 gap-3.5 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-5 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4">
         {items.map((it) => (
