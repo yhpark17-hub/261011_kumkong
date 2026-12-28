@@ -3279,31 +3279,34 @@
   },
   {
     "companyId": "klia",
-    "title": "2026년도 신입·경력직원 채용",
-    "period": "2026 상반기",
+    "title": "2027년도 신입 및 경력직원 채용",
+    "period": "2027 상반기",
     "status": "confirmed",
     "tracks": [
-      "신입직(일반직)",
-      "경력직(변호사)",
-      "경력직(회계사)"
+      "신입직(일반)",
+      "신입직(일반) 보훈 제한경쟁",
+      "신입직(전산)",
+      "경력직(변호사)"
     ],
     "events": [
       {
         "type": "posting",
-        "date": "2026-01-12"
+        "date": "2026-12-28",
+        "time": "10:00"
       },
       {
         "type": "doc",
-        "date": "2026-01-23",
-        "time": "18:00"
+        "date": "2027-01-08",
+        "time": "15:00",
+        "note": "인크루트 채용 홈페이지 온라인 접수 · 서류 합격 발표 1.20 (협회 사정에 따라 바뀔 수 있음)"
       }
     ],
     "essayQuestions": [],
-    "postingUrl": "https://www.klia.or.kr/board/1/view.do?boardNo=123626&boardMngNo=1&seq=1&se=",
-    "sourceUrl": "https://www.klia.or.kr/board/1/view.do?boardNo=123626&boardMngNo=1&seq=1&se=",
+    "postingUrl": "https://recruit.incruit.com/klia/job/2612220007",
+    "sourceUrl": "https://recruit.incruit.com/klia/jobcont/2612220007",
     "confidence": "high",
-    "updatedAt": "2026-12-25",
-    "note": "서류 합격자 발표는 2026년 2월 11일이었고, 필기(인·적성검사)와 면접 일정은 합격자에게만 알려 공고에 날짜가 없어요. 최종 합격자는 2026년 4월 1일부터 근무하는 일정이었어요."
+    "updatedAt": "2026-12-29",
+    "note": "정규직 신입(일반·전산)과 경력(변호사)을 뽑고, 채용 인원은 공고에 '0명'으로만 적혀 있어요. 서류 → 필기(인·적성검사) → 실무면접 → 임원면접 → 신체검사 순서이고, 필기 이후 일정은 합격자에게만 알려 공고에 날짜가 없어요. 4년제 대학 졸업(2027년 2월 졸업 예정 포함)이어야 하고, 신입직은 TOEIC 800·TOEIC-S 140·NEW TEPS 309·TOEFL iBT 91·OPIc IM3 이상 중 하나가 필요해요. 최종 합격자는 2027년 3월 2일부터 근무할 예정이에요(인사 발령 3월 1일)."
   },
   {
     "companyId": "klid",
