@@ -111,7 +111,7 @@ export async function HomeMagazine() {
           { href: SECTION_INFO.blog.href, label: SECTION_INFO.blog.label },
         ]}
       />
-      {rest && <RestNotice date={today} text={rest} className="mt-3.5 md:mt-5" />}
+      {rest && <RestNotice compact date={today} text={rest} className="mt-3.5 md:mt-5" />}
       {/* 휴대폰: 옆으로 넘기는 카드 · 태블릿 2칸 · 컴퓨터 4칸 */}
       <ul className="no-scrollbar -mx-4 mt-3.5 flex snap-x scroll-px-4 gap-3.5 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-5 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4">
         {items.map((it) => (
