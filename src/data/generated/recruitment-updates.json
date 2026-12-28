@@ -4069,7 +4069,7 @@
     "status": "confirmed",
     "headcount": 3,
     "tracks": [
-      "경영·회계·사무"
+      "행정직 3명(경남지역 아파트 관리사무소)"
     ],
     "events": [
       {
@@ -4078,15 +4078,26 @@
       },
       {
         "type": "doc",
-        "date": "2026-12-31"
+        "date": "2026-12-31",
+        "time": "18:00",
+        "note": "서류 합격 발표 1.7"
+      },
+      {
+        "type": "interview1",
+        "date": "2027-01-13",
+        "note": "면접 합격 발표 1.14 · 시간·장소 개별 안내"
+      },
+      {
+        "type": "final",
+        "date": "2027-01-19"
       }
     ],
     "essayQuestions": [],
     "postingUrl": "https://job.alio.go.kr/recruitview.do?idx=308422",
     "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308422",
-    "confidence": "medium",
+    "confidence": "high",
     "updatedAt": "2026-12-28",
-    "note": "잡알리오에 올라온 공고예요. 필기·면접 날짜는 공고문을 확인하는 대로 채워요."
+    "note": "경남지사가 공동주택 행정 업무를 맡을 채용형 인턴(기간제) 3명을 뽑아요. 필기시험 없이 서류와 면접으로 뽑고, 5개월 계약이 끝난 뒤 심의를 거쳐 일반직 전환 여부를 정해요. 근무지는 경남지역 아파트 관리사무소예요."
   },
   {
     "companyId": "komsa",
@@ -4774,7 +4785,7 @@
     "status": "confirmed",
     "headcount": 1,
     "tracks": [
-      "경영·회계·사무"
+      "행정직 3급행정원(일반행정) 1명"
     ],
     "events": [
       {
@@ -4783,15 +4794,29 @@
       },
       {
         "type": "doc",
-        "date": "2027-01-11"
+        "date": "2027-01-11",
+        "time": "18:00",
+        "note": "서류 합격 발표 1.26 예정"
+      },
+      {
+        "type": "written",
+        "date": "2027-02-10",
+        "note": "예정 · 전공분야 등 · 인성검사는 서류 합격자 대상 온라인 · 필기 합격 발표 2.24 예정"
+      },
+      {
+        "type": "interview1",
+        "date": "2027-03-02",
+        "endDate": "2027-03-05",
+        "label": "일반면접",
+        "note": "예정 · 세부 일정은 필기 합격자에게 따로 안내"
       }
     ],
     "essayQuestions": [],
     "postingUrl": "https://recruit.krihs.re.kr/ext/rec/rec_5010.do?ANNC_NO=26122401&SUPT_FLD_CD=0&DEG=0",
     "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308401",
-    "confidence": "medium",
+    "confidence": "high",
     "updatedAt": "2026-12-28",
-    "note": "잡알리오에 올라온 공고예요. 필기·면접 날짜는 공고문을 확인하는 대로 채워요."
+    "note": "세종에서 근무할 일반행정 1명을 뽑아요. TOEIC 730점 등 어학 기준이 있고(2024.12.29 이후 성적), 최종 합격 발표는 3.22 이후 예정이며 임용은 4월 중이에요."
   },
   {
     "companyId": "kriso",
