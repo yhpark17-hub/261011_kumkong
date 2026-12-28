@@ -4742,6 +4742,32 @@
     "note": "경영행정 직군이지만 실제로 뽑는 분야는 전산 1명이에요. 전공면접은 11월 4주차~12월 2주차, 종합면접은 12월 3주차~1월 2주차로 예정돼 있고 정확한 날짜는 공고에 없어요."
   },
   {
+    "companyId": "krihs",
+    "title": "2026년 3급행정원(일반행정) 공개채용",
+    "period": "2026 하반기",
+    "status": "confirmed",
+    "headcount": 1,
+    "tracks": [
+      "경영·회계·사무"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-28"
+      },
+      {
+        "type": "doc",
+        "date": "2027-01-11"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://recruit.krihs.re.kr/ext/rec/rec_5010.do?ANNC_NO=26122401&SUPT_FLD_CD=0&DEG=0",
+    "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308401",
+    "confidence": "medium",
+    "updatedAt": "2026-12-28",
+    "note": "잡알리오에 올라온 공고예요. 필기·면접 날짜는 공고문을 확인하는 대로 채워요."
+  },
+  {
     "companyId": "kriso",
     "title": "2026년 하반기 정규직(연구직·기술직·행정직) 및 무기계약직(관리원) 공개채용",
     "period": "2026 하반기",

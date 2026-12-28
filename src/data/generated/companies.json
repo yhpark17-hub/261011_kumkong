@@ -5339,5 +5339,28 @@
       "note": "2026년 12월 일반8급 공고는 필기전형 없이 서류·면접으로 뽑아요."
     },
     "stats": []
+  },
+  {
+    "id": "krihs",
+    "name": "국토연구원",
+    "shortName": "국토연구원",
+    "category": "public",
+    "hq": "세종",
+    "description": "국토와 도시, 주택·토지 정책을 연구한다.",
+    "homepage": "http://www.krihs.re.kr",
+    "recruitUrl": "https://recruit.krihs.re.kr/ext/rec/rec_5010.do?ANNC_NO=26122401&SUPT_FLD_CD=0&DEG=0",
+    "alioListed": true,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": null,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": []
+    },
+    "stats": []
   }
 ]
