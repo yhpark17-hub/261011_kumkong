@@ -5362,5 +5362,27 @@
       "extra": []
     },
     "stats": []
+  },
+  {
+    "id": "kohom",
+    "name": "주택관리공단",
+    "shortName": "주택관리공단",
+    "category": "public",
+    "hq": "경남 진주",
+    "description": "공공임대주택 단지의 관리와 입주민 서비스를 맡는다.",
+    "homepage": "https://www.kohom.or.kr",
+    "alioListed": true,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": null,
+        "subjects": []
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": []
+    },
+    "stats": []
   }
 ]

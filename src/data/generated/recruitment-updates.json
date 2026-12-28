@@ -4063,6 +4063,32 @@
     "note": "서류 발표 10.2(금) 17:00, 필기 발표 10.26(월) 17:00, 연수원 입소 11.30, 수습임용 12.28. 지원자격 토익 750점 이상(사회형평 500점). 서류 사무 50배수·기술 30배수, 필기 2~3배수. 하반기 일반직 신입·경력·연구직·별정직·고졸인턴 공고 간 중복지원 불가."
   },
   {
+    "companyId": "kohom",
+    "title": "채용형 인턴 채용공고(주택관리공단 경남지사)",
+    "period": "2026 하반기",
+    "status": "confirmed",
+    "headcount": 3,
+    "tracks": [
+      "경영·회계·사무"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-24"
+      },
+      {
+        "type": "doc",
+        "date": "2026-12-31"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://job.alio.go.kr/recruitview.do?idx=308422",
+    "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308422",
+    "confidence": "medium",
+    "updatedAt": "2026-12-28",
+    "note": "잡알리오에 올라온 공고예요. 필기·면접 날짜는 공고문을 확인하는 대로 채워요."
+  },
+  {
     "companyId": "komsa",
     "title": "2026년도 제5차 신규직원(정규직) 채용",
     "period": "2026 하반기",
