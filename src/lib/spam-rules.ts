@@ -5,6 +5,7 @@
  *
  * 금융 준비생이 실제로 쓸 말(유흥주점 보증 제한 업종, 상품권 현금화 기사, 대포통장 예방 …)은
  * 그 말 하나로는 걸리지 않고, 연락처·홍보 문구가 함께 있을 때만 걸려요.
+ * 메신저 아이디('카:아이디', '친추')와 소액결제·현금화 말이 함께 있으면 바로 막아요. 아이디만 있으면 약한 신호 하나로만 셉니다.
  */
 
 export type SpamAction = "ok" | "hold" | "block";
@@ -39,8 +40,15 @@ const WEAK: RegExp[] = [
   /작업\s?대출|무직자\s?대출|급전\s?(대출|문의|필요)|소액\s?결제|현금화|내구제|리딩\s?방|종목\s?추천|수익\s?보장/,
   /(고수익|고액|당일\s?지급|일급)\s?(알바|부업|재택)/,
   /후불제|최저가|24\s?시간?\s?(상담|문의|영업|예약)|예약\s?문의|상담\s?문의|강추\s?업소|초이스/,
-  /텔레그램|텔레\s?(문의|상담|id|아이디)|(카톡|카카오톡|라인)\s?(문의|상담|id|아이디|추가)/,
 ];
+
+/** 메신저로 부르는 말 (WEAK 와 같은 무게) */
+const MESSENGER = /텔레그램|텔레\s?(문의|상담|id|아이디)|(카톡|카카오톡|라인)\s?(문의|상담|id|아이디|추가)/;
+/** 메신저 아이디를 적은 곳. NFKC 가 'ㅋㅌ'·'ㅌㄹ' 을 첫가끝 자모로 바꾸므로 \u 로 적음 */
+const MESSENGER_ID =
+  /(^|[^가-힣])(카|캬|카카오|카톡|카툑|캬톡|캬툑|까톡|카카오톡|\u110f\u1110|텔|텔레|텔레그램|\u1110\u1105|라인)\s?(아이디|id)?\s?[:;=]+\s?@?[a-z0-9][a-z0-9_.\-]{3,}|친추/;
+/** 메신저 아이디와 함께 나오면 광고인 현금화 말 ('대출' 하나만은 여신 직무 글이 걸려서 넣지 않음) */
+const CASH_OUT = /소액\s?(휴대폰\s?)?결제|현금화|내구제|작업\s?대출|무직자\s?대출|급전/;
 
 /** 추천인·할인 코드 홍보 (OTT 계정 나눠 쓰기 서비스 등) · 통장 거래 */
 const PROMO: RegExp[] = [
@@ -78,7 +86,10 @@ export function judgeText(...parts: string[]): SpamResult {
   };
 
   if (STRONG.some((re) => re.test(joined))) add(BLOCK_AT, "업소·도박 광고 문구");
-  const weak = WEAK.filter((re) => re.test(joined)).length;
+  const messengerId = MESSENGER_ID.test(plain);
+  if (messengerId && CASH_OUT.test(joined)) add(BLOCK_AT, "메신저 아이디가 든 현금화 광고");
+  // 메신저는 말과 아이디가 같이 나와도 한 번만 셈
+  const weak = WEAK.filter((re) => re.test(joined)).length + (messengerId || MESSENGER.test(joined) ? 1 : 0);
   if (weak) add(weak * 2, "광고에 자주 쓰는 말");
   if (PROMO.some((re) => re.test(joined))) add(3, "홍보·거래 문구");
   if (MOBILE.test(plain)) add(3, "휴대폰 번호");
