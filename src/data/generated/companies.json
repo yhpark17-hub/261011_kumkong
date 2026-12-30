@@ -5384,5 +5384,37 @@
       "extra": []
     },
     "stats": []
+  },
+  {
+    "id": "kcesi",
+    "name": "대한건설기계안전관리원",
+    "shortName": "건설기계관리원",
+    "category": "public",
+    "hq": "서울",
+    "description": "건설기계의 안전 검사와 제작 확인을 맡는다.",
+    "homepage": "https://www.kcesi.or.kr",
+    "recruitUrl": "https://kcesi.brms.kr",
+    "alioListed": true,
+    "blind": "full",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "문제해결능력",
+          "조직이해능력",
+          "자원관리능력",
+          "대인관계능력"
+        ],
+        "questions": 40,
+        "minutes": 60
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [],
+      "note": "제2027-01호 공고 기준, 정규직은 NCS 직업기초능력 5개 영역(영역별 8문항, 총 40문항, 60분 내외)만 봐요. 채용형 인턴(건설기계 검사원)은 건설기계 검사기준·관리업무처리규정 전공시험 25문항(60분 내외)을 봐요."
+    },
+    "stats": []
   }
 ]
