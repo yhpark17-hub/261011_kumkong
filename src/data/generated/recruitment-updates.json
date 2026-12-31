@@ -6534,22 +6534,26 @@
     "events": [
       {
         "type": "posting",
-        "date": "2026-12-28",
-        "time": "11:00"
+        "date": "2026-12-28"
       },
       {
         "type": "doc",
         "date": "2027-01-06",
         "time": "17:00",
-        "note": "수협은행 채용 홈페이지에서 접수 · 모집 분야 중복 지원 불가"
+        "note": "수협은행 채용 홈페이지(shbank.incruit.com)에서 온라인 접수 · 서류 발표 1월 중"
+      },
+      {
+        "type": "written",
+        "date": "2027-01-23",
+        "note": "전문자격증 소지자는 필기 면제 · 온라인 인성검사 1.19~1.24 17시 · 필기 발표 1월 말 예정"
       }
     ],
     "essayQuestions": [],
-    "postingUrl": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612240001807",
-    "sourceUrl": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612240001807",
-    "confidence": "low",
-    "updatedAt": "2026-12-30",
-    "note": "수협은행이 인크루트에 올린 채용 정보 기준이에요(정규직·신입, 접수는 수협은행 채용 홈페이지). 언론 보도로는 서류 → 온라인 인성검사 → 필기(1월 23일) → 면접 순이고 최종 발표는 2027년 3월 초라고 하지만, 공고문 원문으로 아직 확인하지 못해 날짜는 넣지 않았어요."
+    "postingUrl": "https://shbank.incruit.com/hire/viewhire.asp?projectid=101",
+    "sourceUrl": "https://shbank.incruit.com/hire/viewhire.asp?projectid=101",
+    "confidence": "high",
+    "updatedAt": "2027-01-01",
+    "note": "일반직(3급) 신입행원을 뽑아요. 인원은 공고에 '00명'으로만 적혀 있어요. 서류 → 필기·온라인 인성검사 → 1차 면접(역량·PT 발표, 2월 초) → 최종 면접(인성, 2월 말) 순서이고, 면접 날짜는 공고에 정확히 나오지 않아요. 합격하면 2027년 3월 신입행원 연수에 참여해요."
   },
   {
     "companyId": "swr",
