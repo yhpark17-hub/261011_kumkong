@@ -3041,6 +3041,34 @@
     "note": "서류 합격자는 온라인 인성검사(12.29~12.31)를 마쳐야 필기를 볼 수 있어요. 임용 예정일은 1.27이에요."
   },
   {
+    "companyId": "kida",
+    "title": "2027년도 정기 1차 채용 (관리직 일반행정)",
+    "period": "2027 상반기",
+    "status": "confirmed",
+    "headcount": 3,
+    "tracks": [
+      "관리직 일반행정 4급관리원 3명"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-30"
+      },
+      {
+        "type": "doc",
+        "date": "2027-01-15",
+        "time": "10:00",
+        "note": "채용 사이트(kida.brms.kr) 온라인 접수"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://kida.brms.kr/",
+    "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308527",
+    "confidence": "high",
+    "updatedAt": "2026-12-31",
+    "note": "공고문에는 날짜 대신 주차로만 적혀 있어요. 서류 합격 발표는 1월 5주차~2월 1주차, 필기는 2월 1주차~3주차, 필기 합격 발표는 2월 3주차, 종합면접은 2월 4주차, 면접 합격 발표는 3월 1주차, 최종 합격 발표는 3월 4주차~4월 1주차 예정이에요. 일반행정은 학위 무관이고, 분야 자격요건도 공고문에 '무관'으로 적혀 있어요."
+  },
+  {
     "companyId": "kidi",
     "title": "보험개발원 신입직 직원 채용 공고",
     "period": "2026 상반기(하반기 공고 없음)",

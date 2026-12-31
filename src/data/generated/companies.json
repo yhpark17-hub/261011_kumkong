@@ -5416,5 +5416,37 @@
       "note": "제2027-01호 공고 기준, 정규직은 NCS 직업기초능력 5개 영역(영역별 8문항, 총 40문항, 60분 내외)만 봐요. 채용형 인턴(건설기계 검사원)은 건설기계 검사기준·관리업무처리규정 전공시험 25문항(60분 내외)을 봐요."
     },
     "stats": []
+  },
+  {
+    "id": "kida",
+    "name": "한국국방연구원",
+    "shortName": "국방연구원",
+    "category": "public",
+    "hq": "서울",
+    "description": "안보 환경과 국방 정책을 연구한다.",
+    "homepage": "https://www.kida.re.kr",
+    "recruitUrl": "https://kida.brms.kr/",
+    "alioListed": true,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "자원관리능력",
+          "조직이해능력"
+        ],
+        "questions": 50,
+        "minutes": 60
+      },
+      "major": {
+        "type": "none"
+      },
+      "extra": [],
+      "note": "2027년도 정기 1차 공고 기준, 관리직(일반행정)은 서류 합격자가 NCS 직업기초능력검사 5개 영역(영역별 10문항, 총 50문항, 60분)을 봐요."
+    },
+    "stats": []
   }
 ]
