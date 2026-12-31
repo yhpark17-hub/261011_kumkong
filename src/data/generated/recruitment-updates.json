@@ -312,6 +312,55 @@
     "note": "서류 → 필기(11/15 예정) → 실무진 면접 → 임원 면접·신체검사. 분야별 인원 비공개(O명). 면접 일정은 공고문에 없음(추후 채용 홈페이지·문자 공지). 공인영어(TOEIC 750·TEPS 322·TOEFL iBT 85 이상, 최근 2년) 필요, 건축은 건축기사 소지자만. 변호사·회계사 등 전문자격증 소지자는 서류 면제."
   },
   {
+    "companyId": "cnsinbo",
+    "title": "2026년 제1차 정규직원 채용",
+    "period": "2027 상반기",
+    "status": "confirmed",
+    "headcount": 5,
+    "tracks": [
+      "일반직원(5급) 공개경쟁 5명"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2026-12-29"
+      },
+      {
+        "type": "doc",
+        "date": "2027-01-11",
+        "time": "18:00",
+        "note": "채용 홈페이지(cnsinbo.saramin.co.kr) 온라인 접수만 · 서류 합격 발표 1.22"
+      },
+      {
+        "type": "written",
+        "date": "2027-01-30",
+        "note": "천안·아산 내 장소(예정) · 발표 2.3"
+      },
+      {
+        "type": "interview1",
+        "date": "2027-02-16",
+        "label": "1차 면접",
+        "note": "토론·역량면접 · 재단 본점(홍성) · 발표 2.17"
+      },
+      {
+        "type": "interview2",
+        "date": "2027-02-19",
+        "label": "2차 면접",
+        "note": "재단 본점(홍성) · 발표 2.22"
+      },
+      {
+        "type": "final",
+        "date": "2027-02-26"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://www.cnsinbo.co.kr/boardCnts/view.do?boardID=3&boardSeq=34008&lev=0&searchType=null&statusYN=W&page=1&s=cnsinbo&m=0608",
+    "sourceUrl": "https://www.cnsinbo.co.kr/boardCnts/fileDown.do?fileSeq=fcf3bf1c8eced59199d7d9bc18946aff",
+    "confidence": "high",
+    "updatedAt": "2027-01-01",
+    "note": "필기는 NCS 직업기초능력(의사소통·수리·문제해결·디지털·조직이해)과 직무수행능력(경영학(원가회계 제외)·경제학·법학(민·상법))을 봐요. 필기 합격자는 2.4~2.5에 충청남도 공직자 종합인성검사(온라인)를 치르고 2.11에 결과가 나와요. 최종학력(대학원 제외) 학교가 충남에 있는 지역인재는 전형별 만점의 5% 가점이 있어요. 근로계약은 2027년 3월 2일이고, 일정은 재단 사정에 따라 바뀔 수 있어요."
+  },
+  {
     "companyId": "crefia",
     "title": "2026년도 신입·경력직원 채용",
     "period": "2026 상반기",

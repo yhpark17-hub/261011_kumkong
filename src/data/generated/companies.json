@@ -5448,5 +5448,34 @@
       "note": "2027년도 정기 1차 공고 기준, 관리직(일반행정)은 서류 합격자가 NCS 직업기초능력검사 5개 영역(영역별 10문항, 총 50문항, 60분)을 봐요."
     },
     "stats": []
+  },
+  {
+    "id": "cnsinbo",
+    "name": "충남신용보증재단",
+    "shortName": "충남신보",
+    "category": "fininfra",
+    "hq": "홍성",
+    "description": "충청남도의 소기업·소상공인이 자금을 빌릴 수 있도록 신용보증을 지원한다.",
+    "homepage": "https://www.cnsinbo.co.kr",
+    "recruitUrl": "https://www.cnsinbo.co.kr/boardCnts/list.do?boardID=3&m=0608&s=cnsinbo",
+    "alioListed": false,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": true,
+        "subjects": [
+          "의사소통능력",
+          "수리능력",
+          "문제해결능력",
+          "디지털능력",
+          "조직이해능력"
+        ]
+      },
+      "major": {
+        "type": "unknown"
+      },
+      "extra": []
+    },
+    "stats": []
   }
 ]
