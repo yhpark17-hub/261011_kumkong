@@ -537,5 +537,9 @@
   "kier": {
     "url": "https://www.kier.re.kr/resources/images/mps/content/0202_02_4.png",
     "kind": "wordmark"
+  },
+  "dgsinbo": {
+    "url": "https://www.dgsinbo.or.kr/resources/templates/front/assets/images/sub/symbol1.jpg",
+    "wide": "https://dgsinbo.select-in.co.kr/resources/upload/manage/logo/logo_0_f1c57169747143e7b86093037a7c08d8.jpg"
   }
 }

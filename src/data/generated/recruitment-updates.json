@@ -433,6 +433,67 @@
     "confidence": "high"
   },
   {
+    "companyId": "dgsinbo",
+    "title": "2027년 일반직원(5급 신입직원) 채용",
+    "period": "2027 상반기",
+    "status": "confirmed",
+    "headcount": 11,
+    "tracks": [
+      "일반직원(5급) 일반 공개경쟁 7명",
+      "장애인 제한경쟁 3명",
+      "보훈 제한경쟁 1명"
+    ],
+    "events": [
+      {
+        "type": "posting",
+        "date": "2027-01-04",
+        "time": "10:00",
+        "note": "공고 12.30. · 채용 누리집(dgsinbo.select-in.co.kr) 온라인 접수만"
+      },
+      {
+        "type": "doc",
+        "date": "2027-01-20",
+        "time": "16:00",
+        "note": "필기 대상자 발표 1.26 16시 이후"
+      },
+      {
+        "type": "written",
+        "date": "2027-01-30",
+        "label": "1차 필기(직무전공평가)",
+        "note": "대구 시내(장소는 대상자 발표 때) · 발표 2.3"
+      },
+      {
+        "type": "written",
+        "date": "2027-02-05",
+        "label": "2차 필기(인성·적성검사)",
+        "note": "대구 시내 · 발표 2.11"
+      },
+      {
+        "type": "interview1",
+        "date": "2027-02-17",
+        "label": "1차 면접",
+        "note": "발표 2.19"
+      },
+      {
+        "type": "interview2",
+        "date": "2027-02-24",
+        "label": "2차 면접",
+        "note": "발표 2.26"
+      },
+      {
+        "type": "final",
+        "date": "2027-03-08",
+        "note": "16시 이후 · 신체검사 3.2"
+      }
+    ],
+    "essayQuestions": [],
+    "postingUrl": "https://dgsinbo.select-in.co.kr",
+    "sourceUrl": "https://dgsinbo.select-in.co.kr/recruit/apply/iframeRecruitContent?comp_idx=160&recruit_idx=1089",
+    "confidence": "high",
+    "updatedAt": "2027-01-02",
+    "note": "2026년 1월 1일 이전부터 공고일까지 대구·경북에 주민등록이 있거나, 2026년 1월 1일 이전까지 대구·경북 주소지 기간을 합쳐 3년 이상이어야 지원할 수 있어요. 1차 필기는 경제학 25문항·경영학 25문항 객관식이에요. 접수 이후 일정은 모두 '예정'이라 재단 사정에 따라 바뀔 수 있고, 입사는 2027년 3월 12일 예정이에요."
+  },
+  {
     "companyId": "ecfc",
     "title": "2026년 신입직원 공개채용",
     "period": "2025 하반기 공고(2026년 입사) — 2026 하반기 공고 미게시",

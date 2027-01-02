@@ -5500,5 +5500,31 @@
       "extra": []
     },
     "stats": []
+  },
+  {
+    "id": "dgsinbo",
+    "name": "대구신용보증재단",
+    "shortName": "대구신보",
+    "category": "fininfra",
+    "hq": "대구",
+    "description": "대구광역시의 소기업·소상공인이 자금을 빌릴 수 있도록 신용보증을 지원한다.",
+    "homepage": "https://www.dgsinbo.or.kr",
+    "recruitUrl": "https://dgsinbo.select-in.co.kr",
+    "alioListed": false,
+    "blind": "unknown",
+    "written": {
+      "ncs": {
+        "has": false,
+        "subjects": []
+      },
+      "major": {
+        "type": "integrated",
+        "subjects": "경제학 25문항(미시·거시·국제경제학, 화폐금융론) + 경영학 25문항(경영학·재무관리·회계학, 고급회계·원가관리회계 제외), 객관식"
+      },
+      "extra": [
+        "인성·적성검사"
+      ]
+    },
+    "stats": []
   }
 ]
