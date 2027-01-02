@@ -5308,13 +5308,15 @@
     "events": [
       {
         "type": "posting",
-        "date": "2026-12-30"
+        "date": "2026-12-30",
+        "time": "21:00",
+        "note": "채용 사이트(ksif.fairyhr.com) 접수 시작 시각"
       },
       {
         "type": "doc",
         "date": "2027-01-14",
         "time": "17:00",
-        "note": "채용 사이트(ksif.fairyhr.com) 온라인 접수 · 공고문 7항에는 접수 12.29(화)~1.13(수) 17:00로 적혀 있어 하루 일찍 내는 게 안전해요 · 서류 발표 2.3"
+        "note": "채용 사이트(ksif.fairyhr.com) 온라인 접수만 · 서류 발표 2.3 · 공고문 7항에만 12.29~1.13로 적혀 있어요(전형 일정표·채용 사이트·잡알리오는 1.14)"
       },
       {
         "type": "written",
@@ -5334,11 +5336,11 @@
       }
     ],
     "essayQuestions": [],
-    "postingUrl": "https://www.ksif.or.kr/cop/bbs/selectBoardArticle.do?nttId=9220000008525&bbsId=BBSMSTR_000000000001&pageIndex=1&menuNo=30101700",
-    "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308530",
-    "confidence": "low",
-    "updatedAt": "2027-01-01",
-    "note": "서류 합격 예정자는 1.20~1.25 14시에 증빙을 내고, 온라인 인성검사(2.3~2.9 14시)를 보지 않으면 필기에 응시할 수 없어요. 정규직·무기계약직(사업관리·국외사업)은 경력 요건 없이 채용 직무 관련 학사학위(또는 그에 상당하는 자격·능력)가 있으면 지원할 수 있어요. 같은 공고에서 홍보 일반계약직 1명도 따로 뽑아요. 국외사업 분야는 국내·국외 순환근무예요. 임용은 2.26 예정이고 일정은 바뀔 수 있어요."
+    "postingUrl": "https://ksif.fairyhr.com/announcement/detail/16",
+    "sourceUrl": "https://ksif.fairyhr.com/announcement/detail/16",
+    "confidence": "medium",
+    "updatedAt": "2027-01-02",
+    "note": "서류 합격 예정자는 1.20~1.25 14시에 증빙을 내고, 온라인 인성검사(2.3~2.9 14시)를 보지 않으면 필기에 응시할 수 없어요. 정규직·무기계약직(사업관리·국외사업)은 경력 요건이 없고, 채용 직무 관련 학사학위(또는 그에 상당하는 자격·능력)와 만 60세 미만·임용일부터 근무 가능 등 공통 요건을 봐요. 같은 공고에서 홍보 일반계약직 1명도 따로 뽑아요. 국외사업 분야는 국내·국외 순환근무예요. 임용은 2.26 예정이고 일정은 바뀔 수 있어요."
   },
   {
     "companyId": "ksure",
